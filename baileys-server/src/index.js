@@ -1,3 +1,4 @@
+import { createAvisoTermos } from './termos.js';
 import pino from 'pino';
 import { createApp } from './app.js';
 import { createDb, createSupabase } from './db.js';
@@ -54,6 +55,12 @@ api = createApp({ cfg, db, wa, log });
 const reat = createAutomacoes({ db, wa, sendOne: (n, t) => api.sendOne(n, t), log, salaoId: process.env.SALAO_ID || null });
 const reatTimer = setInterval(() => reat.tick().catch((e) => log.error({ err: String(e?.message || e) }, 'automações falharam')), 10 * 60 * 1000);
 reatTimer.unref();
+
+// ficha + termo do laser: avisa o salão quando a cliente assina e manda o PDF quando concluído
+const termos = createAvisoTermos({ db, wa, sendOne: (n, t, o) => api.sendOne(n, t, o), log, salaoId: process.env.SALAO_ID || null,
+  appUrl: process.env.APP_URL || 'https://ns-agendainteligente.netlify.app' });
+const termosTimer = setInterval(() => termos.tick().catch((e) => log.error({ err: String(e?.message || e) }, 'avisos de termo falharam')), 60 * 1000);
+termosTimer.unref();
 
 const port = num('PORT', 3000);
 const server = api.app.listen(port, () => log.info(`Servidor WhatsApp ouvindo na porta ${port}`));

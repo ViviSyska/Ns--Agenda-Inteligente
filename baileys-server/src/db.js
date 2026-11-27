@@ -157,6 +157,26 @@ export function createDb(sb) {
       const { data } = await sb.from('saloes').select('nome').eq('id', salaoId).maybeSingle();
       return data?.nome || '';
     },
+    // ---------- ficha + termo do laser ----------
+    /** Termos que precisam de aviso: a cliente assinou (avisar o salão) ou concluído (mandar o PDF). */
+    async termosParaAvisar(salaoId) {
+      const desde = new Date(Date.now() - 3 * 86400000).toISOString();
+      let q = sb.from('termos').select('id,salao_id,cliente_id,status,token,parte2,avisado_em,pdf_enviado_em,cliente_assinou_em,prof_assinou_em')
+        .or(`and(status.eq.aguardando_profissional,avisado_em.is.null,cliente_assinou_em.gte.${desde}),and(status.eq.concluido,pdf_enviado_em.is.null,prof_assinou_em.gte.${desde})`)
+        .limit(20);
+      if (salaoId) q = q.eq('salao_id', salaoId);
+      const { data, error } = await q;
+      if (error) { if (/termos|avisado_em|pdf_enviado_em/.test(error.message || '')) return []; throw error; }
+      return data || [];
+    },
+    async getCliente(id) {
+      const { data } = await sb.from('clientes').select('id,nome,whatsapp').eq('id', id).maybeSingle();
+      return data || null;
+    },
+    async marcarTermo(id, campo) {
+      const { error } = await sb.from('termos').update({ [campo]: new Date().toISOString() }).eq('id', id);
+      if (error) throw error;
+    },
     async setNaoContatar(ids) {
       if (!ids.length) return;
       const { error } = await sb.from('clientes').update({ nao_contatar: true }).in('id', ids);

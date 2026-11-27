@@ -211,7 +211,11 @@ let INFO=null,pad=null;
   if(!token){tela('🔗','Link incompleto','Peça para o salão enviar o link de novo.');return}
   try{INFO=await rpc('termo_ver',{p_token:token})}catch(e){tela('⚠️','Não consegui abrir','Verifique a internet e abra o link de novo. ('+esc(e.message)+')');return}
   if(!INFO){tela('🔗','Link não encontrado','Este link não existe mais. Peça para o salão enviar um novo.');return}
-  if(INFO.status!=='aguardando_cliente'){tela('✅','Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Qualquer dúvida, fale com ${esc(INFO.salao_nome||'o salão')}.`);return}
+  if(INFO.status==='concluido'&&INFO.prof_assinatura){
+    tela('📄','Ficha e termo assinados',`Assinado por você${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''} e pela profissional${INFO.prof_assinou_em?' em '+esc(T.fmtDH(INFO.prof_assinou_em)):''}.<br><br><button class="pri" type="button" id="baixar" style="flex:none">⬇ Baixar PDF assinado</button><span id="pdfmsg" style="display:block;margin-top:8px;font-size:14px"></span>`);
+    document.getElementById('baixar').addEventListener('click',async()=>{const m=document.getElementById('pdfmsg');try{m.textContent='Gerando…';await T.carregarJsPDF();const doc=T.buildPDF(INFO);doc.save(T.nomeArquivo(INFO));m.textContent='Pronto! Veja nos seus downloads.'}catch(e){m.textContent='Não consegui gerar o PDF: '+e.message}});
+    return}
+  if(INFO.status!=='aguardando_cliente'){tela('✅','Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Assim que a profissional assinar, você recebe a cópia em PDF por aqui.`);return}
   montar();
 })();
 function montar(){

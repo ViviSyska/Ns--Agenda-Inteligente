@@ -2911,6 +2911,7 @@ function termoSecaoCli(cid){
       ${t.status==='aguardando_cliente'?`<button class="btn gh xs" onclick="termoEnviar('${t.id}')">Reenviar</button><button class="btn gh xs" onclick="termoCopiar('${t.id}')">Copiar link</button>`:''}
       ${t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button>`:''}
       ${t.status!=='aguardando_cliente'?`<button class="btn gh xs" onclick="termoPDF('${t.id}')">⬇ PDF</button>`:''}
+      ${t.status==='concluido'?`<button class="btn gh xs" title="Mandar o link do PDF para a cliente" onclick="termoEnviarPDF('${t.id}')">📲 PDF p/ cliente</button>`:''}
       ${t.status!=='concluido'?`<button class="btn gh xs" title="Cancelar este termo" onclick="termoCancelar('${t.id}')">×</button>`:''}
     </div>`; }).join(''):'<div style="font-size:12px;color:var(--text3)">Nenhum ainda.</div>'}</div>`;
 }
@@ -3019,9 +3020,19 @@ async function salvarTermoAssinar(){
   hideLoad();
   if(r.error){ toast('Erro: '+r.error.message,'e'); return; }
   const t=(D.termos||[]).find(x=>x.id===TA.id); if(t) Object.assign(t,upd);
-  closeModal('m-termo-ass'); toast('✅ Termo assinado pelas duas — baixando o PDF');
+  closeModal('m-termo-ass'); toast('✅ Termo assinado pelas duas — baixando o PDF. A cópia vai para a cliente no WhatsApp.');
   termoPDF(TA.id);
   if(S.verAgId&&document.getElementById('m-ver')?.classList.contains('open')) verAg(S.verAgId);
+}
+// manda (de novo) o link do PDF assinado para a cliente
+async function termoEnviarPDF(id){
+  const t=(D.termos||[]).find(x=>x.id===id); if(!t) return;
+  const cli=D.clientes.find(c=>String(c.id)===String(t.cliente_id)); const nome=(cli&&cli.nome||'').split(' ')[0];
+  const txt=`✅ Ficha e termo do laser assinados, ${nome}. 💛\nSua cópia em PDF: ${termoLink(t)}`;
+  const fone=cli&&(cli.whatsapp||cli.telefone);
+  if(!fone){ termoCopiar(id); return; }
+  let ok=false; try{ ok=await waEnviarAPI(fone,txt); }catch(_){}
+  if(ok) toast('PDF enviado para '+nome); else { const w=String(fone).replace(/\D/g,''); window.open('https://wa.me/'+(w.length<=11?'55'+w:w)+'?text='+encodeURIComponent(txt),'_blank'); }
 }
 async function termoPDF(id){
   const t=(D.termos||[]).find(x=>x.id===id); if(!t) return;
