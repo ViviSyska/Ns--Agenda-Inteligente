@@ -1516,6 +1516,7 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
     <div class="mh"><div class="mt">📝 FICHA E TERMO — PARTE 1 (PROFISSIONAL)</div><button class="xb" onclick="closeModal('m-termo1')">×</button></div>
     <div class="mb">
       <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Cliente: <b id="t1-cli"></b>. Depois de salvar, o link vai para ela no WhatsApp para preencher a ficha de saúde (parte 2), ler o termo (parte 3) e assinar.</div>
+      <div class="fgr"><label>AGENDAMENTO</label><select id="t1-ag" onchange="termo1TrocarAg()"></select></div>
       <div class="fg fg2">
         <div class="fgr"><label>PROFISSIONAL</label><input id="t1-prof"></div>
         <div class="fgr"><label>PROCEDIMENTO</label><input id="t1-proc"></div>
@@ -2912,14 +2913,37 @@ function termoSecaoCli(cid){
       ${t.status!=='concluido'?`<button class="btn gh xs" title="Cancelar este termo" onclick="termoCancelar('${t.id}')">×</button>`:''}
     </div>`; }).join(''):'<div style="font-size:12px;color:var(--text3)">Nenhum ainda.</div>'}</div>`;
 }
+// botão no histórico da cliente: ativa o formulário para AQUELE agendamento
+function termoBtnHist(a){
+  if(!window.TERMO) return '';
+  const t=(D.termos||[]).find(x=>String(x.agendamento_id)===String(a.id)&&x.status!=='cancelado');
+  if(t){ const [cls,txt]=TERMO_ST[t.status]||['gy',t.status]; return `<div style="margin-top:3px"><span class="bd ${cls}" style="font-size:9px;cursor:pointer" title="${txt}" onclick="${t.status==='aguardando_profissional'?`abrirTermoAssinar('${t.id}')`:t.status==='concluido'?`termoPDF('${t.id}')`:`termoEnviar('${t.id}')`}">📝 ${t.status==='concluido'?'termo ✓':t.status==='aguardando_profissional'?'assinar':'termo enviado'}</span></div>`; }
+  return `<div style="margin-top:3px"><button class="btn ${agTemLaser(a)?'gd':'gh'} xs" style="font-size:10px;padding:2px 7px" onclick="abrirTermo1('${cliId(a)}','${a.id}')">📝 Termo</button></div>`;
+}
+// troca o agendamento escolhido no formulário da parte 1 (atualiza área e profissional)
+function termo1TrocarAg(){
+  const id=document.getElementById('t1-ag').value; T1.agId=id||null;
+  const ag=id?D.agendamentos.find(a=>String(a.id)===String(id)):null; if(!ag) return;
+  const ar=termoAreasAg(ag); if(ar) document.getElementById('t1-area').value=ar;
+  const pn=gPNm2(ag); if(pn) document.getElementById('t1-prof').value=pn;
+}
+const termoAreasAg = ag => (ag.svcs||[]).filter(svcEhLaser).map(gSNm).map(n=>n.replace(/^Depila[çc][ãa]o\s+a\s+laser\s*/i,'').replace(/^Laser\s+/i,'')).join(', ');
 // ---- PARTE 1 (profissional)
 let T1={cid:null,agId:null};
 function abrirTermo1(cid,agId){
   T1={cid,agId:agId||null};
   const ag=agId?D.agendamentos.find(a=>a.id===agId):null;
   const ult=(()=>{ try{ return JSON.parse(localStorage.getItem('ns_termo_p1')||'{}'); }catch(_){ return {}; } })();
-  const areas=ag?(ag.svcs||[]).filter(svcEhLaser).map(gSNm).map(n=>n.replace(/^Depila[çc][ãa]o\s+a\s+laser\s*/i,'').replace(/^Laser\s+/i,'')).join(', '):'';
-  const prof=(ag&&gPNm2(ag))||ult.prof||(S.user&&S.user.nome)||'';
+  // lista os agendamentos da cliente (os de laser primeiro, depois por data — próximos antes)
+  const hoje=dStr(new Date());
+  const ags=D.agendamentos.filter(a=>String(cliId(a))===String(cid)&&!isCanc(a)).sort((a,b)=>(agTemLaser(b)-agTemLaser(a))||((a.data>=hoje)===(b.data>=hoje)?(a.data>=hoje?(a.data||'').localeCompare(b.data||''):(b.data||'').localeCompare(a.data||'')):(a.data>=hoje?-1:1)));
+  const sel=document.getElementById('t1-ag');
+  sel.innerHTML='<option value="">Sem agendamento (só a ficha)</option>'+ags.map(a=>`<option value="${a.id}">${fBR((a.data||'').substring(0,10))} ${a.hora||''} · ${relEsc((a.svcs||[]).map(gSNm).join(', ')||'—')}${agTemLaser(a)?' 🔆':''}</option>`).join('');
+  if(!ag){ const prox=ags.find(a=>agTemLaser(a)&&(a.data||'')>=hoje)||ags.find(a=>agTemLaser(a)); if(prox){ T1.agId=prox.id; } }
+  sel.value=T1.agId||'';
+  const agSel=T1.agId?D.agendamentos.find(a=>String(a.id)===String(T1.agId)):null;
+  const areas=agSel?termoAreasAg(agSel):'';
+  const prof=(agSel&&gPNm2(agSel))||ult.prof||(S.user&&S.user.nome)||'';
   const v={prof, proc:'Depilação a laser', area:areas, equip:ult.equip||'', obs:'', pele:'', aten:'', adia:''};
   Object.entries(v).forEach(([k,x])=>{ const e=document.getElementById('t1-'+k); if(e) e.value=x; });
   document.getElementById('t1-cli').textContent=gCNm(cid)||'';
@@ -3644,6 +3668,7 @@ function verCli(id){
           <div style="text-align:right;flex-shrink:0">
             ${valEl}
             <span class="bd ${SC[st]||'gy'}" style="font-size:10px">${efLabel(a)}</span>
+            ${isCancelado?'':termoBtnHist(a)}
           </div>
         </div>`;
       }).join('') : '<div style="padding:20px;color:var(--text3);text-align:center;font-size:12px">Nenhum agendamento ainda</div>'}
