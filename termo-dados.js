@@ -111,7 +111,7 @@ function buildPDF(t){
   // ===== ASSINATURAS ELETRÔNICAS =====
   need(170);para("Assinaturas eletrônicas feitas no sistema do salão (desenho da assinatura na tela), valendo para a ficha de anamnese e para o termo de consentimento deste documento. Código do documento: "+String(t.token||"").slice(0,12).toUpperCase(),{size:8.3,color:GR});
   const half=(CW-30)/2, sy=y+8;
-  const img=(src,x)=>{if(!src)return;try{const pr=doc.getImageProperties(src),bw=half-20,bh=62,k=Math.min(bw/pr.width,bh/pr.height),w=pr.width*k,h=pr.height*k;doc.addImage(src,"PNG",x+10+(bw-w)/2,sy+(bh-h),w,h,undefined,"FAST")}catch(e){}};
+  const img=(src,x)=>{if(!src)return;try{const pr=doc.getImageProperties(src),bw=half-20,bh=62,k=Math.min(bw/pr.width,bh/pr.height),w=pr.width*k,h=pr.height*k;doc.addImage(src,/^data:image\/jpe?g/i.test(src)?"JPEG":"PNG",x+10+(bw-w)/2,sy+(bh-h),w,h,undefined,"FAST")}catch(e){}};
   img(t.cliente_assinatura,M);img(t.prof_assinatura,M+half+30);
   y=sy+70;doc.setDrawColor(0);doc.line(M,y,M+half,y);doc.line(M+half+30,y,W-M,y);
   doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(menor?"Assinatura do(a) responsável legal":"Assinatura da cliente",M+half/2,y+12,{align:"center"});doc.text("Assinatura da profissional",M+half+30+half/2,y+12,{align:"center"});
@@ -126,19 +126,26 @@ function buildPDF(t){
 function nomeArquivo(t){const n=clean((t.parte2||{}).nome||"cliente").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"");return `Anamnese_e_Termo_${n||"cliente"}_${fmtDate((t.parte2||{}).data).replace(/\//g,"-")}.pdf`}
 function carregarJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,err)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=ok;s.onerror=()=>err(new Error("Não consegui carregar o gerador de PDF"));document.head.appendChild(s)})}
 
-/* Quadro de assinatura com o dedo ou o mouse */
+/* Quadro de assinatura com o dedo ou o mouse.
+   Guarda os TRAÇOS (não só a imagem da tela): no iPhone a tela "redimensiona" ao rolar a página e isso
+   apagava o desenho; agora redesenha na hora e a imagem final é gerada a partir dos traços. */
 function padAssinatura(canvas){
-  const ctx=canvas.getContext("2d");let des=false,vazio=true,ult=null;
-  const ajustar=()=>{const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;const img=vazio?null:canvas.toDataURL();canvas.width=Math.max(10,r.width*dpr);canvas.height=Math.max(10,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.2;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";if(img){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=img}};
-  const pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const ctx=canvas.getContext("2d");let des=false,tracos=[],atual=null,larg=0,alt=0;
+  const estilo=(c,esp)=>{c.lineWidth=esp;c.lineCap="round";c.lineJoin="round";c.strokeStyle="#111"};
+  const desenhar=(c,w,h,esp)=>{estilo(c,esp);tracos.forEach(t=>{if(!t.length)return;c.beginPath();c.moveTo(t[0][0]*w,t[0][1]*h);if(t.length===1)c.lineTo(t[0][0]*w+.1,t[0][1]*h+.1);for(let k=1;k<t.length;k++)c.lineTo(t[k][0]*w,t[k][1]*h);c.stroke()})};
+  const ajustar=()=>{const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;if(Math.abs(r.width-larg)<1&&Math.abs(r.height-alt)<1)return;larg=r.width;alt=r.height;
+    const dpr=window.devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);desenhar(ctx,r.width,r.height,2.2)};
+  const pos=e=>{const r=canvas.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
   canvas.style.touchAction="none";
-  canvas.addEventListener("pointerdown",e=>{des=true;ult=pos(e);canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener("pointermove",e=>{if(!des)return;const p=pos(e);ctx.beginPath();ctx.moveTo(ult.x,ult.y);ctx.lineTo(p.x,p.y);ctx.stroke();ult=p;vazio=false});
-  const fim=()=>{des=false};canvas.addEventListener("pointerup",fim);canvas.addEventListener("pointercancel",fim);
+  canvas.addEventListener("pointerdown",e=>{e.preventDefault();ajustar();des=true;atual=[pos(e)];tracos.push(atual);try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+  canvas.addEventListener("pointermove",e=>{if(!des)return;e.preventDefault();const p=pos(e),q=atual[atual.length-1];atual.push(p);estilo(ctx,2.2);ctx.beginPath();ctx.moveTo(q[0]*larg,q[1]*alt);ctx.lineTo(p[0]*larg,p[1]*alt);ctx.stroke()});
+  const fim=()=>{des=false};canvas.addEventListener("pointerup",fim);canvas.addEventListener("pointercancel",fim);canvas.addEventListener("pointerleave",fim);
   setTimeout(ajustar,0);window.addEventListener("resize",ajustar);
-  return{limpar(){ctx.clearRect(0,0,canvas.width,canvas.height);vazio=true},vazio:()=>vazio,
-    // PNG com fundo branco, reduzido (fica leve para guardar no banco)
-    png(){const r=canvas.getBoundingClientRect(),o=document.createElement("canvas"),k=Math.min(1,500/r.width);o.width=Math.round(r.width*k);o.height=Math.round(r.height*k);const c=o.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,o.width,o.height);c.drawImage(canvas,0,0,o.width,o.height);return o.toDataURL("image/png")}};
+  const pontos=()=>tracos.reduce((t,x)=>t+x.length,0);
+  return{limpar(){tracos=[];ctx.clearRect(0,0,canvas.width,canvas.height)},
+    vazio:()=>pontos()<8,               // um toque só não vale como assinatura
+    // PNG com fundo branco, gerado a partir dos traços (fica leve para guardar no banco)
+    png(){const w=500,h=Math.max(80,Math.round(500*(alt||170)/(larg||500))),o=document.createElement("canvas");o.width=w;o.height=h;const c=o.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,w,h);desenhar(c,w,h,Math.max(2.5,2.2*w/(larg||500)));return o.toDataURL("image/jpeg",0.92)}};
 }
 
 window.TERMO={SKINS,INTRO,SEC,DECL_T,DECL_A,ALL,Q2,Q3,Q4,clean,fmtDate,fmtDH,declMenor,alertas,buildPDF,nomeArquivo,carregarJsPDF,padAssinatura};
