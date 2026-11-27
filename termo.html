@@ -230,7 +230,18 @@ function montar(){
   $("skins").innerHTML=T.SKINS.map(s=>`<label class="skin"><input type="radio" name="skin" value="${s.v}"><i class="sw" style="background:${s.c}"></i><div><b>${s.t}</b><span>${s.g}. ${s.d}</span></div><i class="tick"></i></label>`).join("");
   $("orient").innerHTML=T.SEC.map((s,k)=>`<details${k==0?" open":""}><summary>${s.t}</summary>${s.n?`<p class="sub" style="margin:6px 0 0">${s.n}</p>`:""}${s.p?`<p style="margin:6px 0">${s.p}</p>`:""}${s.i.length?`<${s.ol?"ol":"ul"}>${s.i.map(x=>`<li>${x}</li>`).join("")}</${s.ol?"ol":"ul"}>`:""}</details>`).join("");
   $("declA").textContent=T.DECL_A;$("declT").textContent=T.DECL_T;$("introT").textContent=T.INTRO;
+  if(INFO.parte2) preencher(INFO.parte2);
   syncMenor();
+}
+// ficha devolvida para corrigir: volta com tudo o que ela já tinha respondido
+function preencher(p){
+  const set=(id,v)=>{const e=$(id);if(e&&v!=null&&v!=='')e.value=v};
+  ['nome','nasc','cpf','tel','end','emerg','rnome','rcpf','rpar','outras'].forEach(k=>set(k,p[k]));
+  $('menor').checked=!!p.menor;
+  Object.entries(p.resp||{}).forEach(([id,v])=>{const r=document.querySelector(`input[name="${id}"][value="${v}"]`);if(r){r.checked=true;const q=$('q_'+id);if(q)q.querySelector('.ex').hidden=v!=='S'}});
+  Object.entries(p.ex||{}).forEach(([id,v])=>set('x_'+id,v));
+  if(p.skin){const r=document.querySelector(`input[name="skin"][value="${p.skin}"]`);if(r)r.checked=true}
+  $('sub').textContent=`${INFO.salao_nome||'Salão'} pediu um ajuste na sua ficha. O que você já respondeu está preenchido — confira, corrija o que precisar e assine de novo.`;
 }
 const ans=id=>(document.querySelector(`input[name="${id}"]:checked`)||{}).value||"";
 document.addEventListener("change",e=>{const r=e.target;if(r.type==="radio"&&r.name){if(r.name==="skin"){$("skins").classList.remove("bad");return}const q=$("q_"+r.name);if(q){q.classList.remove("bad");q.querySelector(".ex").hidden=r.value!=="S";if(r.value==="S")q.querySelector(".ex input").focus()}}});
