@@ -148,5 +148,36 @@ function padAssinatura(canvas){
     png(){const w=500,h=Math.max(80,Math.round(500*(alt||170)/(larg||500))),o=document.createElement("canvas");o.width=w;o.height=h;const c=o.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,w,h);desenhar(c,w,h,Math.max(2.5,2.2*w/(larg||500)));return o.toDataURL("image/jpeg",0.92)}};
 }
 
-window.TERMO={SKINS,INTRO,SEC,DECL_T,DECL_A,ALL,Q2,Q3,Q4,clean,fmtDate,fmtDH,declMenor,alertas,buildPDF,nomeArquivo,carregarJsPDF,padAssinatura};
+
+/* Controle de sessões: documento SEPARADO do termo assinado (o termo não é alterado).
+   t.sessoes = [{data, area, obs, prof}] */
+function buildSessoesPDF(t){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"pt",format:"a4"});
+  const p1=t.parte1||{},p2=t.parte2||{},V=v=>clean(String(v||"").trim());
+  const W=595.28,H=841.89,M=46,CW=W-2*M,YEL=[255,204,26],GR=[100,100,100];let y=M,pg=1;
+  const foot=()=>{doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...GR);doc.text("Controle de sessões – "+V(p2.nome),M,H-26);doc.text("Página "+pg,W-M,H-26,{align:"right"});doc.setTextColor(0)};
+  const kv=(lab,val,x,w)=>{doc.setFont("helvetica","bold");doc.setFontSize(7.2);doc.setTextColor(...GR);doc.text(lab,x,y);doc.setTextColor(0);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.text(doc.splitTextToSize(clean(val)||"—",w)[0],x,y+12);doc.setDrawColor(205);doc.line(x,y+15,x+w,y+15)};
+  doc.setTextColor(43,37,8);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text("CONTROLE DE SESSÕES",W/2,y+10,{align:"center"});doc.setFontSize(11.5);doc.text("DEPILAÇÃO A LASER",W/2,y+27,{align:"center"});
+  doc.setDrawColor(...YEL);doc.setLineWidth(2);doc.line(M,y+36,W-M,y+36);doc.setLineWidth(.5);doc.setTextColor(0);y+=56;
+  kv("CLIENTE",V(p2.nome),M,CW-140);kv("CPF",p2.cpf,M+CW-125,125);y+=27;
+  kv("ÁREA / REGIÃO",V(p1.area),M,CW/2-8);kv("EQUIPAMENTO (MARCA/MODELO)",V(p1.equip),M+CW/2+8,CW/2-8);y+=30;
+  const cod=String(t.token||"").slice(0,12).toUpperCase();
+  doc.setFont("helvetica","normal");doc.setFontSize(8.3);doc.setTextColor(...GR);
+  doc.splitTextToSize(clean(`Documento complementar ao Termo de Orientações e Consentimento (código ${cod})`+(t.cliente_assinou_em?`, assinado pela cliente em ${fmtDH(t.cliente_assinou_em)}`:"")+(t.prof_assinou_em?` e pela profissional em ${fmtDH(t.prof_assinou_em)}`:"")+". Este registro não altera o termo assinado."),CW).forEach(l=>{doc.text(l,M,y);y+=11});
+  doc.setTextColor(0);y+=6;
+  const cols=[["Nº",28],["DATA",62],["ÁREA",110],["PARÂMETROS / OBSERVAÇÃO",CW-28-62-110-110],["PROFISSIONAL",110]];
+  const hdr=()=>{doc.setFillColor(...YEL);doc.rect(M,y,CW,16,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.3);doc.setTextColor(43,37,8);let x=M;cols.forEach(([c,w])=>{doc.text(c,x+5,y+11);x+=w});doc.setTextColor(0);y+=16};
+  hdr();
+  const ses=(t.sessoes||[]).slice();const n=Math.max(10,ses.length);
+  for(let i=0;i<n;i++){const r=ses[i]||{};doc.setFontSize(8.6);
+    const cel=[(i+1)+"ª",r.data?fmtDate(r.data):"__/__/____",V(r.area),V(r.obs),V(r.prof)].map((v,k)=>doc.splitTextToSize(v,cols[k][1]-10));
+    const h=Math.max(18,Math.max(...cel.map(c=>c.length))*10.5+7);
+    if(y+h>H-60){foot();doc.addPage();pg++;y=M;hdr()}
+    let x=M;doc.setDrawColor(200);cel.forEach((c,k)=>{doc.rect(x,y,cols[k][1],h);doc.setFont("helvetica",k===0?"bold":"normal");c.forEach((l,j)=>doc.text(l,x+5,y+12+j*10.5));x+=cols[k][1]});y+=h}
+  y+=14;doc.setFontSize(8);doc.setTextColor(...GR);doc.text("Gerado em "+fmtDH(new Date().toISOString()),M,Math.min(y,H-40));doc.setTextColor(0);
+  foot();doc.setProperties({title:"Controle de sessões – "+V(p2.nome)});
+  return doc;
+}
+const nomeArquivoSessoes=t=>nomeArquivo(t).replace(/^Anamnese_e_Termo/,"Sessoes_Laser").replace(/_\d\d-\d\d-\d{4}\.pdf$/,"_"+fmtDate(new Date().toISOString().slice(0,10)).replace(/\//g,"-")+".pdf");
+window.TERMO={SKINS,INTRO,SEC,DECL_T,DECL_A,ALL,Q2,Q3,Q4,clean,fmtDate,fmtDH,declMenor,alertas,buildPDF,nomeArquivo,buildSessoesPDF,nomeArquivoSessoes,carregarJsPDF,padAssinatura};
 })();

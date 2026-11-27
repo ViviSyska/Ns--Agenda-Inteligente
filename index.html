@@ -1552,6 +1552,17 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
     <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-dev')">Cancelar</button><button class="btn gd" onclick="salvarTermoDevolver()">Devolver e enviar no WhatsApp</button></div>
   </div>
 </div>
+<div class="ov" id="m-termo-ses" style="z-index:950">
+  <div class="md w">
+    <div class="mh"><div class="mt" id="ts-t">🗓 CONTROLE DE SESSÕES</div><button class="xb" onclick="closeModal('m-termo-ses')">×</button></div>
+    <div class="mb">
+      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">O termo assinado <b>não muda</b>. As sessões ficam num documento separado (“Controle de sessões”), ligado ao termo pelo código dele.</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ol xs" onclick="termoSesPuxar()">↧ Puxar da agenda</button><button class="btn gh xs" onclick="termoSesAdd()">＋ Sessão</button></div>
+      <div id="ts-rows"></div>
+    </div>
+    <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-ses')">Cancelar</button><button class="btn ol" onclick="salvarTermoSes(true)">Salvar e baixar PDF</button><button class="btn gd" onclick="salvarTermoSes(false)">Salvar</button></div>
+  </div>
+</div>
 <div class="ov" id="m-dcli">
   <div class="md w">
     <div class="mh"><div class="mt" id="dcli-t">CLIENTE</div><button class="xb" onclick="closeModal('m-dcli')">×</button></div>
@@ -2090,7 +2101,7 @@ async function carregarSecao(sec){
     caixa:     ()=>sb.from('caixa').select('*').order('data',{ascending:false}),
     cfg:       ()=>sb.from('configuracoes').select('*').limit(1).single(),
     // sem a coluna pdf_gov (o PDF do gov.br é pesado — só baixa quando clicar). Se o termos-govbr.sql ainda não rodou, cai no '*'
-    termos:    async()=>{ const r=await sb.from('termos').select(TERMO_COLS).order('criado_em',{ascending:false}); return r.error?sb.from('termos').select('*').order('criado_em',{ascending:false}):r; },
+    termos:    async()=>{ const q=c=>sb.from('termos').select(c).order('criado_em',{ascending:false}); let r=await q(TERMO_COLS+',sessoes'); if(r.error) r=await q(TERMO_COLS); return r.error?q('*'):r; },
   };
   if(!loaders[sec]) return;
   const {data,error}=await loaders[sec]();
@@ -2912,7 +2923,7 @@ function termoAvisoAg(ag){
   const [cls,txt]=TERMO_ST[t.status]||['gy',t.status];
   const acao=t.status==='aguardando_cliente'?`<button class="btn ol xs" onclick="termoEnviar('${t.id}')">Reenviar link</button>`
     :t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button><button class="btn gh xs" onclick="abrirTermoDevolver('${t.id}')">↩ Corrigir</button>`
-    :`<button class="btn ol xs" onclick="termoPDF('${t.id}')">⬇ PDF</button>`;
+    :`<button class="btn ol xs" onclick="termoPDF('${t.id}')">⬇ PDF</button><button class="btn gd xs" title="Registrar esta sessão no controle de sessões" onclick="abrirTermoSes('${t.id}','${ag.id}')">🗓 Sessões ${(t.sessoes||[]).length}</button>`;
   const gov=t.pdf_gov_em?`<button class="btn gh xs" title="PDF que a cliente assinou no gov.br" onclick="termoBaixarGov('${t.id}')">📎 gov.br</button>`:'';
   return caixa('var(--bc)',`<div style="flex:1;min-width:180px"><b>📝 Termo do laser:</b> <span class="bd ${cls}">${txt}</span></div>${acao}${gov}`);
 }
@@ -2928,6 +2939,7 @@ function termoSecaoCli(cid){
       ${t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button>`:''}
       ${t.status!=='aguardando_cliente'?`<button class="btn gh xs" onclick="termoPDF('${t.id}')">⬇ PDF</button>`:''}
       ${t.pdf_gov_em?`<button class="btn gh xs" title="PDF que a cliente assinou no gov.br" onclick="termoBaixarGov('${t.id}')">📎 PDF gov.br</button>`:''}
+      ${t.status==='concluido'?`<button class="btn gd xs" title="Registrar as sessões (documento separado do termo)" onclick="abrirTermoSes('${t.id}')">🗓 Sessões ${(t.sessoes||[]).length}</button>`:''}
       ${t.status==='concluido'?`<button class="btn gh xs" title="Mandar o link do PDF para a cliente" onclick="termoEnviarPDF('${t.id}')">📲 PDF p/ cliente</button>`:''}
       ${t.status!=='aguardando_cliente'?`<button class="btn gh xs" title="A cliente corrige a ficha e assina de novo" onclick="abrirTermoDevolver('${t.id}')">↩ Corrigir</button>`:''}
       ${t.status!=='concluido'?`<button class="btn gh xs" title="Cancelar este termo" onclick="termoCancelar('${t.id}')">×</button>`:''}
@@ -3053,6 +3065,57 @@ async function termoEnviarPDF(id){
   if(!fone){ termoCopiar(id); return; }
   let ok=false; try{ ok=await waEnviarAPI(fone,txt); }catch(_){}
   if(ok) toast('PDF enviado para '+nome); else { const w=String(fone).replace(/\D/g,''); window.open('https://wa.me/'+(w.length<=11?'55'+w:w)+'?text='+encodeURIComponent(txt),'_blank'); }
+}
+// ---- CONTROLE DE SESSÕES (separado do termo assinado)
+let TS={id:null,rows:[]};
+const tsLinhaAg=(ag,t)=>({data:(ag.data||'').substring(0,10),area:termoAreasAg(ag)||((t.parte1||{}).area||''),obs:'',prof:profNomeCompleto(ag.profissional_id)||gPNm2(ag)||'',ag_id:String(ag.id)});
+function abrirTermoSes(id,agId){
+  const t=(D.termos||[]).find(x=>x.id===id); if(!t) return;
+  TS={id,rows:(t.sessoes||[]).map(r=>({...r}))};
+  if(agId&&!TS.rows.some(r=>String(r.ag_id)===String(agId))){ const ag=D.agendamentos.find(a=>String(a.id)===String(agId)); if(ag) TS.rows.push(tsLinhaAg(ag,t)); }
+  document.getElementById('ts-t').textContent='🗓 CONTROLE DE SESSÕES — '+(gCNm(t.cliente_id)||'');
+  termoSesRender(); openModal('m-termo-ses');
+}
+function termoSesLer(){ document.querySelectorAll('#ts-rows [data-i]').forEach(e=>{ const r=TS.rows[+e.dataset.i]; if(r) r[e.dataset.k]=e.value; }); }
+function termoSesRender(){
+  const v=x=>relEsc(x||'');
+  const n=Math.max(TS.rows.length,1);
+  document.getElementById('ts-rows').innerHTML=`<div class="campo-mini" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:600px;table-layout:auto"><thead><tr style="text-align:left;color:var(--text3);font-size:10px"><th style="padding:4px">Nº</th><th style="padding:4px">DATA</th><th style="padding:4px">ÁREA</th><th style="padding:4px;width:34%">PARÂMETROS / OBSERVAÇÃO</th><th style="padding:4px">PROFISSIONAL</th><th></th></tr></thead><tbody>`
+   +TS.rows.map((r,i)=>`<tr><td style="padding:3px 4px;font-weight:700">${i+1}ª</td>
+     <td style="padding:3px"><input type="date" style="width:126px" data-i="${i}" data-k="data" value="${v(r.data)}"></td>
+     <td style="padding:3px"><input data-i="${i}" data-k="area" value="${v(r.area)}"></td>
+     <td style="padding:3px"><input placeholder="Ex.: 18 J/cm², 20 ms, sem reação" data-i="${i}" data-k="obs" value="${v(r.obs)}"></td>
+     <td style="padding:3px"><input data-i="${i}" data-k="prof" value="${v(r.prof)}"></td>
+     <td><button class="btn gh xs" title="Tirar esta linha" onclick="termoSesDel(${i})">×</button></td></tr>`).join('')
+   +`</tbody></table></div>${TS.rows.length?'':'<div style="font-size:12px;color:var(--text3);padding:8px 0">Nenhuma sessão ainda. Use “Puxar da agenda” ou “＋ Sessão”.</div>'}`;
+}
+function termoSesAdd(){ termoSesLer(); const t=(D.termos||[]).find(x=>x.id===TS.id)||{}; const ult=TS.rows[TS.rows.length-1]||{}; TS.rows.push({data:dStr(new Date()),area:ult.area||((t.parte1||{}).area||''),obs:'',prof:ult.prof||((t.prof_nome)||'')}); termoSesRender(); }
+function termoSesDel(i){ termoSesLer(); TS.rows.splice(i,1); termoSesRender(); }
+// sessões de laser já atendidas desta cliente (desde o termo) que ainda não estão na lista
+function termoSesPuxar(){
+  termoSesLer(); const t=(D.termos||[]).find(x=>x.id===TS.id); if(!t) return;
+  const desde=String(t.criado_em||'').substring(0,10), hoje=dStr(new Date());
+  const ja=new Set(TS.rows.map(r=>String(r.ag_id||'')).filter(Boolean)), jaData=new Set(TS.rows.map(r=>r.data));
+  const novos=D.agendamentos.filter(a=>String(cliId(a))===String(t.cliente_id)&&agTemLaser(a)&&!isCanc(a)&&(a.data||'')>=desde&&(a.data||'')<=hoje
+     &&(['concluido','finalizado','atendimento'].includes(a.status)||(a.data||'')<hoje)&&!ja.has(String(a.id))&&!jaData.has((a.data||'').substring(0,10)))
+    .sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+  novos.forEach(a=>TS.rows.push(tsLinhaAg(a,t)));
+  TS.rows.sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'));
+  termoSesRender(); toast(novos.length?`${novos.length} sessão(ões) da agenda adicionada(s)`:'Nenhuma sessão nova na agenda',novos.length?'s':'w');
+}
+async function salvarTermoSes(pdf){
+  termoSesLer(); const t=(D.termos||[]).find(x=>x.id===TS.id); if(!t) return;
+  const ses=TS.rows.filter(r=>r.data||r.obs||r.area).map(r=>({data:r.data||'',area:(r.area||'').trim(),obs:(r.obs||'').trim(),prof:(r.prof||'').trim(),...(r.ag_id?{ag_id:r.ag_id}:{})}));
+  showLoad('Salvando...'); const r=await sb.from('termos').update({sessoes:ses}).eq('id',t.id); hideLoad();
+  if(r.error){ toast(/sessoes/.test(r.error.message)?'Rode o sessoes-laser.sql no Supabase primeiro':'Erro: '+r.error.message,'e'); return; }
+  t.sessoes=ses; closeModal('m-termo-ses'); toast('Sessões salvas ✓','s'); atualizarTelas();
+  if(S.verAgId&&document.getElementById('m-ver')?.classList.contains('open')) verAg(S.verAgId);
+  if(pdf) termoSesPDF(t.id);
+}
+async function termoSesPDF(id){
+  const t=(D.termos||[]).find(x=>x.id===id); if(!t) return;
+  try{ showLoad('Gerando PDF...'); await TERMO.carregarJsPDF(); const doc=TERMO.buildSessoesPDF(t); hideLoad(); doc.save(TERMO.nomeArquivoSessoes(t)); }
+  catch(e){ hideLoad(); toast('Não consegui gerar o PDF: '+e.message,'e'); }
 }
 // PDF que a cliente assinou no gov.br e anexou pelo link (só busca quando clica)
 async function termoBaixarGov(id){
