@@ -99,6 +99,7 @@ button:focus-visible{outline:3px solid var(--accbg);outline-offset:2px}
 .q.bad .yn label{border-color:var(--err)}
 .q .ex{margin-top:8px}
 .q .ex[hidden]{display:none}
+.stepper[hidden]{display:none}
 .stepper{display:flex;align-items:center;gap:8px;margin:0 0 20px}
 .st{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;min-height:44px;padding:0 16px 0 6px;font-size:15px}
 .st i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--ink);font-weight:700}
@@ -117,6 +118,9 @@ button:focus-visible{outline:3px solid var(--accbg);outline-offset:2px}
 .centro{text-align:center;padding:40px 10px}
 .centro h2{justify-content:center}
 .ok-ico{font-size:52px;line-height:1;margin-bottom:10px}
+.gov-passos{margin:10px 0 0;padding-left:20px;display:grid;gap:12px;text-align:left}
+.gov-passos li{line-height:1.45}.gov-passos .sec{margin:2px 0}.gov-anexar{display:inline-flex;align-items:center;cursor:pointer;font:600 16px Figtree,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:0 20px}
+.gmsg{display:block;font-size:14px;margin-top:6px}.gmsg.e{color:#b42318}.gmsg.ok{color:#067647}.gov-ok{background:#ecfdf3;color:#067647;border-radius:10px;padding:8px 12px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -213,9 +217,8 @@ let INFO=null,pad=null;
   if(!INFO){tela('🔗','Link não encontrado','Este link não existe mais. Peça para o salão enviar um novo.');return}
   if(INFO.status==='concluido'&&INFO.prof_assinatura){
     tela('📄','Ficha e termo assinados',`Assinado por você${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''} e pela profissional${INFO.prof_assinou_em?' em '+esc(T.fmtDH(INFO.prof_assinou_em)):''}.<br><br><button class="pri" type="button" id="baixar" style="flex:none">⬇ Baixar PDF assinado</button><span id="pdfmsg" style="display:block;margin-top:8px;font-size:14px"></span>`);
-    document.getElementById('baixar').addEventListener('click',async()=>{const m=document.getElementById('pdfmsg');try{m.textContent='Gerando…';await T.carregarJsPDF();const doc=T.buildPDF(INFO);doc.save(T.nomeArquivo(INFO));m.textContent='Pronto! Veja nos seus downloads.'}catch(e){m.textContent='Não consegui gerar o PDF: '+e.message}});
-    return}
-  if(INFO.status!=='aguardando_cliente'){tela('✅','Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Assim que a profissional assinar, você recebe a cópia em PDF por aqui.`);return}
+    ligarBaixar();govMostrar();return}
+  if(INFO.status!=='aguardando_cliente'){tela('✅','Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Assim que a profissional assinar, você recebe a cópia em PDF por aqui.`);govMostrar();return}
   montar();
 })();
 function montar(){
@@ -276,6 +279,38 @@ function v2(){
 document.querySelectorAll(".st").forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.go;if(k<=step){show(k);return}if(v2())show(3)}));
 $("back").addEventListener("click",()=>show(2));
 $("sigclr").addEventListener("click",()=>pad&&pad.limpar());
+
+// ===== Assinar também pelo gov.br (opcional) e anexar o PDF por este mesmo link =====
+function ligarBaixar(){const b=$('baixar');if(b)b.addEventListener('click',()=>baixarPDF($('pdfmsg')))}
+async function baixarPDF(m){try{m.textContent='Gerando…';await T.carregarJsPDF();T.buildPDF(INFO).save(T.nomeArquivo(INFO));m.textContent='Pronto! Veja nos seus downloads.'}catch(e){m.textContent='Não consegui gerar o PDF: '+e.message}}
+function govMostrar(){
+  const box=document.createElement('section');box.className='card';box.id='gov';
+  const ja=INFO.pdf_gov_em?`<p class="gov-ok">✅ PDF assinado pelo gov.br recebido em ${esc(T.fmtDH(INFO.pdf_gov_em))}. Se precisar, pode mandar de novo.</p>`:'';
+  box.innerHTML=`<h2>Quer assinar também pelo gov.br? <span class="sub" style="font-weight:400">(opcional)</span></h2>
+  ${ja}<ol class="gov-passos">
+    <li><button type="button" class="sec" id="gbaixar">⬇ Baixar o PDF da ficha</button><span id="gmsg1" class="gmsg"></span></li>
+    <li>Abra o <a href="https://assinador.iti.br" target="_blank" rel="noopener">assinador do gov.br</a>, entre com sua conta gov.br, envie o PDF e assine. Depois baixe o PDF assinado.</li>
+    <li><label class="sec gov-anexar" for="garq">📎 Anexar o PDF assinado</label><input type="file" id="garq" accept="application/pdf,.pdf" hidden><span id="gmsg2" class="gmsg" role="status"></span></li>
+  </ol>`;
+  $('tela').appendChild(box);
+  $('gbaixar').addEventListener('click',()=>baixarPDF($('gmsg1')));
+  $('garq').addEventListener('change',e=>govAnexar(e.target));
+}
+async function govAnexar(inp){
+  const f=inp.files&&inp.files[0],m=$('gmsg2');inp.value='';if(!f)return;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){m.textContent='Escolha um arquivo PDF.';m.className='gmsg e';return}
+  if(f.size>6*1024*1024){m.textContent='Arquivo muito grande (máximo 6 MB).';m.className='gmsg e';return}
+  m.className='gmsg';m.textContent='Enviando…';
+  try{
+    const buf=new Uint8Array(await f.arrayBuffer());
+    if(String.fromCharCode(...buf.slice(0,5))!=='%PDF-')throw new Error('este arquivo não é um PDF');
+    let txt='';for(let i=0;i<buf.length;i+=32768)txt+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+    const assinado=/\/ByteRange\s*\[/.test(txt)&&/\/Type\s*\/Sig\b|\/FT\s*\/Sig\b|adbe\.pkcs7|ETSI\.CAdES/.test(txt);
+    await rpc('termo_anexar_gov',{p_token:token,p_nome:f.name,p_base64:btoa(txt),p_tem_assinatura:assinado});
+    INFO.pdf_gov_em=new Date().toISOString();
+    m.className='gmsg ok';m.textContent=assinado?'✅ Recebido! O salão já tem o PDF com sua assinatura do gov.br.':'Recebido, mas não encontrei assinatura digital nesse PDF. Confira se baixou o arquivo depois de assinar no gov.br e mande de novo.';
+  }catch(e){m.className='gmsg e';m.textContent='Não consegui enviar: '+e.message}
+}
 let enviando=false;
 $("next").addEventListener("click",async()=>{
   if(step===2){if(v2())show(3);return}
@@ -285,6 +320,8 @@ $("next").addEventListener("click",async()=>{
   try{
     await rpc('termo_assinar',{p_token:token,p_parte2:P2(),p_parte3:{aceite:true,texto:T.DECL_T,menor:$("menor").checked},p_assinatura:pad.png()});
     tela('✅','Pronto, obrigada!',`Sua ficha e o termo foram assinados e enviados para ${esc(INFO.salao_nome||'o salão')}. A profissional assina também e você recebe uma cópia se pedir.`);
+    Object.assign(INFO,{status:'aguardando_profissional',parte2:P2(),parte3:{aceite:true,texto:T.DECL_T,menor:$("menor").checked},cliente_assinatura:pad.png(),cliente_assinou_em:new Date().toISOString(),pdf_gov_em:null});
+    govMostrar();
   }catch(e){msg("Não consegui enviar: "+e.message,"e");enviando=false;$("next").disabled=false}
 });
 }

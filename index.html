@@ -2076,6 +2076,7 @@ async function loadAll(){
 }
 
 // Carrega UMA parte dos dados do banco para a memória, sem mostrar "carregando" nem redesenhar.
+const TERMO_COLS='id,salao_id,cliente_id,agendamento_id,tipo,token,status,parte1,parte2,parte3,cliente_assinatura,cliente_assinou_em,cliente_ip,cliente_ua,prof_nome,prof_assinatura,prof_assinou_em,enviado_em,criado_em,avisado_em,pdf_enviado_em,pdf_gov_nome,pdf_gov_em,pdf_gov_assinatura_digital';
 async function carregarSecao(sec){
   const loaders = {
     profs:      ()=>sb.from('profissionais').select('*').eq('ativo',true).order('nome'),
@@ -2088,7 +2089,8 @@ async function carregarSecao(sec){
     despesas:  ()=>sb.from('despesas').select('*').order('data',{ascending:false}),
     caixa:     ()=>sb.from('caixa').select('*').order('data',{ascending:false}),
     cfg:       ()=>sb.from('configuracoes').select('*').limit(1).single(),
-    termos:    ()=>sb.from('termos').select('*').order('criado_em',{ascending:false}),
+    // sem a coluna pdf_gov (o PDF do gov.br é pesado — só baixa quando clicar). Se o termos-govbr.sql ainda não rodou, cai no '*'
+    termos:    async()=>{ const r=await sb.from('termos').select(TERMO_COLS).order('criado_em',{ascending:false}); return r.error?sb.from('termos').select('*').order('criado_em',{ascending:false}):r; },
   };
   if(!loaders[sec]) return;
   const {data,error}=await loaders[sec]();
@@ -2890,10 +2892,12 @@ const agTemLaser = ag => (ag.svcs||[]).some(svcEhLaser);
 const termosDaCli = cid => (D.termos||[]).filter(t=>String(t.cliente_id)===String(cid) && t.status!=='cancelado');
 const termoLink = t => location.origin + location.pathname.replace(/[^/]*$/,'') + 'termo.html?t=' + t.token;
 const TERMO_ST={aguardando_cliente:['gy','⏳ Esperando a cliente preencher'],aguardando_profissional:['gd','✍️ Cliente assinou — falta você assinar'],concluido:['gr','✅ Assinado pelas duas']};
-let _termosVistos=null;
+let _termosVistos=null, _termosGov=null;
 function termosAvisarNovos(lista){
-  const ant=_termosVistos; _termosVistos=new Map(lista.map(t=>[t.id,t.status]));
+  const ant=_termosVistos, antGov=_termosGov; _termosVistos=new Map(lista.map(t=>[t.id,t.status])); _termosGov=new Map(lista.map(t=>[t.id,t.pdf_gov_em||'']));
   if(!ant) return;
+  lista.filter(t=>t.pdf_gov_em&&antGov&&antGov.has(t.id)&&antGov.get(t.id)!==t.pdf_gov_em).forEach(t=>
+    toast(`📎 ${gCNm(t.cliente_id)||'Cliente'} anexou o termo assinado pelo gov.br${t.pdf_gov_assinatura_digital===false?' (sem assinatura digital — confira)':''}`,'w'));
   lista.filter(t=>t.status==='aguardando_profissional'&&ant.get(t.id)==='aguardando_cliente').forEach(t=>{
     toast(`✍️ ${gCNm(t.cliente_id)||'Cliente'} preencheu e assinou o termo do laser — falta a sua assinatura`,'w');
     try{ if('Notification' in window&&Notification.permission==='granted'&&document.hidden) new Notification('Termo assinado',{body:(gCNm(t.cliente_id)||'Cliente')+' assinou. Falta a sua assinatura.'}); }catch(_){}
@@ -2909,7 +2913,8 @@ function termoAvisoAg(ag){
   const acao=t.status==='aguardando_cliente'?`<button class="btn ol xs" onclick="termoEnviar('${t.id}')">Reenviar link</button>`
     :t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button><button class="btn gh xs" onclick="abrirTermoDevolver('${t.id}')">↩ Corrigir</button>`
     :`<button class="btn ol xs" onclick="termoPDF('${t.id}')">⬇ PDF</button>`;
-  return caixa('var(--bc)',`<div style="flex:1;min-width:180px"><b>📝 Termo do laser:</b> <span class="bd ${cls}">${txt}</span></div>${acao}`);
+  const gov=t.pdf_gov_em?`<button class="btn gh xs" title="PDF que a cliente assinou no gov.br" onclick="termoBaixarGov('${t.id}')">📎 gov.br</button>`:'';
+  return caixa('var(--bc)',`<div style="flex:1;min-width:180px"><b>📝 Termo do laser:</b> <span class="bd ${cls}">${txt}</span></div>${acao}${gov}`);
 }
 // seção na ficha da cliente
 function termoSecaoCli(cid){
@@ -2918,10 +2923,11 @@ function termoSecaoCli(cid){
   return `<div style="display:flex;align-items:center;font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px">📝 FICHA E TERMO DO LASER<div style="flex:1"></div><button class="btn ol xs" onclick="abrirTermo1('${cid}','')">＋ Novo (parte 1)</button></div>
   <div style="margin-bottom:14px">${ts.length?ts.map(t=>{ const [cls,txt]=TERMO_ST[t.status]||['gy',t.status];
     return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:var(--brd);border-radius:var(--r2);margin-bottom:6px;font-size:12px">
-      <div style="flex:1;min-width:160px"><span class="bd ${cls}">${txt}</span><div style="color:var(--text3);margin-top:3px">${relEsc((t.parte1||{}).area||'')} · criado ${fBR(String(t.criado_em||'').substring(0,10))}${t.cliente_assinou_em?' · cliente assinou '+fBR(String(t.cliente_assinou_em).substring(0,10)):''}</div></div>
+      <div style="flex:1;min-width:160px"><span class="bd ${cls}">${txt}</span><div style="color:var(--text3);margin-top:3px">${relEsc((t.parte1||{}).area||'')} · criado ${fBR(String(t.criado_em||'').substring(0,10))}${t.cliente_assinou_em?' · cliente assinou '+fBR(String(t.cliente_assinou_em).substring(0,10)):''}${t.pdf_gov_em?' · gov.br '+(t.pdf_gov_assinatura_digital===false?'⚠ sem assinatura digital':'✓')+' '+fBR(String(t.pdf_gov_em).substring(0,10)):''}</div></div>
       ${t.status==='aguardando_cliente'?`<button class="btn gh xs" onclick="termoEnviar('${t.id}')">Reenviar</button><button class="btn gh xs" onclick="termoCopiar('${t.id}')">Copiar link</button>`:''}
       ${t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button>`:''}
       ${t.status!=='aguardando_cliente'?`<button class="btn gh xs" onclick="termoPDF('${t.id}')">⬇ PDF</button>`:''}
+      ${t.pdf_gov_em?`<button class="btn gh xs" title="PDF que a cliente assinou no gov.br" onclick="termoBaixarGov('${t.id}')">📎 PDF gov.br</button>`:''}
       ${t.status==='concluido'?`<button class="btn gh xs" title="Mandar o link do PDF para a cliente" onclick="termoEnviarPDF('${t.id}')">📲 PDF p/ cliente</button>`:''}
       ${t.status!=='aguardando_cliente'?`<button class="btn gh xs" title="A cliente corrige a ficha e assina de novo" onclick="abrirTermoDevolver('${t.id}')">↩ Corrigir</button>`:''}
       ${t.status!=='concluido'?`<button class="btn gh xs" title="Cancelar este termo" onclick="termoCancelar('${t.id}')">×</button>`:''}
@@ -3048,6 +3054,19 @@ async function termoEnviarPDF(id){
   let ok=false; try{ ok=await waEnviarAPI(fone,txt); }catch(_){}
   if(ok) toast('PDF enviado para '+nome); else { const w=String(fone).replace(/\D/g,''); window.open('https://wa.me/'+(w.length<=11?'55'+w:w)+'?text='+encodeURIComponent(txt),'_blank'); }
 }
+// PDF que a cliente assinou no gov.br e anexou pelo link (só busca quando clica)
+async function termoBaixarGov(id){
+  showLoad('Baixando...');
+  const {data,error}=await sb.from('termos').select('pdf_gov,pdf_gov_nome').eq('id',id).single();
+  hideLoad();
+  if(error||!data||!data.pdf_gov){ toast('Não encontrei o PDF do gov.br'+(error?': '+error.message:''),'e'); return; }
+  const bin=atob(data.pdf_gov), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const t=(D.termos||[]).find(x=>x.id===id)||{};
+  const nome=(window.TERMO?TERMO.nomeArquivo(t).replace(/\.pdf$/,''):'Termo')+'_gov.br.pdf';
+  const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+  const a=document.createElement('a'); a.href=url; a.download=nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
 // devolve para a cliente corrigir: volta a "esperando a cliente", mantém as respostas e apaga as assinaturas
 let TD={id:null};
 function abrirTermoDevolver(id){
@@ -3060,8 +3079,11 @@ async function salvarTermoDevolver(){
   const motivo=(document.getElementById('td-motivo').value||'').trim(), area=(document.getElementById('td-area').value||'').trim();
   const upd={status:'aguardando_cliente',cliente_assinatura:null,cliente_assinou_em:null,cliente_ip:null,cliente_ua:null,prof_assinatura:null,prof_assinou_em:null,parte3:null,parte1:{...(t.parte1||{}),area:area||(t.parte1||{}).area}};
   showLoad('Devolvendo...');
-  let r=await sb.from('termos').update({...upd,avisado_em:null,pdf_enviado_em:null}).eq('id',t.id);
+  const gov={pdf_gov:null,pdf_gov_nome:null,pdf_gov_em:null,pdf_gov_assinatura_digital:null};
+  let r=await sb.from('termos').update({...upd,avisado_em:null,pdf_enviado_em:null,...gov}).eq('id',t.id);
+  if(r.error&&/pdf_gov/.test(r.error.message)) r=await sb.from('termos').update({...upd,avisado_em:null,pdf_enviado_em:null}).eq('id',t.id);
   if(r.error&&/avisado_em|pdf_enviado_em/.test(r.error.message)) r=await sb.from('termos').update(upd).eq('id',t.id);
+  if(!r.error){ delete gov.pdf_gov; Object.assign(upd,gov); }
   hideLoad();
   if(r.error){ toast('Erro: '+r.error.message,'e'); return; }
   Object.assign(t,upd); if(_termosVistos) _termosVistos.set(t.id,'aguardando_cliente');
