@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ficha e termo — Depilação a laser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calmo, clínico e acolhedor — uma ficha de clínica estética bem feita.
+IDEA: a ficha de anamnese em papel, preenchida em uma coluna tranquila.
+PICTURE: o próprio formulário em três passos, Sim/Não e tons de pele grandes.
+COLOUR and TYPE: branco + amarelo do salão + tons de pele; Fraunces nos títulos, Figtree no texto.
+LAYOUT: uma coluna de até 720px, seções numeradas em cartões, botão fixo de gerar PDF.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fffbe8,#16140c);--card:light-dark(#ffffff,#211e12);--ink:light-dark(#2b2508,#f6f1dc);
+--muted:light-dark(#6f6750,#bdb497);--line:light-dark(#efe4b8,#3d3720);--acc:light-dark(#8a6500,#ffd43b);
+--yel:#ffcc1a;--onyel:#2b2508;--accbg:light-dark(#fff3c4,#3a3212);--ok:light-dark(#2f6d4f,#8fd3b1);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 120px}
+header h1{font:600 clamp(28px,5vw,40px)/1.08 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+header p{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-bottom:16px}
+.card h2{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0 0 4px;color:var(--ink);display:flex;gap:10px;align-items:center}
+.card h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yel);flex:none}
+header{border-top:6px solid var(--yel);padding-top:18px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
+.f{display:flex;flex-direction:column;gap:5px;grid-column:span 6}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+@media(max-width:600px){.f.h,.f.t{grid-column:span 6}}
+label{font-size:14px;font-weight:600}
+label .r{color:var(--err)}
+input,textarea{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
+.card{overflow:hidden}
+input:focus,textarea:focus{outline:none;border-color:var(--yel);box-shadow:0 0 0 3px var(--accbg)}
+.bad{border-color:var(--err)!important}
+.skins{display:grid;gap:10px}
+.skin{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--bg);min-height:64px}
+.skin input{position:absolute;opacity:0;pointer-events:none}
+.sw{flex:none;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.2)}
+.skin b{display:block;font-size:15.5px;line-height:1.3}
+.skin span{display:block;color:var(--muted);font-size:14px}
+.skin .tick{margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line)}
+.skin:has(input:checked){border-color:var(--yel);background:var(--accbg)}
+.skin:has(input:checked) .tick{border-color:var(--acc);background:radial-gradient(var(--acc) 45%,transparent 50%)}
+.skin:has(input:focus-visible){box-shadow:0 0 0 3px var(--accbg)}
+.skins.bad .skin{border-color:var(--err)}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+details ol,details ul{margin:6px 0 4px;padding-left:22px;color:var(--ink);font-size:15px}
+details li{margin-bottom:6px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:600;padding:6px 0}
+.check input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--acc);margin-top:1px}
+.decl{font-size:15px;margin:0 0 10px}
+.sh{font:600 17px/1.2 Fraunces,Georgia,serif;margin:22px 0 4px}
+.ses{display:grid;grid-template-columns:44px 170px minmax(0,1fr) 44px;gap:8px;align-items:start;margin-bottom:10px}
+.ses .n{width:44px;height:46px;border-radius:10px;background:var(--yel);color:var(--onyel);font-weight:700;display:grid;place-items:center}
+.ses textarea{min-height:46px;height:46px}
+.ses .x{min-height:46px;height:46px;padding:0;width:44px;font-size:20px;line-height:1}
+@media(max-width:600px){.ses{grid-template-columns:44px minmax(0,1fr) 44px}.ses textarea{grid-column:1/-1}}
+.add{width:100%}
+.resp{margin-top:14px;padding:14px;border-radius:12px;background:var(--accbg);border:1px solid var(--line)}
+.minor{font-weight:600}
+#declMenor{font-size:15px;margin:0 0 10px;padding:10px 12px;border-left:4px solid var(--yel);background:var(--accbg);border-radius:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 16px Figtree,system-ui,sans-serif;border-radius:12px;min-height:48px;padding:0 20px;cursor:pointer;border:1.5px solid var(--acc)}
+.pri{background:var(--yel);color:var(--onyel);border-color:var(--yel);flex:1 1 220px}
+.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:3px solid var(--accbg);outline-offset:2px}
+#msg{flex-basis:100%;font-size:14px;margin:0;min-height:0}
+#msg.e{color:var(--err)}#msg.o{color:var(--ok)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;font-size:15px}
+.steps li{counter-increment:s;padding-left:34px;position:relative;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--yel);color:var(--onyel);font-weight:700;font-size:13px;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){.skin{transition:border-color .15s,background .15s}}
+.qs{display:grid;gap:0}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:2px}
+.q .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.q .t{font-size:15.5px;flex:1 1 260px}
+.q .t b{color:var(--acc);margin-right:4px}
+.yn{display:flex;gap:6px;flex:none}
+.yn label{position:relative;display:grid;place-items:center;min-width:64px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;background:var(--bg)}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label:has(input:checked){background:var(--yel);border-color:var(--yel);color:var(--onyel)}
+.yn label:has(input:focus-visible){box-shadow:0 0 0 3px var(--accbg)}
+.q.bad .yn label{border-color:var(--err)}
+.q .ex{margin-top:8px}
+.q .ex[hidden]{display:none}
+.stepper{display:flex;align-items:center;gap:8px;margin:0 0 20px}
+.st{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;min-height:44px;padding:0 16px 0 6px;font-size:15px}
+.st i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--ink);font-weight:700}
+.st.on{border-color:var(--yel);color:var(--ink)}.st.on i{background:var(--yel);color:var(--onyel)}
+.st.done i{background:var(--ink);color:var(--card)}
+.stepper .ln{flex:1 1 20px;height:2px;background:var(--line);max-width:60px}
+.st i{flex:none}
+@media(max-width:600px){.stepper{gap:4px}.stepper .ln{display:none}.st{flex:1 1 0;justify-content:center;gap:6px;padding:0 8px 0 5px;font-size:14px}.st i{width:26px;height:26px}}
+@media(prefers-reduced-motion:no-preference){#p1,#p2{animation:fi .25s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}}}
+
+.sig{width:100%;height:170px;border:1.5px dashed var(--acc);border-radius:12px;background:#fff;display:block}
+.sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
+.sigbar button{min-height:36px;padding:0 12px;font-size:14px}
+.p1{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 16px;font-size:15px}
+.p1 div span{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+.centro{text-align:center;padding:40px 10px}
+.centro h2{justify-content:center}
+.ok-ico{font-size:52px;line-height:1;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<header>
+  <h1>Ficha e termo — Depilação a laser</h1>
+  <p id="sub">Carregando…</p>
+  <nav class="stepper" aria-label="Passos" id="stepper" hidden>
+    <button type="button" class="st on" data-go="2"><i>1</i> Sua ficha</button>
+    <span class="ln"></span>
+    <button type="button" class="st" data-go="3"><i>2</i> Termo e assinatura</button>
+  </nav>
+</header>
+<div id="tela"></div>
+<form id="f" novalidate hidden>
+<div id="p2">
+<section class="card" id="p1box"></section>
+<section class="card">
+  <h2>Identificação</h2>
+  <div class="grid">
+    <div class="f"><label for="nome">Nome completo <span class="r">*</span></label><input id="nome" autocomplete="name"></div>
+    <div class="f t"><label for="nasc">Data de nascimento</label><input id="nasc" type="date"></div>
+    <div class="f t"><label for="cpf">CPF <span class="r">*</span></label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></div>
+    <div class="f t"><label for="tel">Telefone / WhatsApp</label><input id="tel" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15"></div>
+    <div class="f"><label for="end">Endereço</label><input id="end" autocomplete="street-address"></div>
+    <div class="f"><label for="emerg">Contato de emergência (nome e telefone)</label><input id="emerg"></div>
+    <div class="f"><label class="check"><input type="checkbox" id="menor"> Sou menor de idade (menos de 18 anos) — quem preenche é meu/minha responsável</label></div>
+  </div>
+  <div id="respBox" class="resp" hidden>
+    <p class="sub" style="margin:0 0 12px">A ficha e o termo serão assinados pelo(a) responsável legal.</p>
+    <div class="grid">
+      <div class="f"><label for="rnome">Nome do(a) responsável legal <span class="r">*</span></label><input id="rnome"></div>
+      <div class="f h"><label for="rcpf">CPF do responsável <span class="r">*</span></label><input id="rcpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></div>
+      <div class="f h"><label for="rpar">Parentesco <span class="r">*</span></label><input id="rpar" placeholder="Ex.: mãe, pai" list="pars"><datalist id="pars"><option value="Mãe"><option value="Pai"><option value="Tutor(a) legal"></datalist></div>
+    </div>
+  </div>
+</section>
+<section class="card"><h2>Histórico de saúde</h2><p class="sub">Marque Sim ou Não. Se responder Sim, explique.</p><div class="qs" id="q2"></div></section>
+<section class="card"><h2>Medicamentos e produtos em uso</h2><div class="qs" id="q3"></div></section>
+<section class="card"><h2>Hábitos e informações complementares</h2><div class="qs" id="q4"></div>
+  <div class="f" style="margin-top:14px"><label for="outras">Outras informações que considera importantes</label><textarea id="outras"></textarea></div></section>
+<section class="card">
+  <h2>Tipo de pele (fototipo)</h2>
+  <p class="sub">Pense em como sua pele reage ao sol sem protetor e marque a opção mais parecida. A profissional confirma na avaliação e ajusta o laser.</p>
+  <div class="skins" id="skins" role="radiogroup" aria-label="Tipo de pele"></div>
+</section>
+<section class="card">
+  <h2>Declaração da ficha</h2>
+  <p class="decl" id="declA"></p>
+  <label class="check"><input type="checkbox" id="okA"> Declaro que as informações acima são verdadeiras.</label>
+</section>
+</div>
+<div id="p3" hidden>
+<section class="card">
+  <h2>Termo de orientações</h2>
+  <p class="sub" id="introT"></p>
+  <div id="orient"></div>
+</section>
+<section class="card">
+  <h2>Declaração de ciência e consentimento</h2>
+  <p class="decl" id="declT"></p>
+  <p id="declMenor" hidden></p>
+  <label class="check"><input type="checkbox" id="okT"> Li, entendi e concordo com este termo.</label>
+</section>
+<section class="card">
+  <h2>Sua assinatura</h2>
+  <p class="sub" id="sigsub">Assine com o dedo (ou o mouse) no quadro abaixo.</p>
+  <canvas class="sig" id="sig"></canvas>
+  <div class="sigbar"><span id="signome"></span><button type="button" class="sec" id="sigclr">Limpar assinatura</button></div>
+</section>
+</div>
+</form>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in">
+  <button class="sec" type="button" id="back">← Voltar</button>
+  <button class="pri" type="button" id="next">Próximo: termo →</button>
+  <p id="msg" role="status"></p>
+</div></div>
+
+<script src="termo-dados.js"></script>
+<script>
+{
+const SUPA_URL='https://nkoklcrrdbgaqzsjjhkg.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rb2tsY3JyZGJnYXF6c2pqaGtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3OTkyNjMsImV4cCI6MjA5MjM3NTI2M30.gDjXWQjkUYTLHHSz9djLi604ZgJjUNlKrN9AnrKRzrs';
+const rpc=async(fn,body)=>{const r=await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},body:JSON.stringify(body)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Erro '+r.status));return j};
+const T=window.TERMO,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const token=new URLSearchParams(location.search).get('t')||'';
+const tela=(ico,tit,txt)=>{$('f').hidden=true;$('bar').hidden=true;$('stepper').hidden=true;$('sub').textContent='';$('tela').innerHTML=`<section class="card centro"><div class="ok-ico">${ico}</div><h2>${esc(tit)}</h2><p class="sub" style="margin:8px auto 0;max-width:46ch">${txt}</p></section>`};
+let INFO=null,pad=null;
+(async()=>{
+  if(!token){tela('🔗','Link incompleto','Peça para o salão enviar o link de novo.');return}
+  try{INFO=await rpc('termo_ver',{p_token:token})}catch(e){tela('⚠️','Não consegui abrir','Verifique a internet e abra o link de novo. ('+esc(e.message)+')');return}
+  if(!INFO){tela('🔗','Link não encontrado','Este link não existe mais. Peça para o salão enviar um novo.');return}
+  if(INFO.status!=='aguardando_cliente'){tela('✅','Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Qualquer dúvida, fale com ${esc(INFO.salao_nome||'o salão')}.`);return}
+  montar();
+})();
+function montar(){
+  const p1=INFO.parte1||{};
+  $('sub').textContent=`${INFO.salao_nome||'Salão'} — antes da sua primeira sessão, preencha sua ficha de saúde e leia o termo. Leva uns 5 minutos.`;
+  $('f').hidden=false;$('bar').hidden=false;$('stepper').hidden=false;
+  $('p1box').innerHTML=`<h2>Seu atendimento</h2><div class="p1"><div><span>PROCEDIMENTO</span>${esc(p1.proc||'Depilação a laser')}</div><div><span>ÁREA / REGIÃO</span>${esc(p1.area||'—')}</div><div><span>PROFISSIONAL</span>${esc(p1.prof||'—')}</div></div>`;
+  $('nome').value=INFO.cliente_nome||'';
+  const w=String(INFO.cliente_whatsapp||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');$('tel').value=w;mascTel();
+  const qHTML=q=>`<div class="q" id="q_${q.id}"><div class="row"><div class="t">${q.n?`<b>${q.n}.</b>`:""}${esc(q.t)}</div><div class="yn" role="radiogroup" aria-label="${esc(q.t)}"><label><input type="radio" name="${q.id}" value="S">Sim</label><label><input type="radio" name="${q.id}" value="N">Não</label></div></div><div class="ex" hidden><input id="x_${q.id}" placeholder="${esc(q.ph)}" aria-label="${esc(q.ph)}"></div></div>`;
+  [2,3,4].forEach(s=>{$("q"+s).innerHTML=T.ALL.filter(q=>q.sec===s).map(qHTML).join("")});
+  $("skins").innerHTML=T.SKINS.map(s=>`<label class="skin"><input type="radio" name="skin" value="${s.v}"><i class="sw" style="background:${s.c}"></i><div><b>${s.t}</b><span>${s.g}. ${s.d}</span></div><i class="tick"></i></label>`).join("");
+  $("orient").innerHTML=T.SEC.map((s,k)=>`<details${k==0?" open":""}><summary>${s.t}</summary>${s.n?`<p class="sub" style="margin:6px 0 0">${s.n}</p>`:""}${s.p?`<p style="margin:6px 0">${s.p}</p>`:""}${s.i.length?`<${s.ol?"ol":"ul"}>${s.i.map(x=>`<li>${x}</li>`).join("")}</${s.ol?"ol":"ul"}>`:""}</details>`).join("");
+  $("declA").textContent=T.DECL_A;$("declT").textContent=T.DECL_T;$("introT").textContent=T.INTRO;
+  syncMenor();
+}
+const ans=id=>(document.querySelector(`input[name="${id}"]:checked`)||{}).value||"";
+document.addEventListener("change",e=>{const r=e.target;if(r.type==="radio"&&r.name){if(r.name==="skin"){$("skins").classList.remove("bad");return}const q=$("q_"+r.name);if(q){q.classList.remove("bad");q.querySelector(".ex").hidden=r.value!=="S";if(r.value==="S")q.querySelector(".ex input").focus()}}});
+const cpfMask=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,11);v=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");e.target.value=v};
+$("cpf").addEventListener("input",cpfMask);$("rcpf").addEventListener("input",cpfMask);
+function mascTel(){const e=$("tel");let v=e.value.replace(/\D/g,"").slice(0,11);v=v.length>10?v.replace(/(\d{2})(\d{5})(\d{0,4})/,"($1) $2-$3"):v.replace(/(\d{2})(\d{0,4})(\d{0,4})/,(m,a,b,c)=>`(${a}) ${b}${c?"-"+c:""}`);e.value=v.length>2?v:e.value.replace(/\D/g,"")}
+$("tel").addEventListener("input",mascTel);
+const P2=()=>({nome:$("nome").value.trim(),nasc:$("nasc").value,cpf:$("cpf").value,tel:$("tel").value,end:$("end").value.trim(),emerg:$("emerg").value.trim(),data:new Date().toISOString().slice(0,10),
+  menor:$("menor").checked,rnome:$("rnome").value.trim(),rcpf:$("rcpf").value,rpar:$("rpar").value.trim(),outras:$("outras").value.trim(),skin:ans("skin"),
+  resp:Object.fromEntries(T.ALL.map(q=>[q.id,ans(q.id)])),ex:Object.fromEntries(T.ALL.map(q=>[q.id,($("x_"+q.id)||{}).value||""]).filter(x=>x[1]&&ans(x[0])==="S")),declarou:$("okA").checked});
+const syncMenor=()=>{const m=$("menor").checked;$("respBox").hidden=!m;$("declMenor").hidden=!m;if(m)$("declMenor").textContent=T.declMenor(P2());
+  $("signome").textContent=(m?$("rnome").value:$("nome").value)||'';$("sigsub").textContent=m?'O(A) responsável legal assina com o dedo (ou o mouse) no quadro abaixo.':'Assine com o dedo (ou o mouse) no quadro abaixo.'};
+$("f").addEventListener("input",syncMenor);$("f").addEventListener("change",syncMenor);
+const msg=(t,c)=>{$("msg").textContent=t;$("msg").className=c||""};
+let step=2;
+const show=n=>{step=n;$("p2").hidden=n!==2;$("p3").hidden=n!==3;
+  document.querySelectorAll(".st").forEach(b=>{const k=+b.dataset.go;b.classList.toggle("on",k===n);b.classList.toggle("done",k<n)});
+  $("back").hidden=n===2;$("next").textContent=n===2?"Próximo: termo →":"Assinar e enviar";msg("");window.scrollTo(0,0);
+  if(n===3&&!pad)pad=T.padAssinatura($("sig"))};
+const fail=(first,t)=>{first.scrollIntoView({behavior:"smooth",block:"center"});msg(t,"e");return false};
+function v2(){
+  let first=null;document.querySelectorAll("#p2 .bad").forEach(x=>x.classList.remove("bad"));
+  const req=["nome","cpf"];if($("menor").checked)req.push("rnome","rcpf","rpar");
+  for(const k of req){if(!$(k).value.trim()){$(k).classList.add("bad");first=first||$(k)}}
+  for(const k of ["cpf","rcpf"]){if((k==="cpf"||$("menor").checked)&&$(k).value&&$(k).value.replace(/\D/g,"").length!==11){$(k).classList.add("bad");first=first||$(k)}}
+  if(first)return fail(first,"Preencha os campos destacados.");
+  let miss=0;T.ALL.forEach(q=>{if(!ans(q.id)){$("q_"+q.id).classList.add("bad");miss++;first=first||$("q_"+q.id)}});
+  if(first)return fail(first,`Faltam ${miss} pergunta(s) de Sim/Não.`);
+  if(!ans("skin")){$("skins").classList.add("bad");return fail($("skins"),"Escolha o tipo de pele.")}
+  if(!$("okA").checked)return fail($("okA"),"Marque a declaração da ficha para continuar.");
+  return true}
+document.querySelectorAll(".st").forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.go;if(k<=step){show(k);return}if(v2())show(3)}));
+$("back").addEventListener("click",()=>show(2));
+$("sigclr").addEventListener("click",()=>pad&&pad.limpar());
+let enviando=false;
+$("next").addEventListener("click",async()=>{
+  if(step===2){if(v2())show(3);return}
+  if(!$("okT").checked)return fail($("okT"),"Marque “Li, entendi e concordo” para assinar.");
+  if(!pad||pad.vazio())return fail($("sig"),"Faça sua assinatura no quadro.");
+  if(enviando)return;enviando=true;$("next").disabled=true;msg("Enviando…");
+  try{
+    await rpc('termo_assinar',{p_token:token,p_parte2:P2(),p_parte3:{aceite:true,texto:T.DECL_T,menor:$("menor").checked},p_assinatura:pad.png()});
+    tela('✅','Pronto, obrigada!',`Sua ficha e o termo foram assinados e enviados para ${esc(INFO.salao_nome||'o salão')}. A profissional assina também e você recebe uma cópia se pedir.`);
+  }catch(e){msg("Não consegui enviar: "+e.message,"e");enviando=false;$("next").disabled=false}
+});
+}
+</script>
+</body>
+</html>
