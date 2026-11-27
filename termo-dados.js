@@ -102,9 +102,9 @@ function buildPDF(t){
   SEC.forEach(s=>{head(s.t);if(s.n)para(s.n,{size:8.4,color:GR});if(s.p)para(s.p);s.i.forEach((tx,k)=>item(s.ol?(k+1)+".":"•",tx))});
   head("Registro da profissional");y+=4;
   kv("EQUIPAMENTO (MARCA/MODELO)",V(p1.equip),M,CW);y+=20;lbl("OBSERVAÇÃO",V(p1.obs));
-  {const c1=30,c2=90,c3=CW-c1-c2;need(130);y+=4;doc.setFillColor(...YEL);doc.rect(M,y,CW,16,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(43,37,8);
+  {const c1=30,c2=90,c3=CW-c1-c2;need(16+10*17+10);y+=4;doc.setFillColor(...YEL);doc.rect(M,y,CW,16,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(43,37,8);
    doc.text("Nº",M+c1/2,y+11,{align:"center"});doc.text("DATA",M+c1+6,y+11);doc.text("OBSERVAÇÃO",M+c1+c2+6,y+11);doc.setTextColor(0);y+=16;
-   for(let i=0;i<6;i++){doc.setDrawColor(200);doc.rect(M,y,c1,17);doc.rect(M+c1,y,c2,17);doc.rect(M+c1+c2,y,c3,17);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text((i+1)+"ª",M+c1/2,y+12,{align:"center"});doc.setFont("helvetica","normal");doc.text("___/___/______",M+c1+6,y+12);y+=17}y+=6}
+   for(let i=0;i<10;i++){doc.setDrawColor(200);doc.rect(M,y,c1,17);doc.rect(M+c1,y,c2,17);doc.rect(M+c1+c2,y,c3,17);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text((i+1)+"ª",M+c1/2,y+12,{align:"center"});doc.setFont("helvetica","normal");doc.text("___/___/______",M+c1+6,y+12);y+=17}y+=6}
   head("Declaração de ciência e consentimento");para(DECL_T);if(menor)para(declMenor(p2),{bold:true});
   need(18);box(M,y+3,true);doc.setFont("helvetica","bold");doc.setFontSize(9.2);doc.text((menor?"O(A) responsável legal declarou":"A cliente declarou")+": li, entendi e concordo com este termo.",M+14,y+10);y+=20;
 
