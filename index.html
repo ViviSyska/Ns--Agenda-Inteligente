@@ -2944,7 +2944,7 @@ function abrirTermo1(cid,agId){
   const agSel=T1.agId?D.agendamentos.find(a=>String(a.id)===String(T1.agId)):null;
   const areas=agSel?termoAreasAg(agSel):'';
   const prof=(agSel&&gPNm2(agSel))||ult.prof||(S.user&&S.user.nome)||'';
-  const v={prof, proc:'Depilação a laser', area:areas, equip:ult.equip||'', obs:'', pele:'', aten:'', adia:''};
+  const v={prof, proc:'Depilação a laser', area:areas, equip:ult.equip||'Adena Laser', obs:'', pele:'', aten:'', adia:''};
   Object.entries(v).forEach(([k,x])=>{ const e=document.getElementById('t1-'+k); if(e) e.value=x; });
   document.getElementById('t1-cli').textContent=gCNm(cid)||'';
   openModal('m-termo1');
