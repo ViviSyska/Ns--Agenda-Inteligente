@@ -1346,7 +1346,8 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
     <div class="mb">
       <input type="hidden" id="prf-eid">
       <div class="fg">
-        <div class="fgr"><label>NOME *</label><input id="prf-nm" placeholder="Nome completo"></div>
+        <div class="fgr"><label>NOME NA AGENDA *</label><input id="prf-nm" placeholder="Ex.: Iris"></div>
+        <div class="fgr"><label>NOME COMPLETO (sai na ficha, no termo e no PDF)</label><input id="prf-nc" placeholder="Ex.: Erineuda Silva Feitosa"></div>
         <div class="fgr"><label>E-MAIL (login) *</label><input type="email" id="prf-em" placeholder="email@exemplo.com"></div>
         <div class="fgr"><label id="prf-pw-l">SENHA PROVISÓRIA *</label><input type="password" id="prf-pw" placeholder="Mínimo 6 caracteres — ela pode trocar depois"></div>
         <div class="fg fg2">
@@ -2925,7 +2926,7 @@ function termo1TrocarAg(){
   const id=document.getElementById('t1-ag').value; T1.agId=id||null;
   const ag=id?D.agendamentos.find(a=>String(a.id)===String(id)):null; if(!ag) return;
   const ar=termoAreasAg(ag); if(ar) document.getElementById('t1-area').value=ar;
-  const pn=gPNm2(ag); if(pn) document.getElementById('t1-prof').value=pn;
+  const pn=profNomeCompleto(ag.profissional_id)||gPNm2(ag); if(pn) document.getElementById('t1-prof').value=pn;
 }
 const termoAreasAg = ag => (ag.svcs||[]).filter(svcEhLaser).map(gSNm).map(n=>n.replace(/^Depila[çc][ãa]o\s+a\s+laser\s*/i,'').replace(/^Laser\s+/i,'')).join(', ');
 // ---- PARTE 1 (profissional)
@@ -2943,7 +2944,7 @@ function abrirTermo1(cid,agId){
   sel.value=T1.agId||'';
   const agSel=T1.agId?D.agendamentos.find(a=>String(a.id)===String(T1.agId)):null;
   const areas=agSel?termoAreasAg(agSel):'';
-  const prof=(agSel&&gPNm2(agSel))||ult.prof||(S.user&&S.user.nome)||'';
+  const prof=(agSel&&(profNomeCompleto(agSel.profissional_id)||gPNm2(agSel)))||ult.prof||(S.user&&S.user.nome)||'';
   const v={prof, proc:'Depilação a laser', area:areas, equip:ult.equip||'Adena Laser', obs:'', pele:'', aten:'', adia:''};
   Object.entries(v).forEach(([k,x])=>{ const e=document.getElementById('t1-'+k); if(e) e.value=x; });
   document.getElementById('t1-cli').textContent=gCNm(cid)||'';
@@ -5534,16 +5535,24 @@ function abrirProf(id){
   if(id){
     const p=D.profs.find(x=>x.id===id); if(!p)return;
     document.getElementById('m-prf-t').textContent='EDITAR PROFISSIONAL';
-    document.getElementById('prf-nm').value=p.nome; document.getElementById('prf-em').value=p.email; document.getElementById('prf-em').disabled=true; document.getElementById('prf-pw-l').textContent='NOVA SENHA (deixe vazio para manter)';
+    document.getElementById('prf-nm').value=p.nome; document.getElementById('prf-nc').value=p.nome_completo||''; document.getElementById('prf-em').value=p.email; document.getElementById('prf-em').disabled=true; document.getElementById('prf-pw-l').textContent='NOVA SENHA (deixe vazio para manter)';
     document.getElementById('prf-pw').value=''; document.getElementById('prf-cm').value=p.comissao||p.com||'';
     document.getElementById('prf-en').value=p.entrada||'08:00'; document.getElementById('prf-sa').value=p.saida||'18:00';
   } else {
     document.getElementById('m-prf-t').textContent='NOVO PROFISSIONAL'; document.getElementById('prf-em').disabled=false; document.getElementById('prf-pw-l').textContent='SENHA PROVISÓRIA *';
-    ['prf-nm','prf-em','prf-pw','prf-cm'].forEach(id=>{ document.getElementById(id).value=''; });
+    ['prf-nm','prf-nc','prf-em','prf-pw','prf-cm'].forEach(id=>{ document.getElementById(id).value=''; });
     document.getElementById('prf-en').value='08:00'; document.getElementById('prf-sa').value='18:00';
   }
   openModal('m-prf');
 }
+// nome completo da profissional (documentos). Fica separado do nome curto que aparece na agenda.
+async function prfSalvarNomeCompleto(alvo){
+  const nc=(document.getElementById('prf-nc')?.value||'').trim();
+  let q=sb.from('profissionais').update({nome_completo:nc||null});
+  q=alvo.id?q.eq('id',alvo.id):q.eq('email',alvo.email);
+  const r=await q; if(r.error&&/nome_completo/.test(r.error.message)) toast('Rode o nome-completo.sql no Supabase para guardar o nome completo','w');
+}
+const profNomeCompleto = pid => { const p=D.profs.find(x=>String(x.id)===String(pid)); return p?(p.nome_completo||p.nome):''; };
 async function salvarPrf(){
   const nm=document.getElementById('prf-nm').value.trim(); const em=document.getElementById('prf-em').value.trim(); const pw=document.getElementById('prf-pw').value; const eid=document.getElementById('prf-eid').value;
   if(!nm||!em){ toast('Nome e e-mail obrigatórios','e'); return; }
@@ -5557,10 +5566,12 @@ async function salvarPrf(){
       const r=await sb.rpc('redefinir_senha_profissional',{p_prof:eid,p_senha:pw});
       if(r.error){ hideLoad(); toast(r.error.message,'e'); return; }
     }
+    await prfSalvarNomeCompleto({id:eid});
     toast('Profissional atualizado!');
   } else {
     const {error}=await sb.rpc('criar_profissional',{p_nome:nm,p_email:em,p_senha:pw,p_comissao:com,p_entrada:ent,p_saida:sai});
     if(error){ hideLoad(); toast(/duplicate|unique/i.test(error.message)?'Esse e-mail já é profissional deste salão':error.message,'e'); return; }
+    await prfSalvarNomeCompleto({email:em});
     toast('Profissional criado! Passe o e-mail e a senha provisória para ela.');
   }
   await reloadSection('profs'); hideLoad(); closeModal('m-prf'); renderConfig(); popProfs();
