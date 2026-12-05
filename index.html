@@ -5761,22 +5761,40 @@ function serieTexto(se){
 }
 // Cria só o PRÓXIMO agendamento de cada série, depois que o anterior passou
 let _serieBusy=false;
+// pacote(s) da série = os do agendamento que originou a repetição (o mais antigo da série que tem pacote)
+function seriePacotes(se){
+  const l=D.agendamentos.filter(a=>a.serie_id===se.id&&!isCancelado(a)&&agPkgIds(a).length).sort((a,b)=>((a.data||'')+a.hora).localeCompare((b.data||'')+b.hora));
+  return l.length?agPkgIds(l[0]):[];
+}
 async function serieGerar(){
   if(_serieBusy||S.user?.role!=='admin') return; _serieBusy=true;
   try{
-    const hoje=dStr(new Date()); let criou=0;
+    const hoje=dStr(new Date()); let criou=0, ajustou=0;
+    // repetições já criadas sem o pacote (antes desta correção): coloca o pacote nas que ainda não foram atendidas
+    for(const se of (D.series||[])){
+      const pk=seriePacotes(se); if(!pk.length) continue;
+      for(const a of D.agendamentos.filter(a=>a.serie_id===se.id&&!agPkgIds(a).length&&!isCancelado(a)&&['pendente','confirmado'].includes(a.status)&&!(gAgPago(a)>0.009))){
+        let r=await sb.from('agendamentos').update({pacote_id:pk[0],pacote_ids:pk}).eq('id',a.id);
+        if(r.error&&/pacote_ids/.test(r.error.message||'')) r=await sb.from('agendamentos').update({pacote_id:pk[0]}).eq('id',a.id);
+        if(!r.error){ a.pacote_id=pk[0]; a.pacote_ids=pk; ajustou++; }
+      }
+    }
     for(const se of (D.series||[])){
       if(!se.ativa) continue;
       if(se.ultima_gerada&&String(se.ultima_gerada).substring(0,10)>=hoje) continue; // ainda tem um futuro
       const d=serieProxima(se); if(!d) continue;
       if(D.agendamentos.some(a=>a.serie_id===se.id&&(a.data||'').substring(0,10)===d)){ continue; }
-      const {data:ins,error}=await sb.from('agendamentos').insert({cliente_id:se.cliente_id,profissional_id:se.profissional_id,data:d,hora:se.hora,duracao_total:se.duracao_total||30,status:'pendente',observacoes:se.observacoes||null,forcar:true,saldo_devedor:null,serie_id:se.id}).select().single();
+      const base={cliente_id:se.cliente_id,profissional_id:se.profissional_id,data:d,hora:se.hora,duracao_total:se.duracao_total||30,status:'pendente',observacoes:se.observacoes||null,forcar:true,saldo_devedor:null,serie_id:se.id};
+      const pk=seriePacotes(se); // o pacote vem junto (cada repetição conta como sessão do pacote)
+      let {data:ins,error}=await sb.from('agendamentos').insert(pk.length?{...base,pacote_id:pk[0],pacote_ids:pk}:base).select().single();
+      if(error&&pk.length&&/pacote_ids/.test(error.message||'')) ({data:ins,error}=await sb.from('agendamentos').insert({...base,pacote_id:pk[0]}).select().single());
       if(error||!ins){ if(!/duplicate|unique/i.test(error?.message||'')) console.warn('serie',error); continue; }
       const sv=Array.isArray(se.servicos)?se.servicos:[];
       if(sv.length) await sb.from('agendamento_servicos').insert(sv.map(sid=>({agendamento_id:ins.id,servico_id:sid})));
       await sb.from('agendamento_series').update({ultima_gerada:d}).eq('id',se.id); se.ultima_gerada=d; criou++;
     }
-    if(criou){ await reloadSection('agendamentos'); renderAgenda(); toast(`🔁 ${criou} agendamento(s) repetido(s) criado(s)`); }
+    if(criou||ajustou){ await reloadSection('agendamentos'); renderAgenda(); try{renderComandas();}catch(_){} }
+    if(criou) toast(`🔁 ${criou} agendamento(s) repetido(s) criado(s)`); else if(ajustou) toast(`🔁 Pacote colocado em ${ajustou} agendamento(s) repetido(s)`);
   }catch(e){ console.warn('serieGerar',e); }
   _serieBusy=false;
 }
