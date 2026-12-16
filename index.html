@@ -178,7 +178,9 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
 .ag-tc{background:var(--bg3);border-bottom:1px solid var(--bc);border-right:var(--brd);padding:0 8px;display:flex;align-items:center;justify-content:flex-end;font-family:var(--fm);font-size:10px;color:var(--text3);min-height:42px}
 .ag-sl{border-bottom:1px solid var(--bc);border-right:var(--brd);min-height:42px;position:relative;cursor:pointer;transition:background .1s}
 .ag-sl:hover{background:rgba(255,215,0,.04)}
-.ag-sl.bl{background:repeating-linear-gradient(45deg,var(--bg3),var(--bg3) 5px,var(--bg2) 5px,var(--bg2) 10px);cursor:not-allowed}
+.ag-sl.bl{background:repeating-linear-gradient(45deg,var(--bg3),var(--bg3) 5px,var(--bg2) 5px,var(--bg2) 10px);cursor:pointer}
+.ag-sl.bl:hover{outline:1px dashed var(--text3);outline-offset:-2px}
+.bl-lbl{position:absolute;inset:2px 4px auto 4px;font-size:10px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .ag-ap{position:absolute;left:2px;right:2px;border-radius:5px;padding:4px 7px;font-size:11px;overflow:hidden;cursor:pointer;z-index:2;border-left:3px solid;transition:filter .15s}
 .ag-ap:hover{filter:brightness(1.12)}
 /* AGENDADO — sem cor marcante (neutro) */
@@ -881,7 +883,7 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
               <button class="iv-b" onclick="setIv(40,this)">40</button>
               <button class="iv-b" onclick="setIv(50,this)">50</button>
             </div></div>
-            <button class="btn ol sm" onclick="openModal('m-block')">🚫 Bloquear</button>
+            <button class="btn ol sm" onclick="abrirBlk()">🚫 Bloquear</button>
             <button class="btn sm" style="background:#25d366;color:#fff;border:none" onclick="enviarWhatsAppDia()">📱 WhatsApp do Dia</button>
             <button class="btn ol sm" onclick="abrirReplicarDia()">📋 Replicar Dia</button>
           </div>
@@ -1475,7 +1477,7 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
 <!-- BLOQUEIO -->
 <div class="ov" id="m-block">
   <div class="md">
-    <div class="mh"><div class="mt">BLOQUEAR HORÁRIO</div><button class="xb" onclick="closeModal('m-block')">×</button></div>
+    <div class="mh"><div class="mt" id="bl-t">BLOQUEAR HORÁRIO</div><button class="xb" onclick="closeModal('m-block')">×</button></div>
     <div class="mb">
       <div class="fg">
         <div class="fgr"><label>PROFISSIONAL</label><select id="bl-pf"></select></div>
@@ -1494,7 +1496,7 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
         <div class="fgr"><label>MOTIVO</label><input id="bl-mo" placeholder="Ex: Almoço, consulta..."></div>
       </div>
     </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-block')">Cancelar</button><button class="btn rd" onclick="salvarBlk()">BLOQUEAR</button></div>
+    <div class="mf"><button class="btn gr" id="bl-del" style="display:none;margin-right:auto" onclick="excluirBlk()">🔓 Desbloquear</button><button class="btn gh" onclick="closeModal('m-block')">Cancelar</button><button class="btn rd" id="bl-ok" onclick="salvarBlk()">BLOQUEAR</button></div>
   </div>
 </div>
 
@@ -2762,7 +2764,10 @@ function renderAgenda(){
     profs.forEach(prof=>{
       const sl=document.createElement('div'); sl.className='ag-sl';
       const blk=D.bloqueios.find(b=>(b.profissional_id||b.profId)===prof.id && (b.data||'').substring(0,10)===ds && (b.tipo==='dia'||(toMin(b.inicio||'00:00')<=t&&toMin(b.fim||'23:59')>t)));
-      if(blk){ sl.classList.add('bl'); sl.title='Bloqueado'+(blk.motivo?': '+blk.motivo:''); g.appendChild(sl); return; }
+      if(blk){ sl.classList.add('bl'); sl.title='Bloqueado'+(blk.motivo?': '+blk.motivo:'')+' — toque para desbloquear ou alterar';
+        const ini=blk.tipo==='dia'?ab:Math.max(ab,toMin(blk.inicio||'00:00'));
+        if(t<=ini&&ini<t+S.agIv) sl.innerHTML=`<div class="bl-lbl">🚫 ${relEsc(blk.motivo||'Bloqueado')}</div>`;
+        sl.onclick=()=>abrirBlk(blk.id); g.appendChild(sl); return; }
       // Agendamentos do profissional/dia
       const doDia=D.agendamentos.filter(a=>(a.profissional_id||a.profId)===prof.id && (a.data||'').substring(0,10)===ds);
       const profAgs=doDia.filter(a=>!isCanc(a));
@@ -5713,12 +5718,38 @@ function delProf(id){ confirm2('👤','EXCLUIR PROFISSIONAL','Esta ação não p
 // ============================================================
 // BLOQUEIOS
 // ============================================================
+// novo (sem id) ou alterar/desbloquear um bloqueio que já existe (toque no horário riscado da agenda)
+function abrirBlk(id){
+  const b=id?D.bloqueios.find(x=>String(x.id)===String(id)):null; S.blkId=b?b.id:null;
+  const $=k=>document.getElementById(k);
+  const pf=$('bl-pf'); if(pf&&!pf.options.length) try{ popProfs(); }catch(e){}
+  if(b){ pf.value=b.profissional_id||b.profId||''; $('bl-dt').value=(b.data||'').substring(0,10); $('bl-tp').value=b.tipo==='dia'?'dia':'horario';
+         $('bl-in').value=(b.inicio||'').substring(0,5); $('bl-fi').value=(b.fim||'').substring(0,5); $('bl-mo').value=b.motivo||''; }
+  else { $('bl-dt').value=dStr(S.agDate||new Date()); $('bl-mo').value=''; }
+  $('bl-hrs').style.display=$('bl-tp').value==='dia'?'none':'grid';
+  $('bl-t').textContent=b?'BLOQUEIO — ALTERAR OU DESBLOQUEAR':'BLOQUEAR HORÁRIO';
+  $('bl-ok').textContent=b?'SALVAR ALTERAÇÃO':'BLOQUEAR'; $('bl-del').style.display=b?'':'none';
+  openModal('m-block');
+}
 async function salvarBlk(){
   const profId2=document.getElementById('bl-pf').value; const data=document.getElementById('bl-dt').value; const tipo=document.getElementById('bl-tp').value;
+  const inicio=document.getElementById('bl-in').value, fim=document.getElementById('bl-fi').value;
   if(!profId2||!data){ toast('Selecione profissional e data','e'); return; }
+  if(tipo!=='dia'&&(!inicio||!fim||fim<=inicio)){ toast('Preencha o início e o fim (o fim depois do início)','e'); return; }
+  const row={profissional_id:profId2,data,tipo,inicio:tipo==='dia'?'00:00':inicio,fim:tipo==='dia'?'23:59':fim,motivo:document.getElementById('bl-mo').value};
   showLoad();
-  await sb.from('bloqueios').insert({profissional_id:profId2,data,tipo,inicio:document.getElementById('bl-in').value,fim:document.getElementById('bl-fi').value,motivo:document.getElementById('bl-mo').value});
-  await reloadSection('bloqueios'); hideLoad(); closeModal('m-block'); renderAgenda(); toast('Bloqueio criado!');
+  const r=S.blkId?await sb.from('bloqueios').update(row).eq('id',S.blkId):await sb.from('bloqueios').insert(row);
+  if(r.error){ hideLoad(); toast('Não consegui salvar: '+r.error.message,'e'); return; }
+  const era=S.blkId; S.blkId=null;
+  await reloadSection('bloqueios'); hideLoad(); closeModal('m-block'); renderAgenda(); toast(era?'Bloqueio alterado!':'Bloqueio criado!');
+}
+function excluirBlk(){
+  const id=S.blkId; if(!id) return;
+  confirm2('🔓','DESBLOQUEAR HORÁRIO','O horário fica livre para agendar de novo.',async()=>{
+    showLoad(); const r=await sb.from('bloqueios').delete().eq('id',id);
+    if(r.error){ hideLoad(); toast('Não consegui desbloquear: '+r.error.message,'e'); return; }
+    S.blkId=null; await reloadSection('bloqueios'); hideLoad(); closeModal('m-block'); renderAgenda(); toast('Horário desbloqueado ✓');
+  },'DESBLOQUEAR','gr');
 }
 
 // ============================================================
