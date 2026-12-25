@@ -2701,7 +2701,7 @@ function atualizarTelas(){
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('open');atualizarTelas()}}));
 
 function confirm2(ico,title,sub,cb,btnTxt='CONFIRMAR',btnCls='rd'){
-  const ICM={'⚠️':'alert','❌':'x','🗑':'trash','🗑️':'trash','🔓':'lock','↩':'repeat','✅':'check','💰':'wallet','📱':'msg','🚪':'logout'};
+  const ICM={'⚠️':'alert','❌':'x','🗑':'trash','🗑️':'trash','🔓':'lock','↩':'repeat','✅':'check','💰':'wallet','📱':'msg','🚪':'logout','🔒':'lock'};
   const ie=document.getElementById('conf-ic'); ie.innerHTML=ic(ICM[ico]||'alert'); ie.className='conf-ic '+(btnCls==='rd'?'dz':ico==='✅'?'okk':'');
   document.getElementById('conf-t').textContent=emFrase(String(title).replace(/^[^\wÀ-ÿ]+/,''));
   document.getElementById('conf-s').textContent=String(sub).replace(/^[^\wÀ-ÿ(]+/,'');
@@ -4217,6 +4217,7 @@ function atualizarAgTotal(){
   try{ nvAgRodape(); }catch(e){}
 }
 function abrirAg(data,hora,profId){
+  S.agBloqOk=null;
   S.editAgId=null;
   document.getElementById('m-ag-t').textContent='Novo agendamento';
   popCliSelect(); popProfsModal(); popPkgSelect([]);
@@ -4251,6 +4252,7 @@ function setAgStatusSel(st){
   sel.value=st;
 }
 function editAg(id){
+  S.agBloqOk=null;
   const ag=D.agendamentos.find(a=>a.id===id); if(!ag)return;
   S.editAgId=id;
   document.getElementById('m-ag-t').textContent='Editar agendamento';
@@ -4489,6 +4491,17 @@ async function salvarAg(confirmado){
     const ni=toMin(hora), nf=ni+durTotal;
     const conf=D.agendamentos.find(a=>(S.editAgId?a.id!==S.editAgId:true)&&(a.profissional_id||a.profId)===profId2&&(a.data||'').substring(0,10)===data&&a.status!=='cancelado'&&toMin(a.hora)<nf&&toMin(a.hora)+(a.duracao_total||a.durTotal||30)>ni);
     if(conf){ toast('Conflito de horário. Marque "Forçar" para continuar.','e'); return; }
+  }
+  // Dia ou horário bloqueado / salão fechado: só marca depois de confirmar
+  { const ni=toMin(hora), nf=ni+durTotal, chave=[profId2,data,hora,durTotal].join('|');
+    const bl=D.bloqueios.find(b=>(b.profissional_id||b.profId)===profId2&&(b.data||'').substring(0,10)===data&&(b.tipo==='dia'||(toMin(b.inicio||'00:00')<nf&&toMin(b.fim||'23:59')>ni)));
+    const HD=(typeof horaDia==='function')?horaDia(data):{fechado:false};
+    if((bl||HD.fechado)&&S.agBloqOk!==chave){
+      const nmP=String(gPNm(profId2)||'').split(' ')[0];
+      const motivo=bl?(bl.tipo==='dia'?`${nmP} está com o dia ${fBR(data).slice(0,5)} bloqueado`:`${nmP} tem um bloqueio das ${bl.inicio||'—'} às ${bl.fim||'—'} em ${fBR(data).slice(0,5)}`)+(bl.motivo?` (${bl.motivo})`:''):`O salão está fechado em ${fBR(data).slice(0,5)}`;
+      confirm2('🔒',bl?'Horário bloqueado':'Salão fechado neste dia',`${motivo}. Quer marcar mesmo assim?`,()=>{ S.agBloqOk=chave; salvarAg(confirmado); },'Marcar mesmo assim','rd');
+      return;
+    }
   }
   const pacote_ids=(S.agPkgs||[]).slice(); const pacote_id=pacote_ids[0]||null;
   // Valor personalizado — checa checkbox e permite valor ZERO (cortesia)
