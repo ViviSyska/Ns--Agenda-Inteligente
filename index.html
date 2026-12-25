@@ -902,7 +902,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 
 /* ---- avisos ---- */
 #tw{left:50%;right:auto;transform:translateX(-50%);bottom:28px;align-items:center}
-.tos,.tos.e,.tos.w{display:flex;align-items:center;gap:10px;min-width:0;max-width:min(560px,calc(100vw - 32px));padding:11px 18px 11px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--surface);font-weight:600;font-size:14px;box-shadow:var(--sh-3);animation:tUp .45s var(--spring)}
+.tos,.tos.e,.tos.w{display:flex;align-items:center;gap:10px;min-width:0;max-width:min(560px,calc(100vw - 32px));padding:11px 18px 11px 12px;border:0;border-radius:24px;background:var(--ink);color:var(--surface);font-weight:600;font-size:14px;box-shadow:var(--sh-3);animation:tUp .45s var(--spring)}
 .tos::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat}
 .tos.e::before{background:#EF4444 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/15px no-repeat}
 .tos.w::before{background:var(--warn-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239E4A06' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/15px no-repeat}
@@ -992,6 +992,96 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
   .lg-box h1{font-size:26px}.lg-box .muted{margin:2px 0 16px;font-size:14px}
   .lg-go{margin-top:16px}
 }
+/* ---- primitivos do novo visual ---- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .3s,border-color .3s}
+.card.hov:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.pad{padding:20px}
+.ch{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.ch h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.ch .lnk{font-size:13.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px;text-decoration:none;cursor:pointer;background:none;border:0}
+.ch .lnk:hover{color:var(--ink)}.ch .lnk svg.i{width:16px;height:16px}
+.nvg{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}
+.row{display:flex;align-items:center;gap:12px}.wrap{flex-wrap:wrap}.sp{flex:1}
+.muted{color:var(--ink-2)}.faint{color:var(--ink-3)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;padding:12px 4px;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{display:block;color:var(--ink-3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li.click{cursor:pointer;border-radius:16px;transition:background-color .2s}
+.li.click:hover{background:var(--surface-3)}
+.date{display:grid;place-items:center;align-content:center;width:48px;height:52px;border-radius:14px;background:var(--surface-2);flex:none;line-height:1}
+.date b{font-size:18px;font-weight:800}.date small{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-top:3px;text-transform:lowercase}
+.money{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.av{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;font-weight:800;font-size:14px;background:var(--y-soft);color:var(--y-ink)}
+.av.sm{width:32px;height:32px;font-size:12px}.av.xs{width:22px;height:22px;font-size:11px}.av.lg{width:64px;height:64px;font-size:20px}
+.av.c1{background:#FFE9A8;color:#6B5200}.av.c2{background:#FAD7E6;color:#8A1D52}.av.c3{background:#CDEFE7;color:#0F5E4E}.av.c4{background:#DCE6FB;color:#1F4A9C}.av.c5{background:#EADFFB;color:#5A2BA8}
+:root[data-theme=dark] .av.c1{background:rgba(255,215,0,.18);color:#FFE27A}:root[data-theme=dark] .av.c2{background:rgba(244,114,182,.18);color:#F9A8D4}:root[data-theme=dark] .av.c3{background:rgba(45,212,191,.16);color:#7DE3D1}:root[data-theme=dark] .av.c4{background:rgba(96,165,250,.16);color:#A9C8FF}:root[data-theme=dark] .av.c5{background:rgba(167,139,250,.17);color:#CDB8FF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--c-bg);color:var(--c)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-ok{--c:var(--ok);--c-bg:var(--ok-bg)}.s-info{--c:var(--info);--c-bg:var(--info-bg)}.s-neu{--c:var(--neu);--c-bg:var(--neu-bg)}
+.s-live{--c:var(--live);--c-bg:var(--live-bg)}.s-warn{--c:var(--warn);--c-bg:var(--warn-bg)}.s-bad{--c:var(--bad);--c-bg:var(--bad-bg)}.s-miss{--c:var(--miss);--c-bg:var(--miss-bg)}
+.tag{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:600;color:var(--ink-2)}
+.tag svg.i{width:16px;height:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer;transition:all .2s var(--ease)}
+.chip:hover{color:var(--ink);border-color:var(--ink-3)}
+.chip.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chip .cnt{font-size:12px;opacity:.7}
+.nv-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 16px;color:var(--ink-3)}
+.nv-empty .ic{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--surface-2);color:var(--ink-2)}
+.nv-empty b{color:var(--ink)}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:14px;color:var(--ink-2)}
+.note svg{color:var(--ink-3);margin-top:1px}.note.y{background:var(--y-soft);color:var(--ink)}.note.y svg{color:var(--y-ink)}
+.ib{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),background-color .2s}
+.ib:hover{background:var(--surface-2)}.ib:active{transform:scale(.92)}
+.ib.sm{width:36px;height:36px}.ib.ghost{background:transparent;border-color:transparent}.ib.ghost:hover{background:var(--surface-2)}
+.ib:disabled{opacity:.35;pointer-events:none}
+/* KPI */
+.kpi{padding:18px 20px;cursor:pointer}
+.kpi .lab{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.kpi .lab .ic{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--surface-2);color:var(--ink-2)}
+.kpi .lab .ic svg.i{width:18px;height:18px}
+.kpi .val{font-size:clamp(21px,2.1vw,27px);font-weight:800;margin-top:12px;letter-spacing:-.02em;white-space:nowrap}
+.kpi .sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.kpi .sub a{color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* destaque amarelo */
+.hero{position:relative;overflow:hidden;background:var(--y);color:var(--on-y);border:0;padding:24px}
+.hero::before{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.28)}
+.hero::after{content:"";position:absolute;right:60px;bottom:-140px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.18)}
+.hero>*{position:relative;z-index:1}
+.hero .big{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:10px 0 6px;cursor:pointer;white-space:nowrap}
+.hero .bar{height:10px;border-radius:999px;background:rgba(26,26,26,.14);overflow:hidden;margin-top:18px}
+.hero .bar span{display:block;height:100%;border-radius:999px;background:var(--on-y);transform-origin:left;animation:growx 1s var(--ease) .2s both}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:14px}
+.hero .facts b{font-weight:800}
+.hero .btn{background:rgba(26,26,26,.1);color:var(--on-y);box-shadow:none}
+:root[data-theme=dark] .hero{background:linear-gradient(135deg,#FFD700,#F2C200)}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* gráficos */
+.bars{display:flex;align-items:flex-end;gap:clamp(8px,2vw,22px);height:210px;padding:10px 4px 0}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;min-width:0}
+.bars .col{width:100%;max-width:64px;border-radius:14px 14px 8px 8px;background:var(--surface-3);transform-origin:bottom;animation:grow .8s var(--ease) backwards;transition:background-color .2s}
+.bars .col.on{background:var(--y)}
+.bars .b:hover .col{background:var(--y-hover)}
+.bars .v{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.bars .x{font-size:12.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.donut{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut svg{width:150px;height:150px;flex:none;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16;transition:stroke-dasharray 1s var(--ease)}
+.legend{flex:1;min-width:180px;display:flex;flex-direction:column;gap:10px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:14px}
+.legend i{width:10px;height:10px;border-radius:4px;flex:none}
+.legend .money{margin-left:auto}
+.legend small{color:var(--ink-3);font-weight:600;width:36px;text-align:right}
+.enter .a{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+@media(max-width:1100px){.s8,.s7{grid-column:span 12}.s5,.s4{grid-column:span 6}}
+@media(max-width:768px){.s5,.s4,.s3,.s6{grid-column:span 12}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero{padding:20px}.bars{height:170px}.donut svg{width:120px;height:120px}}
+@media(max-width:768px){#d-chart-sub{display:none}#go-top{bottom:calc(96px + env(safe-area-inset-bottom))}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1098,982 +1188,16 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
     <div id="ct">
       <!-- DASHBOARD -->
       <div id="sec-dashboard" class="sec active">
-        <div class="cr" id="d-cards"></div>
-        <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:16px">
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:10px">FATURAMENTO MENSAL</div>
-            <div class="bw" id="d-chart"></div>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:12px">FORMAS DE PAGAMENTO</div>
-            <div id="d-pgto"></div>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <div class="tw"><div class="th2"><span class="th2-t">Próximos agendamentos</span></div><div id="d-prox"></div></div>
-          <div class="tw"><div class="th2"><span class="th2-t">Pendentes de faturamento</span></div><div id="d-pend"></div></div>
+        <div class="nvg" id="d-wrap">
+          <section class="card hero s8 a" style="--i:1" id="d-hero"></section>
+          <section class="card pad s4 a" style="--i:2"><div class="ch"><h3>Para faturar</h3><button class="lnk" onclick="goTo('comandas',document.querySelector('.ni[onclick*=comandas]'))">Ver todas <span data-ic="chevR"></span></button></div><div class="list" id="d-pend"></div></section>
+          <div class="s12 nvg kpis" id="d-cards" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+          <section class="card pad s7 a" style="--i:7"><div class="ch"><h3 id="d-chart-t">Faturamento</h3><span class="faint" style="font-size:13px" id="d-chart-sub"></span></div><div class="bars" id="d-chart"></div><p class="faint" style="font-size:13px;margin-top:12px;display:none" id="d-chart-note"></p></section>
+          <section class="card pad s5 a" style="--i:8"><div class="ch"><h3>Formas de pagamento</h3></div><div class="donut" id="d-pgto"></div></section>
+          <section class="card pad s12 a" style="--i:9"><div class="ch"><h3>Próximos agendamentos</h3><button class="lnk" onclick="goTo('agenda',document.querySelector('.ni[onclick*=agenda]'))">Abrir agenda <span data-ic="chevR"></span></button></div><div id="d-prox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px"></div></section>
         </div>
       </div>
 
-      <!-- AGENDA -->
-      <div id="sec-agenda" class="sec">
-        <div class="ag-tb">
-          <div class="ag-nav">
-            <button onclick="agNav(-1)">‹</button>
-            <div class="ag-dl" id="ag-dl">---</div>
-            <button onclick="agNav(1)">›</button>
-            <button onclick="agToday()" style="font-size:10px;padding:4px 8px">Hoje</button>
-          </div>
-          <label class="ag-cal" title="Escolher data"><span class="ag-cal-i">📅</span><input type="date" id="ag-date-pick" onchange="agPickDate(this.value)"
-            style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:6px 10px;color:var(--text);font-size:12px;outline:none;cursor:pointer"></label>
-          <select id="ag-pf" onchange="renderAgenda()" class="ag-pf" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:6px 10px;color:var(--text);font-size:12px;outline:none">
-            <option value="">Todos profissionais</option>
-          </select>
-          <button class="btn gh sm ag-opt-btn" id="ag-opt-btn" onclick="agOpt()">⚙️ Opções</button>
-          <div class="ag-more" id="ag-more">
-            <div class="ag-iv"><div style="font-size:11px;color:var(--text3)">Intervalo (min):</div>
-            <div class="iv-g">
-              <button class="iv-b" onclick="setIv(10,this)">10</button>
-              <button class="iv-b" onclick="setIv(20,this)">20</button>
-              <button class="iv-b active" onclick="setIv(30,this)">30</button>
-              <button class="iv-b" onclick="setIv(40,this)">40</button>
-              <button class="iv-b" onclick="setIv(50,this)">50</button>
-            </div></div>
-            <button class="btn ol sm" onclick="abrirBlk()">🚫 Bloquear</button>
-            <button class="btn sm" style="background:#25d366;color:#fff;border:none" onclick="enviarWhatsAppDia()">📱 WhatsApp do Dia</button>
-            <button class="btn ol sm" onclick="abrirReplicarDia()">📋 Replicar Dia</button>
-          </div>
-        </div>
-        <div class="ag-w"><div class="ag-g" id="ag-g"></div></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
-          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:9px;height:9px;border-radius:2px;background:var(--bg3);border-left:2px solid #aaa"></div>Agendado</div>
-          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:9px;height:9px;border-radius:2px;background:#2a2000;border-left:2px solid var(--gold)"></div>Confirmado</div>
-          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:9px;height:9px;border-radius:2px;background:#1a0a2e;border-left:2px solid var(--purple)"></div>Em Atendimento</div>
-          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:9px;height:9px;border-radius:2px;background:#0d2200;border-left:2px solid var(--green)"></div>Pago</div>
-          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:9px;height:9px;border-radius:2px;background:var(--bg3);border-left:2px solid #888"></div>Cancelado</div>
-        </div>
-      </div>
-
-      <!-- CLIENTES -->
-      <div id="sec-clientes" class="sec">
-        <button class="btn gd sec-add" onclick="abrirCliente(null)">+ Novo cliente</button>
-        <div class="sh"><input class="si" placeholder="Buscar..." id="cli-s" oninput="renderClientes()"><div class="sh-sp"></div></div>
-        <div id="cli-empty" class="empty" style="display:none"><div class="empty-ic">👥</div><div class="empty-t">Nenhum cliente cadastrado</div><div class="empty-s">Clique em "+ Cliente" para adicionar</div></div>
-        <div class="c-grid" id="cli-grid"></div>
-      </div>
-
-      <!-- COMANDAS -->
-      <div id="sec-comandas" class="sec">
-        <div class="flt-row" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center">
-          <input class="si" placeholder="Buscar cliente, serviço..." id="cmd-search" oninput="renderComandas()" style="flex:1;min-width:160px">
-          <select id="cmd-f" onchange="renderComandas()" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:8px 10px;color:var(--text);font-size:12px;outline:none">
-            <option value="">Todos os status</option>
-            <option value="pendente">— Agendado</option>
-            <option value="confirmado">🟡 Confirmado</option>
-            <option value="atendimento">🟣 Em Atendimento</option>
-            <option value="finalizado">🧾 Finalizado · a pagar</option>
-            <option value="concluido">🟢 Pago</option>
-            <option value="cancelado">❌ Cancelado</option>
-            <option value="faltou">🚫 Faltou</option>
-          </select>
-          <label class="flt-dt"><span class="flt-l">De</span><input type="date" id="cmd-dt-ini" onchange="renderComandas()" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:7px 9px;color:var(--text);font-size:12px;outline:none" title="Data início"></label>
-          <span class="flt-ate" style="color:var(--text3);font-size:12px">até</span>
-          <label class="flt-dt"><span class="flt-l">Até</span><input type="date" id="cmd-dt-fim" onchange="renderComandas()" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:7px 9px;color:var(--text);font-size:12px;outline:none" title="Data fim"></label>
-          <button class="btn gh xs flt-clr" onclick="document.getElementById('cmd-dt-ini').value='';document.getElementById('cmd-dt-fim').value='';renderComandas()" title="Limpar datas"><span class="flt-x">✕</span><span class="flt-xt"> Limpar datas</span></button>
-        </div>
-        <div class="tw">
-          <table><thead><tr><th>Cliente</th><th>Serviços</th><th>Profissional</th><th>Data/hora</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tb-cmd"></tbody></table>
-        </div>
-      </div>
-
-      <!-- CAIXA -->
-      <div id="sec-caixa" class="sec">
-        <div class="cr" id="cx-cards"></div>
-        <div class="tw"><div class="th2"><span class="th2-t">Movimentações</span></div><div id="cx-list"></div></div>
-      </div>
-
-      <!-- DESPESAS -->
-      <div id="sec-despesas" class="sec">
-        <button class="btn gd sec-add" onclick="abrirDp(null)">+ Nova despesa</button>
-        <div class="cr" id="dp-cards"></div>
-        <div id="dp-empty" class="empty" style="display:none"><div class="empty-ic">💸</div><div class="empty-t">Nenhuma despesa registrada</div></div>
-        <div class="tw" id="dp-tw"><div class="th2"><span class="th2-t">Despesas</span></div>
-          <table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tb-dp"></tbody></table>
-        </div>
-      </div>
-
-      <!-- ESTOQUE / LISTA DE COMPRAS -->
-      <div id="sec-estoque" class="sec">
-        <button class="btn gd sec-add" onclick="abrirEst(null)">+ Novo item</button>
-        <div class="sh" style="margin-bottom:12px"><input id="est-busca" class="si" placeholder="Buscar item..." oninput="renderEst()" style="flex:1;max-width:320px"></div>
-        <div id="est-corpo"></div>
-      </div>
-
-      <!-- SERVIÇOS -->
-      <div id="sec-servicos" class="sec">
-        <button class="btn gd sec-add" onclick="abrirSvc(null)">+ Novo serviço</button>
-        <div class="sh" style="margin-bottom:12px">
-          <input id="svc-search" class="si" placeholder="Buscar serviço..." oninput="renderSvc()" style="flex:1;max-width:320px">
-          <div id="svc-cat-bar" style="display:flex;gap:4px;background:var(--bg3);border-radius:var(--r2);padding:3px;border:var(--brd);flex-wrap:wrap">
-            <button class="cat-fb active" data-cat="" onclick="filterSvcCat('',this)">Todos</button>
-          </div>
-        </div>
-        <div id="svc-empty" class="empty" style="display:none"><div class="empty-ic">✂️</div><div class="empty-t">Nenhum serviço cadastrado</div><div class="empty-s">Clique em "+ Serviço" para adicionar</div></div>
-        <div class="tw" id="svc-tw">
-          <div class="th2"><span class="th2-t">Serviços</span><div class="tb-sp" style="flex:1"></div><span id="svc-count" style="font-size:11px;color:var(--text3)"></span></div>
-          <table><thead><tr><th>Serviço</th><th>Categoria</th><th>Profissional</th><th>Duração</th><th>Valor</th><th>Comissão</th><th>Ações</th></tr></thead><tbody id="tb-svc"></tbody></table>
-          <div id="svc-cards"></div>
-        </div>
-      </div>
-
-      <!-- PACOTES -->
-      <div id="sec-pacotes" class="sec">
-        <button class="btn gd sec-add" onclick="abrirPkg(null)">+ Novo pacote</button>
-        <div class="srch-row" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="search" id="pkg-q" placeholder="Pesquisar pacote ou serviço..." oninput="renderPkg()" style="flex:1;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:10px 12px;color:var(--text);font-size:14px;outline:none"><span id="pkg-count" style="font-size:12px;color:var(--text3);white-space:nowrap"></span></div>
-        <div id="pkg-empty" class="empty" style="display:none"><div class="empty-ic">📦</div><div class="empty-t">Nenhum pacote criado</div><div class="empty-s">Crie pacotes com desconto para seus clientes</div></div>
-        <div class="pk-grid" id="pkg-grid"></div>
-      </div>
-
-      <!-- MENSAGENS (WhatsApp) -->
-      <div id="sec-mensagens" class="sec">
-        <div id="msg-banner" class="msg-banner" style="display:none"></div>
-        <div class="msg-wrap" id="msg-wrap">
-          <div class="msg-side tw">
-            <div class="th2"><span class="th2-t">Conversas</span><div class="tb-sp"></div><button class="btn gh xs" onclick="msgAtivarAvisos()" id="msg-notif-btn">🔔 Ativar avisos</button><button class="btn gd xs" onclick="msgNova()">+ Nova conversa</button></div>
-            <div style="padding:8px 12px;border-bottom:var(--brd)"><input type="search" id="msg-q" placeholder="Buscar nome, número ou mensagem…" oninput="renderMsgs(true);msgDesenhar(false)" style="width:100%;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none"></div>
-            <div id="msg-list"></div>
-          </div>
-          <div class="msg-main tw">
-            <div class="msg-top" id="msg-top"><button class="btn gh xs msg-back" onclick="msgVoltar()">← Voltar</button><div style="flex:1;min-width:0"><div id="msg-top-n" style="font-weight:600"></div><div id="msg-top-sub" style="font-size:11px;color:var(--text3)"></div></div><div id="msg-top-acao" style="display:flex;gap:6px;flex-wrap:wrap;position:relative"></div></div>
-            <div class="msg-body" id="msg-body"><div class="fin-empty">Escolha uma conversa para responder</div></div>
-            <div class="msg-quick" id="msg-quick" style="display:none">
-              <button onclick="msgQuick('Oi! Tudo bem? 💛')">Oi! 💛</button>
-              <button onclick="msgQuick('Pode vir sim! Te esperamos 💛')">Pode vir sim</button>
-              <button onclick="msgQuick('Vou verificar a agenda e já te retorno 💛')">Vou verificar</button>
-              <button onclick="msgQuick('Obrigada! 💛')">Obrigada</button>
-            </div>
-            <form class="msg-send" id="msg-send" onsubmit="msgSend(event)" style="display:none">
-              <textarea id="msg-inp" rows="1" placeholder="Digite sua resposta…" oninput="this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>768){event.preventDefault();msgSend(event)}"></textarea>
-              <button class="btn gd" type="submit" id="msg-send-btn">Enviar</button>
-            </form>
-          </div>
-        </div>
-      </div>
-
-      <!-- RELATÓRIOS -->
-      <div id="sec-relatorios" class="sec">
-        <!-- Barra de ações -->
-        <div class="sh" style="margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <div style="font-family:var(--f2);font-size:16px;color:var(--y-ink);letter-spacing:1px">ANÁLISE DO SALÃO</div>
-          <div class="sh-sp"></div>
-          <button class="btn gh sm" onclick="exportCSV()">⬇ CSV</button>
-          <button class="btn gh sm" onclick="window.print()">🖨 Imprimir</button>
-        </div>
-        <!-- Calendário -->
-        <div class="rel-cal"><div id="rel-cal-body"></div></div>
-        <!-- Painel financeiro do período: previsto x realizado, despesas, pendências -->
-        <div id="rel-fin"></div>
-        <div id="rel-taxas"></div>
-        <!-- Cards KPI -->
-        <div class="cr" id="rel-cards"></div>
-        <!-- Gráfico evolução + formas de pagamento -->
-        <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px" id="rel-charts-row">
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:10px">📈 EVOLUÇÃO MENSAL (Faturamento vs Despesas)</div>
-            <div class="bw" id="rel-chart"></div>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:12px">💳 RECEITA POR PAGAMENTO</div>
-            <div id="rel-pgto"></div>
-          </div>
-        </div>
-        <!-- Top Serviços + Top Profissionais -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px" id="rel-tops-row">
-          <div class="tw">
-            <div class="th2"><span class="th2-t">🏆 Top serviços</span></div>
-            <div id="rel-top-svc"></div>
-          </div>
-          <div class="tw">
-            <div class="th2"><span class="th2-t">👤 Faturamento por profissional</span></div>
-            <div id="rel-top-prof"></div>
-          </div>
-        </div>
-        <div id="rel-cli"></div>
-        <!-- Tabela mensal -->
-        <div class="tw">
-          <div class="th2"><span class="th2-t">📅 Detalhe mensal</span></div>
-          <table><thead><tr><th>Mês</th><th>Faturamento</th><th>Despesas</th><th>Lucro</th><th>Atendimentos</th><th>Ticket médio</th></tr></thead><tbody id="tb-rel"></tbody></table>
-        </div>
-      </div>
-
-      <!-- CONFIG -->
-      <div id="sec-config" class="sec">
-        <div class="tw" id="cfg-series" style="margin-bottom:14px"></div>
-        <div class="tw" id="cfg-autos" style="margin-bottom:14px"></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px">
-          <div class="tw"><div class="th2"><span class="th2-t">Profissionais</span><div class="tb-sp"></div><button class="btn gd xs" onclick="abrirProf(null)">+ Adicionar</button></div>
-            <table><thead><tr><th>Nome</th><th>Comissão</th><th>Horário</th><th>Ações</th></tr></thead><tbody id="tb-prof"></tbody></table>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:14px">TAXAS DE CARTÃO</div>
-            <div class="fg fg2">
-              <div class="fgr"><label>Crédito (%)</label><input type="number" id="cfg-cr" step="0.1"></div>
-              <div class="fgr"><label>Débito (%)</label><input type="number" id="cfg-db" step="0.1"></div>
-            </div>
-            <div style="font-size:11px;color:var(--text3);font-weight:600;margin:4px 0 6px">CRÉDITO PARCELADO (% por nº de parcelas — vazio = não oferece)</div>
-            <div id="cfg-parc" class="campo-mini" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px"></div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--text3)">Preencher rápido: <span class="campo-mini" style="width:70px"><input type="number" step="0.01" id="cfg-parc-base" placeholder="2x %"></span> + <span class="campo-mini" style="width:70px"><input type="number" step="0.01" id="cfg-parc-inc" placeholder="+% /x"></span> por parcela até <span class="campo-mini" style="width:60px"><input type="number" id="cfg-parc-ate" value="12" min="2" max="12"></span>x <button class="btn ol xs" onclick="parcPreencher()">Aplicar</button></div>
-            <div class="dv"></div>
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:14px">HORÁRIO DE FUNCIONAMENTO</div>
-            <div class="fg fg2">
-              <div class="fgr"><label>Abertura</label><input type="time" id="cfg-ab"></div>
-              <div class="fgr"><label>Fechamento</label><input type="time" id="cfg-fe"></div>
-            </div>
-            <div style="margin-top:14px"><button class="btn gd sm" onclick="saveConfig()">Salvar</button></div>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:14px">📱 WHATSAPP (servidor Baileys — envio em lote)</div>
-            <div class="fg">
-              <div class="fgr"><label>URL da API</label><input id="cfg-wa-url" placeholder="http://localhost:8080" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
-              <div class="fg fg2">
-                <div class="fgr"><label>Instância</label><input id="cfg-wa-inst" placeholder="NS_Salao" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
-                <div class="fgr"><label>Chave da API</label><input id="cfg-wa-key" type="password" placeholder="••••••••" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
-              </div>
-              <div style="font-size:11px;color:var(--text3);margin-top:4px">As respostas <b>Sim/Não</b> das clientes são registradas sozinhas no campo <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">wa_status</code> (o servidor escuta o WhatsApp). Instância = <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">salao</code> (qualquer nome serve).</div>
-              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-                <button class="btn sm" onclick="abrirQRWA()">📷 Abrir QR Code</button>
-              </div>
-              <div class="dv"></div>
-              <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">MEU NÚMERO (para receber relatórios)</div>
-              <div class="fg fg2">
-                <div class="fgr"><label>Meu WhatsApp</label><input id="cfg-wa-dono" placeholder="11999990000" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
-                <div class="fgr"><label>Horário do relatório diário</label><input type="time" id="cfg-wa-relhr" value="07:00" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
-              </div>
-              <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn gd sm" onclick="saveConfigWA()">Salvar config WhatsApp</button>
-                <button class="btn gh sm" onclick="testarWA()">📡 Testar conexão</button>
-                <button class="btn gh sm" onclick="waRelatorio()">📊 Enviar relatório agora</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- CATEGORIAS -->
-        <div class="tw" style="padding:16px;margin-top:14px">
-          <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:12px">🏷 CATEGORIAS DE SERVIÇOS</div>
-          <div id="cat-list" style="margin-bottom:14px;max-height:280px;overflow-y:auto;border:var(--brd);border-radius:var(--r2)"></div>
-          <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.5px;margin-bottom:8px">NOVA CATEGORIA</div>
-          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
-            <div style="width:60px">
-              <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:3px">Emoji</label>
-              <input id="cat-emoji" maxlength="4" placeholder="🏷" style="width:100%;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px;font-size:20px;text-align:center;outline:none;color:var(--text)">
-            </div>
-            <div style="flex:1;min-width:140px">
-              <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:3px">Nome *</label>
-              <input id="cat-nome" placeholder="Ex: Massagem, Spa..." style="width:100%;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none">
-            </div>
-            <button class="btn gd sm" onclick="adicionarCat()" style="white-space:nowrap">+ Adicionar</button>
-          </div>
-        </div>
-        <!-- CLASSIFICAÇÃO DE SERVIÇOS (opcional) -->
-        <div class="tw" style="padding:16px;margin-top:14px">
-          <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:6px">🧩 CLASSIFICAÇÃO DE SERVIÇOS <span style="font-weight:400">(opcional — usada nos pacotes por nível)</span></div>
-          <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Agrupe os serviços para montar pacotes do tipo "a cliente escolhe até 3 de um grupo + 1 de outro" com valor fixo.</div>
-          <div class="fgr"><label>Tipo</label>
-            <select id="cl-modelo" onchange="clModeloTrocar()">
-              <option value="nenhuma">Sem classificação</option>
-              <option value="tamanho">Tamanho (Pequena / Média / Grande)</option>
-              <option value="regiao">Região do corpo (Facial / Corporal / Íntima)</option>
-              <option value="complexidade">Complexidade (Básico / Intermediário / Avançado)</option>
-              <option value="personalizada">Personalizada (você dá os nomes)</option>
-            </select>
-          </div>
-          <div id="cl-grupos" style="margin-top:10px"></div>
-          <label id="cl-auto-box" style="display:flex;gap:8px;align-items:center;font-size:12px;margin-top:8px;cursor:pointer"><input type="checkbox" id="cl-auto" onchange="clRender(true)" style="accent-color:var(--gold)"> Classificar sozinho pelo valor quando o serviço não tiver grupo escolhido</label>
-          <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn gd sm" onclick="salvarClassif()">Salvar classificação</button></div>
-          <div id="cl-lote"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-    </div>
-  </div>
-</div>
-
-<!-- === MODAIS === -->
-
-<!-- AGENDAMENTO (novo/editar) -->
-<div class="ov" id="m-ag">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="m-ag-t">Novo agendamento</div><button class="xb" onclick="closeModal('m-ag')">×</button></div>
-    <div class="mb">
-      <div class="fg">
-        <div class="fg fg2">
-          <div class="fgr"><label>Cliente *</label>
-            <div class="ac-wrap" id="ag-cli-wrap">
-              <div id="ag-cli-chip" style="display:none" class="ac-sel">
-                <span class="ac-sel-nm" id="ag-cli-nm">—</span>
-                <button type="button" class="ac-clr" onclick="clearAcCli()">×</button>
-              </div>
-              <input type="text" class="ac-inp" id="ag-cli-search" placeholder="Nome ou telefone..." autocomplete="off"
-                oninput="filtrarAcCli()" onfocus="filtrarAcCli()">
-              <div class="ac-dd" id="ag-cli-dd"></div>
-              <input type="hidden" id="ag-cli">
-            </div>
-            <div style="margin-top:6px"><button class="btn gh xs" onclick="closeModal('m-ag');abrirCliente(null)">+ Novo cliente</button></div>
-          </div>
-          <div class="fgr"><label>Profissional *</label><select id="ag-prf"></select></div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Data *</label><input type="date" id="ag-dt" onchange="atualizarAgTotal()"></div>
-          <div class="fgr"><label>Horário *</label><input type="time" id="ag-hr" onchange="calcSeq();atualizarAgTotal()"></div>
-        </div>
-        <div class="fgr">
-          <label>📦 PACOTES (pode escolher mais de um)</label>
-          <input type="text" class="ac-inp" id="ag-pkg-search" placeholder="Buscar pacote..." autocomplete="off"
-            oninput="filtrarAcPkg()" onfocus="filtrarAcPkg()" style="margin-bottom:5px">
-          <select id="ag-pkg" onchange="aplicarPacoteAg()" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 10px;color:var(--text);font-size:13px;outline:none;width:100%">
-            <option value="">— Adicionar pacote —</option>
-          </select>
-          <div id="ag-pkg-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
-          <div id="ag-pkg-info" style="display:none;margin-top:6px;font-size:11px;color:var(--y-ink)"></div>
-        </div>
-        <div class="fgr">
-          <label>Serviços</label>
-          <div id="ag-svc-chips" style="display:flex;flex-wrap:wrap;gap:5px;min-height:28px;margin-bottom:6px"></div>
-          <div class="ac-wrap">
-            <input type="text" class="ac-inp" id="ag-svc-search" placeholder="Buscar e adicionar serviço..." autocomplete="off"
-              oninput="filtrarSvcsAg()" onfocus="filtrarSvcsAg()">
-            <div class="ac-dd" id="ag-svc-dd"></div>
-          </div>
-        </div>
-        <div id="ag-seq" style="display:none" class="info-box"></div>
-        <div id="ag-total-info" style="font-size:12px;color:var(--text2);margin-bottom:8px"></div>
-        <!-- VALOR PERSONALIZADO — combina de antemão sem precisar anotar -->
-        <div style="background:var(--bg3);border:1px dashed var(--gold3);border-radius:var(--r2);padding:10px 12px;margin-bottom:4px">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2);margin-bottom:6px">
-            <input type="checkbox" id="ag-custom-chk" style="accent-color:var(--gold)" onchange="toggleAgCustomVal()">
-            <span>💰 Combinar valor diferente do calculado (inclusive R$ 0,00 / cortesia)</span>
-          </label>
-          <div id="ag-custom-wrap" style="display:none">
-            <input type="number" id="ag-custom-val" placeholder="0.00" step="0.01" min="0" oninput="atualizarAgTotal()"
-              style="background:var(--inp);border:1px solid var(--gold3);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:14px;font-weight:700;outline:none;width:100%">
-            <div style="font-size:10px;color:var(--text3);margin-top:4px">Esse valor já fica salvo no agendamento — no faturamento ele vem pronto, sem precisar anotar em outro lugar.</div>
-          </div>
-        </div>
-        <div class="fgr"><label>Status</label>
-          <select id="ag-st"><option value="pendente">Pendente</option><option value="confirmado">Confirmado</option></select>
-        </div>
-        <div class="fgr"><label>Observações</label><textarea id="ag-ob" placeholder="Preferências, observações..."></textarea></div>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2)">
-          <input type="checkbox" id="ag-fc" style="accent-color:var(--gold)"> Forçar agendamento (ignorar conflitos)
-        </label>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-ag')">Cancelar</button><button class="btn gd" onclick="salvarAg()">Salvar</button></div>
-  </div>
-</div>
-
-<!-- VER AGENDAMENTO -->
-<div class="ov" id="m-dlist">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="dl-t">Lista</div><button class="xb" onclick="closeModal('m-dlist')">×</button></div>
-    <div class="mb" id="dl-body" style="padding:0"></div>
-  </div>
-</div>
-
-<div class="ov" id="m-ver">
-  <div class="md">
-    <div class="mh"><div class="mt">Agendamento</div><button class="xb" onclick="closeModal('m-ver')">×</button></div>
-    <div class="mb" id="ver-body"></div>
-    <div class="mf" id="ver-foot"></div>
-  </div>
-</div>
-
-<!-- CLIENTE (novo/editar) -->
-<div class="ov" id="m-cli">
-  <div class="md">
-    <div class="mh"><div class="mt" id="m-cli-t">Novo cliente</div><button class="xb" onclick="closeModal('m-cli')">×</button></div>
-    <div class="mb">
-      <input type="hidden" id="cli-eid">
-      <div class="fg">
-        <div class="fgr"><label>Nome *</label><input id="cli-nm" placeholder="Nome completo"></div>
-        <div class="fgr"><label>WHatsApp *</label><input id="cli-wp" placeholder="(11) 99999-9999"></div>
-        <div class="fgr"><label>Observações</label><textarea id="cli-ob" placeholder="Alergias, preferências..."></textarea></div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-cli')">Cancelar</button><button class="btn gd" onclick="salvarCli()">Salvar</button></div>
-  </div>
-</div>
-
-<!-- SERVIÇO (novo/editar) -->
-<div class="ov" id="m-svc">
-  <div class="md">
-    <div class="mh"><div class="mt" id="m-svc-t">Novo serviço</div><button class="xb" onclick="closeModal('m-svc')">×</button></div>
-    <div class="mb">
-      <input type="hidden" id="svc-eid">
-      <div class="fg">
-        <div class="fgr"><label>Nome *</label><input id="svc-nm" placeholder="Ex: Corte feminino"></div>
-        <div class="fgr"><label>Categoria *</label>
-          <select id="svc-ct">
-            <option value="GERAL">🏷 Geral</option>
-          </select>
-        </div>
-        <div class="fgr" id="svc-tm-box"><label id="svc-tm-lbl">Classificação</label><select id="svc-tm"></select></div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Valor (r$) *</label><input type="number" id="svc-vl" placeholder="0.00" step="0.01" min="0"></div>
-          <div class="fgr"><label>DURAÇÃO (min) *</label><input type="number" id="svc-dr" placeholder="60" min="5"></div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Comissão (%)</label><input type="number" id="svc-cm" placeholder="40" min="0" max="100"></div>
-          <div class="fgr"><label>Profissional</label><select id="svc-pf"><option value="">Qualquer</option></select></div>
-        </div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-svc')">Cancelar</button><button class="btn gd" onclick="salvarSvc()">Salvar</button></div>
-  </div>
-</div>
-
-<!-- PACOTE (novo/editar) -->
-<div class="ov" id="m-pkg">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="m-pkg-t">Novo pacote</div><button class="xb" onclick="closeModal('m-pkg')">×</button></div>
-    <div class="mb">
-      <input type="hidden" id="pkg-eid">
-      <div class="fg">
-        <div class="fgr"><label>Nome do pacote *</label><input id="pkg-nm" placeholder="Ex: Pacote Noiva"></div>
-        <div class="fgr">
-          <label>SERVIÇOS INCLUÍDOS * (clique para selecionar)</label>
-          <div style="display:flex;gap:6px;margin:5px 0;flex-wrap:wrap">
-            <input id="pkg-search" class="si" placeholder="Buscar serviço..." oninput="filterPkgSvs()" style="flex:1;min-width:140px;width:auto;padding:6px 10px;font-size:12px">
-            <div id="pkg-cat-bar" style="display:flex;gap:3px;background:var(--bg3);border-radius:var(--r2);padding:2px;border:var(--brd);flex-wrap:wrap">
-              <button type="button" class="cat-fb active" data-pcat="" onclick="filterPkgCat('',this)" style="padding:4px 8px;font-size:11px">Tudo</button>
-            </div>
-          </div>
-          <div class="sv-sel" id="pkg-svs"></div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Número de sessões</label><input type="number" id="pkg-ss" value="1" min="1"></div>
-          <div class="fgr"><label>Valor fixo do pacote (r$) *</label><input type="number" id="pkg-vl" placeholder="0.00" step="0.01" min="0" oninput="calcPkgDesc()"></div>
-        </div>
-        <div class="fgr" style="background:var(--bg3);border-radius:var(--r2);padding:10px">
-          <label>Nível (valor fixo): a cliente escolhe até… <span style="font-weight:400">(opcional)</span></label>
-          <div id="pkg-lims" class="campo-mini" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-top:4px"></div>
-          <div id="pkg-lims-ex" style="font-size:10px;color:var(--text3);margin-top:4px"></div>
-        </div>
-        <div id="pkg-desc" style="display:none" class="info-box"></div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-pkg')">Cancelar</button><button class="btn gd" onclick="salvarPkg()">Salvar pacote</button></div>
-  </div>
-</div>
-
-<!-- DESPESA (novo/editar) -->
-<div class="ov" id="m-dp">
-  <div class="md">
-    <div class="mh"><div class="mt" id="m-dp-t">Nova despesa</div><button class="xb" onclick="closeModal('m-dp')">×</button></div>
-    <div class="mb">
-      <input type="hidden" id="dp-eid">
-      <div class="fg">
-        <div class="fgr"><label>Descrição *</label><input id="dp-dc" placeholder="Ex: Compra de produtos"></div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Valor (r$) *</label><input type="number" id="dp-vl" placeholder="0.00" step="0.01" min="0" oninput="dpRepInfo()"></div>
-          <div class="fgr"><label>Categoria</label>
-            <select id="dp-ct"><option>Produtos</option><option>Aluguel</option><option>Energia</option><option>Salários</option><option>Marketing</option><option>Equipamentos</option><option>Outros</option></select>
-          </div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Data</label><input type="date" id="dp-dt" onchange="dpRepInfo()"></div>
-          <div class="fgr"><label>Status</label><select id="dp-st"><option value="pendente">Pendente</option><option value="pago">Pago</option></select></div>
-        </div>
-        <div id="dp-rep-box" style="background:var(--bg3);border-radius:var(--r2);padding:10px">
-          <div class="fg fg2" style="margin:0">
-            <div class="fgr"><label>Repetir</label><select id="dp-rep" onchange="dpRepInfo()">
-              <option value="">Não repetir (só esta)</option>
-              <option value="rec">🔁 Recorrente — mesmo valor todo mês</option>
-              <option value="parc">🧾 Parcelada — dividir em parcelas mensais</option>
-            </select></div>
-            <div class="fgr" id="dp-n-box" style="display:none"><label id="dp-n-lbl">Quantos meses</label><input type="number" id="dp-n" min="2" max="60" value="12" oninput="dpRepInfo()"></div>
-          </div>
-          <label id="dp-total-box" style="display:none;gap:8px;align-items:center;font-size:12px;margin-top:6px;cursor:pointer"><input type="checkbox" id="dp-total" checked onchange="dpRepInfo()"> O valor acima é o TOTAL (dividir pelas parcelas)</label>
-          <div id="dp-rep-inf" style="font-size:12px;color:var(--text2);margin-top:6px"></div>
-        </div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-dp')">Cancelar</button><button class="btn gd" onclick="salvarDp()">Salvar</button></div>
-  </div>
-</div>
-
-<!-- PROFISSIONAL (novo/editar) -->
-<div class="ov" id="m-prf">
-  <div class="md">
-    <div class="mh"><div class="mt" id="m-prf-t">Novo profissional</div><button class="xb" onclick="closeModal('m-prf')">×</button></div>
-    <div class="mb">
-      <input type="hidden" id="prf-eid">
-      <div class="fg">
-        <div class="fgr"><label>Nome na agenda *</label><input id="prf-nm" placeholder="Ex.: Iris"></div>
-        <div class="fgr"><label>NOME COMPLETO (sai na ficha, no termo e no PDF)</label><input id="prf-nc" placeholder="Ex.: Erineuda Silva Feitosa"></div>
-        <div class="fgr"><label>E-MAIL (login) *</label><input type="email" id="prf-em" placeholder="email@exemplo.com"></div>
-        <div class="fgr"><label id="prf-pw-l">Senha provisória *</label><input type="password" id="prf-pw" placeholder="Mínimo 6 caracteres — ela pode trocar depois"></div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Comissão (%)</label><input type="number" id="prf-cm" placeholder="40" min="0" max="100"></div>
-          <div class="fgr"></div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Entrada</label><input type="time" id="prf-en" value="08:00"></div>
-          <div class="fgr"><label>Saída</label><input type="time" id="prf-sa" value="18:00"></div>
-        </div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-prf')">Cancelar</button><button class="btn gd" onclick="salvarPrf()">Salvar</button></div>
-  </div>
-</div>
-
-<!-- FATURAR (multi-comanda) -->
-<div class="ov" id="m-fat">
-  <div class="md w">
-    <div class="mh"><div class="mt">Faturar comandas</div><button class="xb" onclick="closeModal('m-fat')">×</button></div>
-    <div class="mb">
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">COMANDAS DO CLIENTE (selecione as que deseja pagar)</div>
-      <div id="fat-debito"></div>
-      <div id="fat-list"></div>
-      <div class="dv"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <div style="font-size:12px;color:var(--text3)">SUBTOTAL</div>
-        <div style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--y-ink)" id="fat-sub">R$ 0,00</div>
-      </div>
-      <div class="fg fg2" style="margin-bottom:10px;gap:8px">
-        <div class="fgr">
-          <label>Desconto (r$)</label>
-          <input type="number" id="fat-desc" placeholder="0.00" step="0.01" min="0" oninput="calcFatTotal()" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%">
-        </div>
-        <div class="fgr">
-          <label>Data do pagamento</label>
-          <input type="date" id="fat-dt" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%">
-        </div>
-      </div>
-      <!-- VALOR PERSONALIZADO -->
-      <div style="background:var(--bg3);border:1px dashed var(--gold3);border-radius:var(--r2);padding:10px 12px;margin-bottom:10px">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2);margin-bottom:6px">
-          <input type="checkbox" id="fat-custom-chk" style="accent-color:var(--gold)" onchange="toggleCustomVal()">
-          <span>Cobrar valor diferente do calculado</span>
-        </label>
-        <div id="fat-custom-wrap" style="display:none">
-          <input type="number" id="fat-custom-val" placeholder="Digite o valor a cobrar" step="0.01" min="0"
-            oninput="calcFatTotal()"
-            style="background:var(--inp);border:1px solid var(--gold3);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:14px;font-weight:700;outline:none;width:100%">
-          <div style="font-size:10px;color:var(--text3);margin-top:4px">É o valor que você vai cobrar AGORA (o que já foi pago antes não entra nessa conta). Se for diferente do pacote/serviços, o sistema pergunta antes de confirmar.</div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <div style="font-size:12px;color:var(--text3)">TOTAL A PAGAR</div>
-        <div style="font-family:var(--fm);font-size:22px;font-weight:700;color:var(--y-ink)" id="fat-tot">R$ 0,00</div>
-      </div>
-      <div id="fat-zero-info" style="display:none;background:var(--bg3);border:1px dashed var(--green);border-radius:var(--r2);padding:12px;margin-bottom:10px;font-size:13px;color:var(--green);font-weight:600;text-align:center">✓ Nada a cobrar — clique em Confirmar para encerrar a comanda</div>
-      <div id="fat-pg-wrap">
-        <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:6px">FORMA DE PAGAMENTO</div>
-        <div class="pg-g" style="grid-template-columns:repeat(3,1fr)">
-          <div class="pg-b" onclick="selPg(this,'pix')">PIX</div>
-          <div class="pg-b" onclick="selPg(this,'dinheiro')">Dinheiro</div>
-          <div class="pg-b" onclick="selPg(this,'credito')">Crédito</div>
-          <div class="pg-b" onclick="selPg(this,'debito')">Débito</div>
-          <div class="pg-b" onclick="selPg(this,'saldo')" id="pg-saldo-btn" style="display:none">💳 Saldo</div>
-        </div>
-        <div id="fat-saldo-info" style="display:none;font-size:11px;color:var(--green);margin-top:4px"></div>
-        <div id="fat-restante-info" style="display:none;font-size:11px;margin-top:4px;font-weight:600"></div>
-        <div class="fg fg2" style="margin-bottom:8px">
-          <div class="fgr"><label>Valor (r$)</label><input type="number" id="pg-vl" placeholder="Sugestão = valor restante" step="0.01" oninput="pgParcInfo()"></div>
-          <div class="fgr" id="pg-parc-box" style="display:none"><label>Parcelas</label><select id="pg-parc" onchange="pgParcInfo()"></select><div id="pg-parc-inf" style="font-size:10px;color:var(--text3);margin-top:3px"></div></div>
-          <div style="display:flex;align-items:flex-end"><button class="btn ol sm" style="width:100%" onclick="addPg()">+ Adicionar</button></div>
-        </div>
-        <div id="pg-list"></div>
-        <div style="margin-top:6px;font-size:11px;color:var(--text3)" id="fat-tax"></div>
-      </div>
-      <div id="fat-resumo-pgto" style="display:none;margin-top:10px;padding:10px 12px;background:var(--bg3);border-radius:var(--r2)">
-        <div style="font-size:10px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:6px">✅ SERÁ LANÇADO NO CAIXA</div>
-        <div id="fat-resumo-lista" style="font-size:12px"></div>
-        <div id="fat-resumo-total" style="font-size:13px;font-weight:700;color:var(--y-ink);margin-top:6px;padding-top:6px;border-top:1px dashed var(--bc)"></div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-fat')">Cancelar</button><button class="btn gr" onclick="confirmarFat()">✓ Confirmar</button></div>
-  </div>
-</div>
-
-<!-- CRÉDITO CLIENTE -->
-<div class="ov" id="m-cred">
-  <div class="md" style="max-width:480px">
-    <div class="mh">
-      <div>
-        <div class="mt">Créditos do cliente</div>
-        <div style="font-size:12px;color:var(--text3);margin-top:2px" id="cred-nm"></div>
-      </div>
-      <button class="xb" onclick="closeModal('m-cred')">×</button>
-    </div>
-    <input type="hidden" id="cred-cid">
-    <div class="mb">
-      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg3);border-radius:var(--r2);padding:12px 16px;margin-bottom:16px">
-        <div>
-          <div style="font-size:10px;color:var(--text3);letter-spacing:.7px;font-weight:600">SALDO DISPONÍVEL</div>
-          <div style="font-family:var(--fm);font-size:24px;font-weight:700;margin-top:2px" id="cred-saldo">R$ 0,00</div>
-        </div>
-        <div style="font-size:28px">💳</div>
-      </div>
-      <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px">ADICIONAR / DESCONTAR CRÉDITO</div>
-      <div class="fg fg2" style="margin-bottom:8px">
-        <div class="fgr">
-          <label>VALOR (negativo para débito)</label>
-          <input type="number" id="cred-val" placeholder="Ex: 50.00 ou -20.00" step="0.01">
-        </div>
-        <div class="fgr">
-          <label>Descrição</label>
-          <input type="text" id="cred-desc" placeholder="Ex: Pré-pagamento, Troco...">
-        </div>
-      </div>
-      <button class="btn gd sm" style="width:100%;margin-bottom:14px" onclick="salvarCredito()">+ Registrar Movimentação</button>
-      <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:4px">HISTÓRICO</div>
-      <div class="tw" id="cred-log" style="max-height:200px;overflow-y:auto"></div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-cred')">Fechar</button></div>
-  </div>
-</div>
-
-<!-- BLOQUEIO -->
-<div class="ov" id="m-est">
-  <div class="md">
-    <div class="mh"><div class="mt" id="est-t">Novo item</div><button class="xb" onclick="closeModal('m-est')">×</button></div>
-    <div class="mb">
-      <div class="fg">
-        <div class="fgr"><label>Nome do item</label><input id="est-nm" placeholder="Ex.: Luva descartável M (caixa)"></div>
-        <div class="fgr"><label>Link para compra <span style="font-weight:400;color:var(--text3)">(opcional)</span></label><input id="est-lk" type="url" inputmode="url" placeholder="https://..."></div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Valor (1 unidade)</label><input id="est-vl" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00"></div>
-          <div class="fgr"><label>Quantidade</label><input id="est-qt" type="number" step="1" min="1" inputmode="numeric" value="1"></div>
-        </div>
-        <div class="fgr"><label>Avisar quantos dias antes de acabar</label><input id="est-av" type="number" min="0" max="60" value="3"></div>
-        <label id="est-ja-box" style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="est-ja"> Já comprei hoje (não colocar na lista agora)</label>
-        <div id="est-hist"></div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn rd" id="est-del" style="display:none;margin-right:auto" onclick="excluirEst(S.estId)">Excluir</button><button class="btn gh" onclick="closeModal('m-est')">Cancelar</button><button class="btn gd" onclick="salvarEst()">Salvar</button></div>
-  </div>
-</div>
-<div class="ov" id="m-estc">
-  <div class="md">
-    <div class="mh"><div class="mt" id="estc-t">Comprei</div><button class="xb" onclick="closeModal('m-estc')">×</button></div>
-    <div class="mb">
-      <div class="fg">
-        <div class="fg fg2">
-          <div class="fgr"><label>Data da compra</label><input type="date" id="estc-dt"></div>
-          <div class="fgr"><label>Quantidade</label><input type="number" id="estc-qt" min="1" step="1" inputmode="numeric" oninput="estcTotal()"></div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Valor (1 unidade)</label><input type="number" id="estc-vl" min="0" step="0.01" inputmode="decimal" oninput="estcTotal()"></div>
-          <div class="fgr"><label>Pagamento</label><select id="estc-fp"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="debito">Débito</option><option value="credito">Crédito</option></select></div>
-        </div>
-        <label style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="estc-dp" checked onchange="estcTotal()"> Lançar em Despesas (categoria Produtos, paga)</label>
-        <div id="estc-tot" style="font-size:13px;color:var(--text2)"></div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-estc')">Cancelar</button><button class="btn gr" onclick="estConfirmarCompra()">✓ Confirmar compra</button></div>
-  </div>
-</div>
-<div class="ov" id="m-block">
-  <div class="md">
-    <div class="mh"><div class="mt" id="bl-t">Bloquear horário</div><button class="xb" onclick="closeModal('m-block')">×</button></div>
-    <div class="mb">
-      <div class="fg">
-        <div class="fgr"><label>Profissional</label><select id="bl-pf"></select></div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Data</label><input type="date" id="bl-dt"></div>
-          <div class="fgr"><label>Tipo</label>
-            <select id="bl-tp" onchange="document.getElementById('bl-hrs').style.display=this.value==='dia'?'none':'grid'">
-              <option value="horario">Horário específico</option><option value="dia">Dia inteiro</option>
-            </select>
-          </div>
-        </div>
-        <div class="fg fg2" id="bl-hrs">
-          <div class="fgr"><label>Início</label><input type="time" id="bl-in"></div>
-          <div class="fgr"><label>Fim</label><input type="time" id="bl-fi"></div>
-        </div>
-        <div class="fgr"><label>Motivo</label><input id="bl-mo" placeholder="Ex: Almoço, consulta..."></div>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gr" id="bl-del" style="display:none;margin-right:auto" onclick="excluirBlk()">🔓 Desbloquear</button><button class="btn gh" onclick="closeModal('m-block')">Cancelar</button><button class="btn rd" id="bl-ok" onclick="salvarBlk()">Bloquear</button></div>
-  </div>
-</div>
-
-<!-- DETALHE CLIENTE -->
-<div class="ov" id="m-cpk" style="z-index:950">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="cpk-t">📦 Pacote da cliente</div><button class="xb" onclick="closeModal('m-cpk')">×</button></div>
-    <div class="mb">
-      <div class="fgr"><label>Pacote / nível</label><select id="cpk-pk" onchange="CPK.sel=new Set();renderCpk()"></select></div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin:12px 0 6px">ÁREAS DESTA CLIENTE</div>
-      <div class="sv-sel" id="cpk-areas"></div>
-      <div id="cpk-info" class="info-box" style="margin-top:10px;font-size:12px"></div>
-      <div style="font-size:11px;color:var(--text3);margin-top:8px">Fica guardado na ficha. Ao agendar esta cliente, o pacote e as áreas já entram sozinhos.</div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-cpk');if(CPK.volta) verUsoPkg(CPK.volta)">Cancelar</button><button class="btn gd" onclick="salvarCpk()">Salvar</button></div>
-  </div>
-</div>
-<div class="ov" id="m-termo1" style="z-index:950">
-  <div class="md w">
-    <div class="mh"><div class="mt">📝 Ficha e termo — parte 1 (profissional)</div><button class="xb" onclick="closeModal('m-termo1')">×</button></div>
-    <div class="mb">
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Cliente: <b id="t1-cli"></b>. Depois de salvar, o link vai para ela no WhatsApp para preencher a ficha de saúde (parte 2), ler o termo (parte 3) e assinar.</div>
-      <div class="fgr"><label>Agendamento</label><select id="t1-ag" onchange="termo1TrocarAg()"></select></div>
-      <div class="fg fg2">
-        <div class="fgr"><label>Profissional</label><input id="t1-prof"></div>
-        <div class="fgr"><label>Procedimento</label><input id="t1-proc"></div>
-      </div>
-      <div class="fg fg2">
-        <div class="fgr"><label>Área / região tratada *</label><input id="t1-area" placeholder="Ex.: axilas, buço, pernas"></div>
-        <div class="fgr"><label>Equipamento (marca/modelo)</label><input id="t1-equip" placeholder="Ex.: Adena Laser"></div>
-      </div>
-      <div class="fgr"><label>Observação</label><textarea id="t1-obs" rows="2"></textarea></div>
-      <div class="fgr"><label>Condição da pele / região avaliada</label><textarea id="t1-pele" rows="2"></textarea></div>
-      <div class="fgr"><label>Alergias ou fatores de atenção identificados</label><textarea id="t1-aten" rows="2"></textarea></div>
-      <div class="fgr"><label>Necessidade de adiamento, adaptação ou encaminhamento</label><textarea id="t1-adia" rows="2"></textarea></div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="salvarTermo1(false)">Só salvar</button><button class="btn gd" onclick="salvarTermo1(true)">Salvar e enviar no WhatsApp</button></div>
-  </div>
-</div>
-<div class="ov" id="m-termo-ass" style="z-index:950">
-  <div class="md w">
-    <div class="mh"><div class="mt">✍️ Conferir e assinar</div><button class="xb" onclick="closeModal('m-termo-ass')">×</button></div>
-    <div class="mb" id="ta-body"></div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-ass')">Depois</button><button class="btn ol" onclick="closeModal('m-termo-ass');abrirTermoDevolver(TA.id)">↩ Devolver p/ corrigir</button><button class="btn gd" onclick="salvarTermoAssinar()">Assinar e baixar PDF</button></div>
-  </div>
-</div>
-<div class="ov" id="m-termo-dev" style="z-index:950">
-  <div class="md">
-    <div class="mh"><div class="mt">↩ Devolver ficha para corrigir</div><button class="xb" onclick="closeModal('m-termo-dev')">×</button></div>
-    <div class="mb">
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">A cliente recebe o link de novo com <b>tudo o que ela já respondeu preenchido</b>, corrige o que precisar e <b>assina de novo</b>. A assinatura anterior (dela e a sua, se já tinha) deixa de valer.</div>
-      <div class="fgr"><label>O QUE PRECISA CORRIGIR (vai na mensagem)</label><textarea id="td-motivo" rows="3" placeholder="Ex.: o nome e o CPF devem ser os da sua filha; responsável preenche os dados dela"></textarea></div>
-      <div class="fgr"><label>ÁREA / REGIÃO (parte 1 — pode ajustar)</label><input id="td-area"></div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-dev')">Cancelar</button><button class="btn gd" onclick="salvarTermoDevolver()">Devolver e enviar no WhatsApp</button></div>
-  </div>
-</div>
-<div class="ov" id="m-termo-ses" style="z-index:950">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="ts-t">🗓 Controle de sessões</div><button class="xb" onclick="closeModal('m-termo-ses')">×</button></div>
-    <div class="mb">
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">O termo assinado <b>não muda</b>. As sessões ficam num documento separado (“Controle de sessões”), ligado ao termo pelo código dele.</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ol xs" onclick="termoSesPuxar()">↧ Puxar da agenda</button><button class="btn gh xs" onclick="termoSesAdd()">＋ Sessão</button></div>
-      <div id="ts-rows"></div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-ses')">Cancelar</button><button class="btn ol" onclick="salvarTermoSes(true)">Salvar e baixar PDF</button><button class="btn gd" onclick="salvarTermoSes(false)">Salvar</button></div>
-  </div>
-</div>
-<div class="ov" id="m-dcli">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="dcli-t">Cliente</div><button class="xb" onclick="closeModal('m-dcli')">×</button></div>
-    <div class="mb" id="dcli-b"></div>
-    <div class="mf">
-      <button class="btn gh" onclick="closeModal('m-dcli')">Fechar</button>
-      <button class="btn ol" onclick="editCliDetalhe()">✏ Editar</button>
-      <button class="btn gd" onclick="agDetalhe()">+ Agendar</button>
-    </div>
-  </div>
-</div>
-
-<!-- CONFIRM LOGOUT -->
-
-<div class="ov" id="m-novosalao">
-  <div class="md">
-    <div class="mh"><div class="mt">Criar meu salão</div></div>
-    <div class="mb">
-      <div style="font-size:13px;color:var(--text3);margin-bottom:12px">Você ainda não está em nenhum salão. Dê um nome ao seu — você será a administradora.</div>
-      <div class="fgr"><label>Nome do salão *</label><input id="ns-nome" placeholder="Ex.: Espaço Tela Viva"></div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="doLogout()">Sair</button><button class="btn gd" onclick="criarSalaoApp()">Criar salão</button></div>
-  </div>
-</div>
-<div class="ov" id="m-escsalao">
-  <div class="md">
-    <div class="mh"><div class="mt">Escolha o salão</div></div>
-    <div class="mb" id="esc-lista" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div class="mf"><button class="btn gh" onclick="doLogout()">Sair</button></div>
-  </div>
-</div>
-<div class="ov" id="m-conta">
-  <div class="md">
-    <div class="mh"><div class="mt">Minha conta</div><button class="mx" onclick="closeModal('m-conta')">✕</button></div>
-    <div class="mb">
-      <div style="font-size:12px;color:var(--text3)">Entrou como</div>
-      <div id="ct-email" style="font-weight:700;margin-bottom:4px"></div>
-      <div id="ct-salao" style="font-size:12px;color:var(--text3);margin-bottom:14px"></div>
-      <div id="ct-troca" style="margin-bottom:14px"></div>
-      <div id="ct-seg" style="margin-bottom:14px;display:none"></div>
-      <div class="fgr"><label>Nova senha</label><div class="pw-w"><input type="password" id="ct-pw" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><button type="button" class="pw-eye" onclick="verSenha('ct-pw',this)" aria-label="Mostrar senha" title="Mostrar senha">👁</button></div></div>
-      <div class="fgr" style="margin-top:8px"><label>Repita a nova senha</label><div class="pw-w"><input type="password" id="ct-pw2" autocomplete="new-password"><button type="button" class="pw-eye" onclick="verSenha('ct-pw2',this)" aria-label="Mostrar senha" title="Mostrar senha">👁</button></div></div>
-    </div>
-    <div class="mf"><button class="btn rd" onclick="closeModal('m-conta');openModal('m-logout')">Sair</button><button class="btn gd" onclick="trocarSenha()">Salvar senha</button></div>
-  </div>
-</div>
-
-<div class="ov" id="m-novamsg">
-  <div class="md">
-    <div class="mh"><div class="mt">Nova conversa</div><button class="mx" onclick="closeModal('m-novamsg')">✕</button></div>
-    <div class="mb">
-      <div class="fgr"><label>Buscar cliente</label><input id="nm-q" placeholder="Nome ou telefone" oninput="msgNovaLista()"></div>
-      <div id="nm-lista" style="margin-top:10px;max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
-    </div>
-  </div>
-</div>
-
-<div class="ov" id="m-serie">
-  <div class="md">
-    <div class="mh"><div class="mt">🔁 Repetir agendamento</div><button class="mx" onclick="closeModal('m-serie')">✕</button></div>
-    <div class="mb">
-      <div id="sr-info" style="font-size:13px;margin-bottom:12px"></div>
-      <div class="fg fg2">
-        <div class="fgr"><label>Qual semana</label><select id="sr-nth"><option value="-1">Último</option><option value="1">1º</option><option value="2">2º</option><option value="3">3º</option><option value="4">4º</option></select></div>
-        <div class="fgr"><label>Dia da semana</label><select id="sr-dow"><option value="0">Domingo</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option></select></div>
-      </div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin:14px 0 6px">MESES EM QUE NÃO ATENDE (marque para pular)</div>
-      <div id="sr-meses" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
-      <div style="font-size:12px;color:var(--text3);margin-top:12px">O app cria o próximo agendamento só depois que o atual passar, e segue todo mês para sempre, até você pausar ou excluir em Configurações.</div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-serie')">Cancelar</button><button class="btn gd" onclick="serieSalvar()">Criar repetição</button></div>
-  </div>
-</div>
-
-<div class="ov" id="m-auto">
-  <div class="md" style="max-width:560px">
-    <div class="mh"><div class="mt" id="au-t">Nova automação</div><button class="mx" onclick="closeModal('m-auto')">✕</button></div>
-    <div class="mb">
-      <div class="fgr"><label>Nome</label><input id="au-nome" placeholder="Ex.: Laser: chamar quem não voltou"></div>
-      <div style="font-size:11px;color:var(--y-ink);letter-spacing:.7px;font-weight:700;margin:16px 0 8px">1 · QUANDO</div>
-      <div class="fg fg2">
-        <div class="fgr"><label>Qual semana do mês</label><select id="au-nth" onchange="autoPrever()"><option value="-1">Último</option><option value="1">1º</option><option value="2">2º</option><option value="3">3º</option><option value="4">4º</option></select></div>
-        <div class="fgr"><label>Dia da semana</label><select id="au-dow" onchange="autoPrever()"><option value="0">Domingo</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option></select></div>
-      </div>
-      <div class="fgr" style="margin-top:10px"><label>Quando as mensagens saem</label><select id="au-antes"><option value="">Na semana anterior (de segunda até o dia antes)</option><option value="1">No dia anterior</option><option value="3">Nos 3 dias anteriores</option><option value="7">Nos 7 dias anteriores</option><option value="14">Nos 14 dias anteriores</option></select></div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin:12px 0 6px">MESES EM QUE NÃO ACONTECE (marque para pular)</div>
-      <div id="au-meses" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
-      <div style="font-size:11px;color:var(--y-ink);letter-spacing:.7px;font-weight:700;margin:18px 0 8px">2 · PARA QUEM</div>
-      <div class="fg fg2">
-        <div class="fgr"><label>Fez o serviço</label><select id="au-svc"></select></div>
-        <div class="fgr"><label>E NÃO VOLTA HÁ (dias)</label><input type="number" id="au-dias" min="7" max="365"></div>
-      </div>
-      <div class="fgr" style="margin-top:10px"><label>CLIENTES POR CICLO (máximo 15 — protege seu WhatsApp)</label><input type="number" id="au-max" min="1" max="15"></div>
-      <div style="font-size:11px;color:var(--y-ink);letter-spacing:.7px;font-weight:700;margin:18px 0 8px">3 · MENSAGEM</div>
-      <div class="fgr"><label>TEXTO ({nome} {servico} {data} {dia} {salao})</label><textarea id="au-msg" rows="4" oninput="autoPrever()"></textarea></div>
-      <div style="font-size:11px;color:var(--text3);margin:8px 0 4px">Como a cliente vai ler:</div>
-      <div id="au-prev" style="font-size:13px;background:var(--bg3,rgba(255,255,255,.04));border:var(--brd);border-radius:10px;padding:10px 12px;white-space:pre-wrap"></div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-auto')">Cancelar</button><button class="btn gd" onclick="autoSalvar()">Salvar</button></div>
-  </div>
-</div>
-
-<div class="ov" id="m-codigo">
-  <div class="md" style="max-width:420px">
-    <div class="mh"><div class="mt">🔐 Código de segurança</div></div>
-    <div class="mb">
-      <div id="cd-msg" style="font-size:13px;line-height:1.5;margin-bottom:12px"></div>
-      <div class="fgr"><label>Código de 6 dígitos</label><input id="cd-in" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" style="font-size:24px;letter-spacing:8px;text-align:center" onkeydown="if(event.key==='Enter')codigoConfirmar()"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px">
-        <button class="btn ol xs" id="cd-reenv" onclick="codigoPedir()">Reenviar código</button>
-        <span style="color:var(--text3)">3 erros e o código é cancelado</span>
-      </div>
-    </div>
-    <div class="mf"><button class="btn gh" onclick="codigoCancelar()">Cancelar</button><button class="btn gd" id="cd-ok" onclick="codigoConfirmar()">Confirmar</button></div>
-  </div>
-</div>
-
-<div class="ov" id="m-pkguso">
-  <div class="md" style="max-width:560px">
-    <div class="mh"><div class="mt" id="pu-t">Quem usa</div><button class="mx" onclick="closeModal('m-pkguso')">✕</button></div>
-    <div class="mb" id="pu-body"></div>
-  </div>
-</div>
-<div class="ov" id="m-logout">
-  <div class="md conf-md">
-    <div class="mb" style="text-align:center;padding:28px 20px">
-      <div class="conf-ic">⏏</div>
-      <div style="font-family:var(--f2);font-size:20px;color:var(--text);margin-bottom:6px">SAIR DO SISTEMA</div>
-      <div style="font-size:13px;color:var(--text3)">Tem certeza que deseja encerrar a sessão?</div>
-    </div>
-    <div class="mf" style="justify-content:center">
-      <button class="btn gh" onclick="closeModal('m-logout')">Cancelar</button>
-      <button class="btn rd" onclick="doLogout()">Sim, sair</button>
-    </div>
-  </div>
-</div>
-
-<!-- CONFIRM GENÉRICO -->
-<div class="ov" id="m-conf" style="z-index:980">
-  <div class="md conf-md">
-    <div class="mb" style="text-align:center;padding:28px 20px">
-      <div class="conf-ic" id="conf-ic">⚠️</div>
-      <div style="font-family:var(--f2);font-size:20px;color:var(--text);margin-bottom:6px" id="conf-t">CONFIRMAR</div>
-      <div style="font-size:13px;color:var(--text3)" id="conf-s">Esta ação não pode ser desfeita.</div>
-    </div>
-    <div class="mf" style="justify-content:center">
-      <button class="btn gh" onclick="closeModal('m-conf')">Cancelar</button>
-      <button class="btn rd" id="conf-ok">Confirmar</button>
-    </div>
-  </div>
-</div>
-
-<!-- REPLICAR DIA -->
-<div class="ov" id="m-replicar">
-  <div class="md w">
-    <div class="mh"><div class="mt">📋 Replicar dia</div><button class="xb" onclick="closeModal('m-replicar')">×</button></div>
-    <div class="mb">
-      <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Copia os agendamentos de um dia para outro mantendo pacotes e serviços.</div>
-      <div class="fg fg2" style="margin-bottom:14px">
-        <div class="fgr">
-          <label>📅 ORIGEM (copiar de)</label>
-          <input type="date" id="rep-origem" style="background:var(--inp);border:var(--brd);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none;width:100%" onchange="carregarAgReplicar()">
-        </div>
-        <div class="fgr">
-          <label>📅 DESTINO (copiar para)</label>
-          <input type="date" id="rep-destino" style="background:var(--inp);border:var(--brd);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none;width:100%">
-        </div>
-      </div>
-      <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between">
-        <span id="rep-count">AGENDAMENTOS DA ORIGEM</span>
-        <div style="display:flex;gap:6px">
-          <button class="btn gh xs" onclick="repSelAll(true)">Todos</button>
-          <button class="btn gh xs" onclick="repSelAll(false)">Nenhum</button>
-        </div>
-      </div>
-      <div id="rep-lista" style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
-        <div style="padding:20px;text-align:center;color:var(--text3);font-size:12px">Selecione o dia de origem</div>
-      </div>
-      <div id="rep-aviso" style="display:none;margin-top:10px;padding:8px 12px;background:var(--bg3);border-radius:var(--r2);font-size:11px;color:var(--y-ink)"></div>
-    </div>
-    <div class="mf">
-      <button class="btn gh" onclick="closeModal('m-replicar')">Cancelar</button>
-      <button class="btn gd" onclick="confirmarReplicar()">📋 Replicar selecionados</button>
-    </div>
-  </div>
-</div>
-
-<!-- WHATSAPP DO DIA -->
-<div class="ov" id="m-wa">
-  <div class="md w">
-    <div class="mh"><div class="mt">📱 WHatsApp do dia</div><button class="xb" onclick="closeModal('m-wa')">×</button></div>
-    <div class="mb">
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:4px">DATA</div>
-      <div style="font-family:var(--fm);font-size:14px;color:var(--y-ink);margin-bottom:14px" id="wa-data-lbl">—</div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">MENSAGEM PADRÃO (editável)</div>
-      <textarea id="wa-msg" rows="4" style="width:100%;background:var(--inp);border:var(--brd);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none;resize:vertical;font-family:var(--f)">Olá {nome}! 😊 Lembrando que você tem horário marcado para *{diaSemana}, {data}* às *{hora}* para *{servico}*. Confirma sua presença? Responda *SIM* para confirmar ou *NÃO* para cancelar. Obrigada! 💛</textarea>
-      <div style="font-size:11px;color:var(--text3);margin-top:4px;margin-bottom:14px">Variáveis: <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{nome}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{hora}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{servico}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{data}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{diaSemana}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{salao}</code></div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">AGENDAMENTOS DO DIA</div>
-      <div id="wa-list"></div>
-      <div id="wa-empty" style="display:none;padding:20px;text-align:center;color:var(--text3);font-size:13px">Nenhum agendamento para hoje</div>
-    </div>
-    <div class="mf" style="flex-wrap:wrap;gap:8px">
-      <button class="btn gh" onclick="closeModal('m-wa')">Fechar</button>
-      <button class="btn gh sm" onclick="waSelecionarTodos(true)">☑ Todos</button>
-      <button class="btn gh sm" onclick="waSelecionarTodos(false)">☐ Nenhum</button>
-      <button class="btn sm" style="background:#25d366;color:#fff;border:none;flex:1;min-width:160px" onclick="abrirSelecionadosWA()">📤 Enviar Lembretes (Todos Selecionados)</button>
-      <button class="btn gh sm" onclick="waRelatorio()">📊 Relatório</button>
     </div>
   </div>
 </div>
@@ -2325,15 +1449,24 @@ const efStatus = ag => {
   return ag.status;
 };
 const efLabel = ag => ({
-  pendente:    '📋 Agendado',
-  confirmado:  '✅ Confirmado',
-  atendimento: '🟣 Em Atendimento',
-  finalizado:  '🧾 Finalizado · a pagar',
-  concluido:   '💰 Pago',
-  cancelado:   '❌ Cancelado',
-  faltou:      '🚫 Faltou',
-  recusou:     '🚫 Faltou',
+  pendente:    'Agendado',
+  confirmado:  'Confirmado',
+  atendimento: 'Em atendimento',
+  finalizado:  'Pendente',
+  concluido:   'Pago',
+  cancelado:   'Cancelado',
+  faltou:      'Faltou',
+  recusou:     'Faltou',
 }[efStatus(ag)] || ag.status);
+
+// ---- novo visual: pílula de status, avatar e contador ----
+const ST_CLS={pendente:'s-neu',confirmado:'s-info',atendimento:'s-live',finalizado:'s-warn',concluido:'s-ok',cancelado:'s-bad',faltou:'s-miss',recusou:'s-miss'};
+const nvPill=(ag,txt)=>{ const st=efStatus(ag); return `<span class="pill ${ST_CLS[st]||'s-neu'}"><i></i>${txt||efLabel(ag)}</span>`; };
+const nvAvCls=n=>'c'+(1+[...String(n||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%5);
+const nvAv=(n,cls='')=>`<span class="av ${cls} ${nvAvCls(n)}">${relEsc(ini(String(n||'?')))||'?'}</span>`;
+const nvEmpty=(icn,t,s)=>`<div class="nv-empty"><span class="ic">${ic(icn)}</span><b>${t}</b><span>${s||''}</span></div>`;
+const nvReduz=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function nvContar(raiz){ (raiz||document).querySelectorAll('[data-cnt]').forEach(el=>{ const to=+el.dataset.cnt, f=el.dataset.f||'brl', fmt=v=>f==='int'?Math.round(v).toLocaleString('pt-BR'):Rf(v); if(nvReduz()){ el.textContent=fmt(to); return; } const t0=performance.now(); const st=t=>{ const p=Math.min(1,(t-t0)/850), e=1-Math.pow(1-p,3); el.textContent=fmt(to*e); if(p<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }); }
 
 // ============================================================
 // LOADING OVERLAY
@@ -2936,6 +2069,7 @@ function goTo(sec,el){
   setTbAct(sec); bnMarcar(sec);
   try{document.getElementById('ct').scrollTop=0;}catch(e){}
   const rend={dashboard:renderDash,agenda:renderAgenda,clientes:renderClientes,comandas:renderComandas,caixa:renderCaixa,despesas:renderDesp,estoque:renderEst,servicos:renderSvc,pacotes:renderPkg,relatorios:renderRel,mensagens:renderMsgs,config:renderConfig};
+  if(sec==='dashboard') window.__dashAnim=true;
   if(rend[sec]) rend[sec]();
   if(window.innerWidth<768) document.getElementById('sb').classList.remove('mo');
 }
@@ -3053,69 +2187,72 @@ function renderDash(){
   const nFeitas=agsPeriodo.filter(a=>a.status==='concluido'||a.status==='finalizado').length;
   const nPorVir=nAgend-nFeitas;
   const pctCancel=todosPeriodo.length?Math.round(nCancel/todosPeriodo.length*100):0;
-  document.getElementById('d-cards').innerHTML=`
-    <div class="sc" onclick="dashList('previsto')"><div class="sc-l">Previsto</div><div class="sc-v gd">${Rf(previstoTotal)}</div>
-      <div class="sc-s">${prevPeriodo>0.01?'ainda a faturar '+Rf(prevPeriodo):'tudo faturado'}</div></div>
-    <div class="sc cG" onclick="dashList('ganhei')"><div class="sc-l">Ganhei</div><div class="sc-v gr">${Rf(fat)}</div>
-      <div class="sc-s">lucro ${Rf(fat-totalDesp)}</div></div>
-    <div class="sc cR" onclick="dashList('despesas')"><div class="sc-l">Despesas</div><div class="sc-v rd">${Rf(totalDesp)}</div>
-      <div class="sc-s">${fat>0?Math.round(totalDesp/fat*100)+'% do que ganhei':'no período'}</div></div>
-    <div class="sc cB" onclick="dashList('ticket')"><div class="sc-l">Ticket médio</div><div class="sc-v gd">${Rf(ticket)}</div>
-      <div class="sc-s">por atendimento pago</div></div>
-    <div class="sc" onclick="dashList('agendadas')"><div class="sc-l">Agendadas</div><div class="sc-v">${nAgend}</div>
-      <div class="sc-s">${nFeitas} atendida(s) · ${nPorVir} por vir</div></div>
-    <div class="sc cR" onclick="dashList('canceladas')"><div class="sc-l">Canceladas</div><div class="sc-v ${nCancel?'rd':''}">${nCancel}</div>
-      <div class="sc-s">${nFaltou?nFaltou+' faltou'+(nFaltou>1?'ram':''):(nCancel?pctCancel+'% das comandas':'nenhuma')}</div></div>`;
-  // chart — usa caixa por mês (valores reais)
-  const ch=document.getElementById('d-chart'); ch.innerHTML='';
-  const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  const fatV=meses.map((_,i)=>{
-    const pfx=`${CURYR}-${String(i+1).padStart(2,'0')}`;
-    return D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
-  });
-  const max=Math.max(...fatV,1);
-  meses.forEach((m,i)=>{
-    if(fatV[i]===0&&i>new Date().getMonth()) return;
-    const g=document.createElement('div'); g.className='bi';
-    const wrap=document.createElement('div'); wrap.style.cssText='display:flex;gap:3px;align-items:flex-end;height:100%;width:100%';
-    const b=document.createElement('div'); b.className='bc2'; b.style.background='var(--gold)'; b.style.height=((fatV[i]/max)*100)+'%'; b.style.flex='1';
-    const lbl=document.createElement('div'); lbl.className='bl2'; lbl.textContent=m;
-    wrap.appendChild(b); g.appendChild(wrap); g.appendChild(lbl); ch.appendChild(g);
-  });
-  // Formas de pagamento — mesma fonte do faturamento (caixa filtrado)
-  const pgGroups={pix:0,dinheiro:0,credito:0,debito:0};
-  cxFiltrado.filter(x=>x.tipo==='entrada').forEach(x=>{ if(pgGroups[x.forma_pagamento]!==undefined) pgGroups[x.forma_pagamento]+=Number(x.valor); });
+  const anim=!!window.__dashAnim; window.__dashAnim=false;
+  const per={hoje:['hoje',''],semana:['nesta semana',''],mes:['neste mês',''],ano:['neste ano','']}[S.filter]||['hoje',''];
+  const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const DSEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const hojeD=new Date(TODAY+'T12:00:00');
+  const perLab={hoje:`${DSEM[hojeD.getDay()]}, ${hojeD.getDate()} de ${MESES[hojeD.getMonth()]}`,semana:`${fBR(WEEK[0]).slice(0,5)} a ${fBR(WEEK[1]).slice(0,5)}`,mes:`${MESES[hojeD.getMonth()][0].toUpperCase()+MESES[hojeD.getMonth()].slice(1)} de ${CURYR}`,ano:String(CURYR)}[S.filter]||'';
+  const pct=previstoTotal>0?Math.min(100,Math.round(fat/previstoTotal*100)):0;
+  const cnt=(v,f)=>anim?`data-cnt="${v}" ${f?`data-f="${f}"`:''}`:'';
+  document.getElementById('d-hero').innerHTML=`
+    <div class="row"><b style="font-size:15px">Ganhei ${per[0]}</b><span class="sp"></span><button class="btn sm" onclick="goTo('relatorios',document.querySelector('.ni[onclick*=relatorios]'))">Relatório ${ic('arrowR')}</button></div>
+    <div class="big num" onclick="dashList('ganhei')" title="Ver o que entrou" ${cnt(fat)}>${Rf(fat)}</div>
+    <div style="font-size:15px">Lucro de <b>${Rf(fat-totalDesp)}</b> depois das despesas · <span style="opacity:.75">${perLab}</span></div>
+    <div class="bar" role="img" aria-label="${pct}% do previsto"><span style="width:${pct}%"></span></div>
+    <div class="facts"><span><b>${pct}%</b> do previsto</span><span>Previsto <b>${Rf(previstoTotal)}</b></span><span>Falta faturar <b>${Rf(prevPeriodo)}</b></span></div>`;
+  const kpi=(lab,icn,val,sub,go,i,f)=>`<div class="card kpi hov a" style="--i:${i}" onclick="dashList('${go}')" role="button" tabindex="0"><div class="lab"><span class="ic">${ic(icn)}</span>${lab}</div><div class="val num" ${cnt(val,f)}>${f==='int'?val:Rf(val)}</div><div class="sub">${sub}</div></div>`;
+  document.getElementById('d-cards').innerHTML=
+    kpi('Previsto','cal',previstoTotal,prevPeriodo>0.01?'Falta faturar '+Rf(prevPeriodo):'Tudo faturado','previsto',3)
+   +kpi('Despesas','down',totalDesp,fat>0?Math.round(totalDesp/fat*100)+'% do que ganhei':'No período','despesas',4)
+   +kpi('Ticket médio','receipt',ticket,'Por atendimento pago','ticket',5)
+   +kpi('Agendamentos','users',nAgend,`${nFeitas} atendidos · <a onclick="event.stopPropagation();dashList('canceladas')">${nCancel} cancelado${nCancel===1?'':'s'}</a>${nFaltou?' · '+nFaltou+' faltou'+(nFaltou>1?'ram':''):''}`,'agendadas',6,'int');
+  // gráfico conforme o período: hoje por profissional, semana por dia, mês por semana, ano por mês
+  const ent=cxFiltrado.filter(x=>x.tipo==='entrada');
+  let barras=[], on=-1, tit='', nota='';
+  if(S.filter==='hoje'){
+    tit='Hoje por profissional';
+    const porProf={}; ent.forEach(x=>{ const ag=x.agendamento_id&&D.agendamentos.find(a=>String(a.id)===String(x.agendamento_id)); const pid=ag?ag.profissional_id:'_'; porProf[pid]=(porProf[pid]||0)+Number(x.valor); });
+    barras=D.profs.map(p=>[String(p.nome||'').split(' ')[0],porProf[p.id]||0]); if(porProf._) barras.push(['Outros',porProf._]);
+  } else if(S.filter==='semana'){
+    tit='Faturamento por dia'; const base=new Date(WEEK[0]+'T12:00:00'); const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+    for(let k=0;k<7;k++){ const d=new Date(base); d.setDate(base.getDate()+k); const ds=dStr(d); barras.push([DS[d.getDay()],ent.filter(x=>(x.data||'').substring(0,10)===ds).reduce((t,x)=>t+Number(x.valor),0)]); if(ds===TODAY) on=k; }
+  } else if(S.filter==='mes'){
+    tit='Faturamento por semana'; const ult=new Date(hojeD.getFullYear(),hojeD.getMonth()+1,0).getDate();
+    for(let i0=1;i0<=ult;i0+=7){ const i1=Math.min(ult,i0+6); barras.push([`${i0} a ${i1}`,ent.filter(x=>{ const d=+(x.data||'').substring(8,10); return d>=i0&&d<=i1; }).reduce((t,x)=>t+Number(x.valor),0)]); if(hojeD.getDate()>=i0&&hojeD.getDate()<=i1) on=barras.length-1; }
+  } else {
+    tit='Faturamento por mês'; const MS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    const vals=MS.map((_,i)=>D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').startsWith(`${CURYR}-${String(i+1).padStart(2,'0')}`)).reduce((t,x)=>t+Number(x.valor),0));
+    let ini0=vals.findIndex(v=>v>0); if(ini0<0) ini0=hojeD.getMonth();
+    for(let i=ini0;i<=hojeD.getMonth();i++) barras.push([MS[i],vals[i]]); on=barras.length-1;
+    if(ini0>0) nota=`Aparecem os meses desde que o salão começou a usar o sistema (${MESES[ini0]}).`;
+  }
+  const mx=Math.max(1,...barras.map(b=>b[1]));
+  document.getElementById('d-chart-t').textContent=tit; document.getElementById('d-chart-sub').textContent=perLab;
+  const nt=document.getElementById('d-chart-note'); nt.textContent=nota; nt.style.display=nota?'':'none';
+  document.getElementById('d-chart').innerHTML=barras.length?barras.map(([x,v],i)=>`<div class="b"><span class="v num">${v?Rf(v).replace(',00',''):'—'}</span><div class="col ${(i===on||on===-1)&&v?'on':''}" style="height:${Math.max(3,v/mx*100)}%;animation-delay:${anim?200+i*70:0}ms;${anim?'':'animation:none'}" title="${x}: ${Rf(v)}"></div><span class="x">${x}</span></div>`).join(''):nvEmpty('chart','Sem movimento','Nada recebido neste período.');
+  // formas de pagamento (anel)
+  const pgGroups={pix:0,dinheiro:0,debito:0,credito:0};
+  ent.forEach(x=>{ if(pgGroups[x.forma_pagamento]!==undefined) pgGroups[x.forma_pagamento]+=Number(x.valor); });
   const totalPg=Object.values(pgGroups).reduce((a,b)=>a+b,0);
-  document.getElementById('d-pgto').innerHTML=totalPg>0?
-    Object.entries({PIX:'pix',Crédito:'credito',Débito:'debito',Dinheiro:'dinheiro'}).map(([l,k])=>{
-      if(!pgGroups[k]) return '';
-      const c={pix:'var(--green)',credito:'var(--blue)',debito:'var(--orange)',dinheiro:'var(--text3)'}[k];
-      const pct=((pgGroups[k]/totalPg)*100).toFixed(0);
-      return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:8px;height:8px;border-radius:2px;background:${c}"></div>
-        <div style="flex:1;font-size:12px;color:var(--text2)">${l}</div>
-        <div style="font-size:10px;color:var(--text3)">${pct}%</div>
-        <div style="font-family:var(--fm);font-size:13px">${Rf(pgGroups[k])}</div>
-      </div>`;
-    }).join(''):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:20px 0">Sem dados</div>';
+  const PAYS=[['Pix','pix','#FFD700'],['Dinheiro','dinheiro','#22A06B'],['Débito','debito','#3B82F6'],['Crédito','credito','#8B5CF6']];
+  if(totalPg>0){
+    const C=2*Math.PI*60; let off=0;
+    const arcs=PAYS.map(([n,k,col])=>{ const p=pgGroups[k]/totalPg; if(!p) return ''; const len=Math.max(0,C*p-3); const c=`<circle r="60" cx="75" cy="75" stroke="${col}" stroke-dasharray="${anim?'0 400':len.toFixed(1)+' 400'}" stroke-dashoffset="${-off}" data-len="${len.toFixed(1)}"/>`; off+=C*p; return c; }).join('');
+    document.getElementById('d-pgto').innerHTML=`<div style="position:relative;flex:none"><svg viewBox="0 0 150 150"><circle r="60" cx="75" cy="75" stroke="var(--surface-2)"/>${arcs}</svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><small class="faint" style="font-size:12px;font-weight:600">Recebido</small><div style="font-weight:800;font-size:15px">${Rf(totalPg).replace(',00','')}</div></div></div></div>
+      <div class="legend">${PAYS.map(([n,k,col])=>`<div><i style="background:${col}"></i>${n}<small>${Math.round(pgGroups[k]/totalPg*100)}%</small><span class="money">${Rf(pgGroups[k])}</span></div>`).join('')}</div>`;
+    if(anim) requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#d-pgto circle[data-len]').forEach(c=>c.style.strokeDasharray=`${c.dataset.len} 400`)));
+  } else document.getElementById('d-pgto').innerHTML=nvEmpty('wallet','Nada recebido ainda','As formas de pagamento aparecem aqui.');
+  // próximos agendamentos
+  const MSC=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   const prox=D.agendamentos.filter(a=>{ const dt=(a.data||'').substring(0,10); return dt>=TODAY&&(a.status==='pendente'||a.status==='confirmado'); }).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||( a.hora||'').localeCompare(b.hora||'')).slice(0,8);
-  document.getElementById('d-prox').innerHTML=prox.length?prox.map(a=>{
-    const st=efStatus(a); const cls={pendente:'nt',confirmado:'gd',atendimento:'pr'}[st]||'nt';
-    const lbl={pendente:'Agendado',confirmado:'Confirmado',atendimento:'Em Atendimento'}[st]||'';
-    return`<div style="display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--bc)" onclick="goTo('agenda',document.querySelector('.ni[onclick*=agenda]'))" style="cursor:pointer">
-      <div style="width:38px;height:38px;border-radius:var(--r2);background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0">
-        <div style="font-size:16px;font-weight:700;color:var(--text);line-height:1">${(a.data||'').substring(8,10)}</div>
-        <div style="font-size:8px;color:var(--text3);letter-spacing:.5px">${['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][parseInt((a.data||'').substring(5,7))-1]||''}</div>
-      </div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${gCNm2(a)}</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:1px">${a.hora||'—'} · ${gPNm2(a)} · ${(a.svcs||[]).map(gSNm).join(', ')||'—'}</div>
-      </div>
-      <span class="bd ${cls}" style="flex-shrink:0;font-size:10px">${lbl}</span>
-    </div>`;
-  }).join(''):'<div style="padding:24px;color:var(--text3);font-size:12px;text-align:center">Sem próximos agendamentos</div>';
+  document.getElementById('d-prox').innerHTML=prox.length?prox.map(a=>`<div class="li click" style="border:0;background:var(--surface-2);padding:10px 12px" onclick="verAg('${a.id}')" role="button" tabindex="0">
+      <div class="date" style="background:var(--surface)"><b>${(a.data||'').substring(8,10)}</b><small>${MSC[parseInt((a.data||'').substring(5,7))-1]||''}</small></div>
+      <div class="t"><b>${relEsc(gCNm2(a))}</b><small>${a.hora||'—'} · ${relEsc(gPNm2(a))} · ${relEsc((a.svcs||[]).map(gSNm).join(', ')||'—')}</small></div>${nvPill(a)}</div>`).join(''):nvEmpty('cal','Sem próximos agendamentos','Os horários marcados aparecem aqui.');
   const pend=D.agendamentos.filter(a=>a.status==='pendente'&&(a.data||'').substring(0,10)<=TODAY).slice(0,5);
-  document.getElementById('d-pend').innerHTML=pend.length?pend.map(a=>`<div class="cf"><div style="flex:1"><div style="font-size:13px">${gCNm2(a)}</div><div style="font-size:11px;color:var(--text3)">${fBR((a.data||'').substring(0,10))} ${a.hora} · ${Rf(gAgtot(a))}</div></div><button class="btn gd xs" onclick="abrirFat('${a.id}')">Faturar</button></div>`).join(''):'<div style="padding:20px;color:var(--text3);font-size:12px;text-align:center">Sem pendências</div>';
+  document.getElementById('d-pend').innerHTML=pend.length?pend.map(a=>{ const dt=(a.data||'').substring(0,10); return `<div class="li">${nvAv(gCNm2(a),'sm')}<div class="t"><b>${relEsc(gCNm2(a))}</b><small>${dt===TODAY?'Hoje':fBR(dt)} às ${a.hora||'—'} · ${Rf(gAgtot(a))}</small></div><button class="btn gd sm" onclick="abrirFat('${a.id}')">Faturar</button></div>`; }).join(''):nvEmpty('check','Tudo faturado','Nenhuma comanda esperando recebimento.');
+  const w=document.getElementById('d-wrap'); if(anim){ w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter'); nvContar(w); } else w.classList.remove('enter');
+  icPreencher(document.getElementById('sec-dashboard'));
 }
 
 // ============================================================
