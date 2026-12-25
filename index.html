@@ -1223,6 +1223,21 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 #m-ver .mf .ver-kb{width:42px!important;min-width:42px!important;flex:none!important;padding:0!important}
 #m-ver .chip{height:36px;padding:0 13px;font-size:13.5px}
 @media(max-width:768px){#m-ver .mf .btn{flex:none;min-width:0;width:auto}#m-ver .mf .sp{flex:1}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.cc{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer}
+.cc .t{flex:1;min-width:0}
+.cc .t b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .t small{display:block;font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tabs{position:relative;display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:44px;padding:0 14px;font-weight:700;font-size:14.5px;color:var(--ink-3);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;transition:color .2s,border-color .25s var(--spring)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--y)}
+.tabs .cnt{font-size:12px;opacity:.65}
+.tabp{animation:rise .4s var(--ease)}
+#m-dcli .mh{align-items:flex-start}
+#m-dcli .info small svg.i{width:14px;height:14px}
+@media(max-width:768px){#m-dcli .mf .btn{flex:none;width:auto;min-width:0}#m-dcli .mf .sp{flex:1}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1357,10 +1372,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 
       <!-- CLIENTES -->
       <div id="sec-clientes" class="sec">
-        <button class="btn gd sec-add" onclick="abrirCliente(null)">+ Novo cliente</button>
-        <div class="sh"><input class="si" placeholder="Buscar..." id="cli-s" oninput="renderClientes()"><div class="sh-sp"></div></div>
-        <div id="cli-empty" class="empty" style="display:none"><div class="empty-ic">👥</div><div class="empty-t">Nenhum cliente cadastrado</div><div class="empty-s">Clique em "+ Cliente" para adicionar</div></div>
-        <div class="c-grid" id="cli-grid"></div>
+        <button class="btn gd sec-add" onclick="abrirCliente(null)"><span data-ic="plus"></span>Nova cliente</button>
+        <div class="row wrap" style="margin-bottom:16px"><input class="si" placeholder="Buscar por nome ou telefone" id="cli-s" oninput="renderClientes()" style="flex:1;max-width:420px"><div class="chips" id="cli-f"></div></div>
+        <div id="cli-empty" style="display:none"></div>
+        <div class="cgrid" id="cli-grid"></div>
       </div>
 
       <!-- COMANDAS -->
@@ -2055,9 +2070,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
     <div class="mh"><div class="mt" id="dcli-t">Cliente</div><button class="xb" onclick="closeModal('m-dcli')">×</button></div>
     <div class="mb" id="dcli-b"></div>
     <div class="mf">
-      <button class="btn gh" onclick="closeModal('m-dcli')">Fechar</button>
-      <button class="btn ol" onclick="editCliDetalhe()">✏ Editar</button>
-      <button class="btn gd" onclick="agDetalhe()">+ Agendar</button>
+      <button class="ib" onclick="nvChamar(S.dCliId)" aria-label="Mandar mensagem" title="Mandar mensagem" data-ic="msg"></button>
+      <button class="btn ol" onclick="editCliDetalhe()"><span data-ic="edit"></span>Editar</button>
+      <span class="sp"></span>
+      <button class="btn gd" onclick="agDetalhe()"><span data-ic="cal"></span>Agendar</button>
     </div>
   </div>
 </div>
@@ -4442,42 +4458,38 @@ function renderClientes(){
   let clis=D.clientes;
   if(S.user?.role==='prof') clis=clis.filter(c=>D.agendamentos.some(a=>cliId(a)===c.id&&profId(a)===S.user.profId));
   if(q) clis=clis.filter(c=>c.nome.toLowerCase().includes(q)||(c.whatsapp||'').includes(q));
-  document.getElementById('cli-empty').style.display=clis.length?'none':'block';
-  document.getElementById('cli-grid').innerHTML=clis.map(c=>{
+  const info=clis.map(c=>{
     // visita = atendida (paga OU finalizada a pagar); o valor continua contando só o que foi pago
     const hist=D.agendamentos.filter(a=>cliId(a)===c.id&&(a.status==='concluido'||a.status==='finalizado'));
     const last=hist.sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0];
     const pend=D.agendamentos.some(a=>cliId(a)===c.id&&a.status==='pendente');
     const totAgs=hist.filter(a=>a.status==='concluido').reduce((t,a)=>t+gAgtot(a),0);
     const totImport=D.historico.filter(h=>h.cliente_id===c.id&&!(h.descricao||'').startsWith('[CREDITO]')).reduce((t,h)=>t+Number(h.valor),0);
-    const tot=totAgs+totImport;
-    const credito=gCliCredito(c.id);
-    const deve=debitosCliente(c.id).reduce((t,a)=>t+gAgSaldo(a),0);
-    return`<div class="c-card" onclick="verCli('${c.id}')">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-        <div class="c-av">${ini(c.nome)}</div>
-        <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.nome}</div><div style="font-size:11px;color:var(--text3)">${c.whatsapp||'—'}</div></div>
-        ${deve>0.01?`<span class="bd rd" style="flex-shrink:0">Deve ${Rf(deve)}</span>`:credito>0?`<span class="bd gr" style="flex-shrink:0">💳 ${Rf(credito)}</span>`:`<span class="bd ${pend?'gd':'gr'}">${pend?'Pendente':'OK'}</span>`}
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3)">
-        <span>Visitas: ${hist.length}</span>
-        <span style="color:var(--y-ink);font-family:var(--fm)">${Rf(tot)}</span>
-      </div>
-      <div style="font-size:11px;color:var(--text3);margin-top:3px">Última: ${last?fBR((last.data||'').substring(0,10)):'—'}</div>
-    </div>`;
-  }).join('');
+    return {c,hist,last,pend,tot:totAgs+totImport,credito:gCliCredito(c.id),deve:debitosCliente(c.id).reduce((t,a)=>t+gAgSaldo(a),0)};
+  });
+  const nDeve=info.filter(x=>x.deve>0.01).length; S.cliF=S.cliF||'todas';
+  document.getElementById('cli-f').innerHTML=[['todas','Todas',info.length],['emdia','Em dia',info.length-nDeve],['pend','Com pendência',nDeve]].map(([v,t,n])=>`<button class="chip ${S.cliF===v?'on':''}" onclick="S.cliF='${v}';renderClientes()">${t} <span class="cnt">${n}</span></button>`).join('');
+  const lst=info.filter(x=>S.cliF==='todas'||(S.cliF==='pend'?x.deve>0.01:x.deve<=0.01));
+  const fone=w=>{ const d=String(w||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,''); return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:(w||'sem telefone'); };
+  const em=document.getElementById('cli-empty'); em.style.display=lst.length?'none':'block';
+  em.innerHTML=D.clientes.length?nvEmpty('search','Nenhuma cliente encontrada','Confira o nome ou cadastre uma cliente nova.'):nvEmpty('users','Nenhuma cliente cadastrada','Toque em Nova cliente para começar.');
+  document.getElementById('cli-grid').innerHTML=lst.map(({c,hist,last,pend,tot,credito,deve},i)=>`<div class="card cc hov" style="animation:rise .45s var(--ease) backwards;animation-delay:${Math.min(i,12)*35}ms" onclick="verCli('${c.id}')" role="button" tabindex="0">
+      ${nvAv(c.nome)}
+      <div class="t"><b>${relEsc(c.nome)}</b><small>${relEsc(fone(c.whatsapp))}</small><small>${hist.length} visita${hist.length===1?'':'s'}${last?' · última em '+fBR((last.data||'').substring(0,10)).slice(0,5):''}</small></div>
+      <div class="r"><span class="money">${Rf(tot)}</span>${deve>0.01?`<span class="pill s-bad"><i></i>Deve ${Rf(deve)}</span>`:credito>0?`<span class="pill s-ok"><i></i>Crédito ${Rf(credito)}</span>`:pend?`<span class="pill s-info"><i></i>Agendada</span>`:`<span class="pill s-ok"><i></i>Em dia</span>`}</div>
+    </div>`).join('');
 }
 
 function abrirCliente(id){
   document.getElementById('cli-eid').value=id||'';
   if(id){
     const c=D.clientes.find(x=>x.id===id); if(!c)return;
-    document.getElementById('m-cli-t').textContent='EDITAR CLIENTE';
+    document.getElementById('m-cli-t').textContent='Editar cliente';
     document.getElementById('cli-nm').value=c.nome;
     document.getElementById('cli-wp').value=c.whatsapp||'';
     document.getElementById('cli-ob').value=c.observacoes||'';
   } else {
-    document.getElementById('m-cli-t').textContent='NOVO CLIENTE';
+    document.getElementById('m-cli-t').textContent='Nova cliente';
     ['cli-nm','cli-wp','cli-ob'].forEach(id=>{ document.getElementById(id).value=''; });
   }
   openModal('m-cli');
@@ -4515,63 +4527,38 @@ function verCli(id){
   const credito=gCliCredito(id);
   const svcCnt={}; hist.forEach(a=>(a.svcs||[]).forEach(s=>{ svcCnt[s]=(svcCnt[s]||0)+1; }));
   const rank=Object.entries(svcCnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  document.getElementById('dcli-t').textContent=c.nome.toUpperCase();
-  document.getElementById('dcli-b').innerHTML=`
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px">
-      <div class="sc cG" style="padding:11px"><div class="sc-l">Total pago</div><div class="sc-v gr" style="font-size:15px">${Rf(totalGeral)}</div></div>
-      <div class="sc cR" style="padding:11px"><div class="sc-l">Em aberto</div><div class="sc-v rd" style="font-size:15px">${Rf(pendAgs)}</div></div>
-      <div class="sc" style="padding:11px"><div class="sc-l">Ticket médio</div><div class="sc-v gd" style="font-size:15px">${Rf(ticketMedio)}</div></div>
-      <div class="sc" style="padding:11px;cursor:pointer;border-top-color:var(--green)" onclick="closeModal('m-dcli');abrirCredito('${id}')">
-        <div class="sc-l">💳 Saldo</div>
-        <div class="sc-v" style="font-size:15px;color:${credito>=0?'var(--green)':'var(--red)'}">${Rf(credito)}</div>
-        <div class="sc-s" style="color:var(--text3);font-size:10px">toque p/ gerenciar</div>
-      </div>
+  const fone=String(c.whatsapp||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+  document.getElementById('dcli-t').innerHTML=`<div class="row" style="gap:14px">${nvAv(c.nome,'lg')}<div style="min-width:0"><div style="font-size:21px;font-weight:800;line-height:1.15">${relEsc(c.nome)}</div><div style="font-size:13.5px;font-weight:500;color:var(--ink-3);margin-top:2px">${fone.length===11?`(${fone.slice(0,2)}) ${fone.slice(2,7)}-${fone.slice(7)}`:relEsc(c.whatsapp||'sem telefone')}</div></div></div>`;
+  if(S.dCliIdAnt!==id){ S.ftab='resumo'; S.dCliIdAnt=id; }
+  const t=S.ftab||'resumo'; const nP=cliPacotes(id).length, nT=(typeof termosDaCli==='function'?termosDaCli(id).length:0);
+  const tabs=[['resumo','Resumo'],['hist',`Histórico <span class="cnt">${hist.length}</span>`],['pac',`Pacote${nP?` <span class="cnt">${nP}</span>`:''}`],['term',`Termos${nT?` <span class="cnt">${nT}</span>`:''}`]];
+  const deve=debitosCliente(id).reduce((x,a)=>x+gAgSaldo(a),0);
+  let corpo='';
+  if(t==='resumo') corpo=`
+    <div class="info">
+      <div><small>Total pago</small><b>${Rf(totalGeral)}</b></div>
+      <div><small>Em aberto</small><b style="color:${pendAgs>0.009?'var(--bad)':'inherit'}">${Rf(pendAgs)}</b></div>
+      <div><small>Ticket médio</small><b>${Rf(ticketMedio)}</b></div>
+      <div role="button" tabindex="0" style="cursor:pointer" onclick="closeModal('m-dcli');abrirCredito('${id}')" title="Toque para gerenciar"><small>Saldo (crédito) ${ic('chevR')}</small><b style="color:${credito>=0?'var(--ok)':'var(--bad)'}">${Rf(credito)}</b></div>
     </div>
-    ${termoSecaoCli(id)}
-    <div style="display:flex;align-items:center;font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px">📦 PACOTE DA CLIENTE<div style="flex:1"></div><button class="btn ol xs" onclick="abrirCpk('${id}')">＋ Definir</button></div>
-    <div style="margin-bottom:14px">${cliPacotes(id).length?cliPacotes(id).map((x,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:var(--brd);border-radius:var(--r2);margin-bottom:6px;font-size:12px"><div style="flex:1;min-width:0">${relEsc(cpkTxt(x))}</div><button class="btn gh xs" onclick="abrirCpk('${id}',${i})">✏</button><button class="btn gh xs" onclick="removerCpk('${id}',${i})">×</button></div>`).join(''):'<div style="font-size:12px;color:var(--text3)">Nenhum. Defina aqui ou, ao agendar, marque o pacote e as áreas e toque em "Guardar como pacote da cliente".</div>'}</div>
-    ${rank.length?`<div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px">SERVIÇOS FAVORITOS</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${rank.map(([s,n])=>`<span class="bd gd">${gSNm(s)} (${n}x)</span>`).join('')}</div>`:''}
-    <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px">
-      HISTÓRICO DE COMANDAS
-      <span style="font-weight:400;margin-left:6px">(${hist.length} registro${hist.length!==1?'s':''})</span>
-    </div>
-    <div class="tw" style="margin-bottom:12px;max-height:320px;overflow-y:auto">
-      ${hist.length ? hist.map(a=>{
-        const st=efStatus(a);
-        const isPago=st==='concluido';
-        const isCancelado=st==='cancelado';
-        const cor=isPago?'var(--green)':isCancelado?'var(--text3)':'var(--gold)';
-        const valEl=isPago
-          ?`<div style="font-family:var(--fm);font-size:13px;font-weight:700;color:var(--green)">${Rf(gAgtot(a))}</div>`
-          :isCancelado
-            ?`<div style="font-family:var(--fm);font-size:12px;color:var(--text3);text-decoration:line-through">${Rf(gAgtot(a))}</div>`
-            :`<div style="font-family:var(--fm);font-size:13px;color:var(--y-ink)">${Rf(gAgtot(a))} <span style="font-size:10px;opacity:.7">a pagar</span></div>`;
-        return`<div style="display:flex;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--bc);${isCancelado?'opacity:.6':''}">
-          <div style="width:36px;height:36px;border-radius:var(--r2);background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0">
-            <div style="font-size:14px;font-weight:700;color:var(--text);line-height:1">${(a.data||'').substring(8,10)||'—'}</div>
-            <div style="font-size:8px;color:var(--text3)">${['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][parseInt((a.data||'--').substring(5,7))-1]||''}</div>
-          </div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${(a.svcs||[]).map(gSNm).join(', ')||'—'}</div>
-            <div style="font-size:11px;color:var(--text3);margin-top:1px">${a.hora||'—'} · ${gPNm2(a)}</div>
-          </div>
-          <div style="text-align:right;flex-shrink:0">
-            ${valEl}
-            <span class="bd ${SC[st]||'gy'}" style="font-size:10px">${efLabel(a)}</span>
-            ${isCancelado?'':termoBtnHist(a)}
-          </div>
-        </div>`;
-      }).join('') : '<div style="padding:20px;color:var(--text3);text-align:center;font-size:12px">Nenhum agendamento ainda</div>'}
-    </div>
-    ${histImport.length?`
-    <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px;display:flex;align-items:center;gap:6px">
-      HISTÓRICO IMPORTADO <span class="bd bl" style="font-size:9px">sistema anterior</span>
-    </div>
-    <div class="tw" style="max-height:160px;overflow-y:auto">${histImport.map(h=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 13px;border-bottom:1px solid var(--bc)"><div style="flex:1"><div style="font-size:12px">${h.descricao||'Histórico importado'}</div><div style="font-size:11px;color:var(--text3)">${fBR((h.data||'').substring(0,10))}</div></div><div style="font-family:var(--fm);font-size:13px;font-weight:700;color:var(--green)">${Rf(Number(h.valor))}</div></div>`).join('')}</div>
-    `:''}
-  `;
-  openModal('m-dcli');
+    ${deve>0.01?`<div class="note nsec" style="background:var(--bad-bg);color:var(--bad)">${ic('alert')}<span>${relEsc(c.nome.split(' ')[0])} deve ${Rf(deve)} de comanda anterior.</span></div>`:''}
+    ${rank.length?`<div class="nsec"><span class="lbl">Serviços favoritos</span><div class="row wrap" style="gap:8px">${rank.map(([sv,n])=>`<span class="tag">${relEsc(gSNm(sv))} · ${n}x</span>`).join('')}</div></div>`:''}
+    ${c.observacoes?`<div class="note nsec">${ic('file')}<span>${relEsc(c.observacoes)}</span></div>`:''}`;
+  if(t==='hist') corpo=(hist.length?`<div class="list">${hist.map(a=>{
+        const st=efStatus(a), pago=st==='concluido', canc=st==='cancelado';
+        return `<div class="li" style="${canc?'opacity:.6':''}"><div class="date"><b>${(a.data||'').substring(8,10)||'—'}</b><small>${['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][parseInt((a.data||'--').substring(5,7))-1]||''}</small></div>
+          <div class="t"><b>${relEsc((a.svcs||[]).map(gSNm).join(', ')||'—')}</b><small>${a.hora||'—'} · ${relEsc(gPNm2(a))} · ${(a.data||'').substring(0,4)}</small></div>
+          <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="money" style="${canc?'text-decoration:line-through':''}">${Rf(gAgtot(a))}</div>${nvPill(a)}${canc?'':termoBtnHist(a)}</div></div>`;
+      }).join('')}</div>`:nvEmpty('receipt','Sem atendimentos ainda','O histórico aparece depois do primeiro atendimento.'))
+    +(histImport.length?`<div class="nsec"><span class="lbl">Histórico importado <span class="tag" style="height:22px;margin-left:6px">sistema anterior</span></span><div class="list">${histImport.map(h=>`<div class="li"><div class="t"><b>${relEsc(h.descricao||'Histórico importado')}</b><small>${fBR((h.data||'').substring(0,10))}</small></div><span class="money pos">${Rf(Number(h.valor))}</span></div>`).join('')}</div></div>`:'');
+  if(t==='pac') corpo=(nP?`<div class="list">${cliPacotes(id).map((x,i)=>`<div class="li"><span class="pkic sm">${ic('gift')}</span><div class="t"><b style="white-space:normal">${relEsc(cpkTxt(x))}</b></div><button class="ib sm ghost" onclick="abrirCpk('${id}',${i})" aria-label="Editar">${ic('edit')}</button><button class="ib sm ghost" onclick="removerCpk('${id}',${i})" aria-label="Tirar">${ic('x')}</button></div>`).join('')}</div>`
+      :nvEmpty('gift','Nenhum pacote','Defina aqui ou, ao agendar, marque o pacote e toque em "Guardar como pacote da cliente".'))
+    +`<div style="text-align:center;margin-top:10px"><button class="btn ol" onclick="abrirCpk('${id}')">${ic('plus')}Definir pacote</button></div>`;
+  if(t==='term') corpo=termoSecaoCli(id)||nvEmpty('file','Nenhum termo ainda','O termo do laser é enviado pelo agendamento de laser da cliente.');
+  document.getElementById('dcli-b').innerHTML=`<div class="tabs">${tabs.map(([v,l])=>`<button class="${t===v?'on':''}" onclick="S.ftab='${v}';verCli('${id}')">${l}</button>`).join('')}</div><div class="tabp" style="min-height:260px">${corpo}</div>`;
+  if(!document.getElementById('m-dcli').classList.contains('open')) openModal('m-dcli'); else icPreencher(document.getElementById('m-dcli'));
 }
+function nvChamar(cid){ closeModal('m-dcli'); goTo('mensagens',[...document.querySelectorAll('.ni')].find(x=>(x.getAttribute('onclick')||'').includes("'mensagens'"))); setTimeout(()=>{ try{ msgNovaEscolher(cid); }catch(e){} },350); }
 function editCliDetalhe(){ closeModal('m-dcli'); abrirCliente(S.dCliId); }
 function agDetalhe(){ closeModal('m-dcli'); abrirAg(); setTimeout(()=>{ if(S.dCliId) selAcCli(S.dCliId); },150); }
 
