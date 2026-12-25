@@ -1393,6 +1393,11 @@ table.t td{vertical-align:middle}
 .msg-quick{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.msg-quick button{flex:none;white-space:nowrap}
 .resp-r{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.resp-r textarea{flex:1;min-height:52px;resize:vertical;background:var(--surface-2);border:1.5px solid transparent;border-radius:14px;padding:10px 12px;color:var(--ink);font:inherit;font-size:14.5px}.resp-r textarea:focus{outline:none;border-color:var(--y)}
 #msg-top-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#msg-top-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsem{display:grid;grid-template-columns:96px auto minmax(0,1fr);align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.hsem:first-child{border-top:0}.hsem b{font-size:14.5px}
+.hsem-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hsem-h input{height:40px;border-radius:12px;background:var(--surface-2);border:0;padding:0 10px;color:var(--ink);font:inherit;width:118px}
+.hsem-f{display:none;font-size:14px}.hsem.fx .hsem-h{display:none}.hsem.fx .hsem-f{display:block}.hsem.fx b{color:var(--ink-3)}
+@media(max-width:420px){.hsem{grid-template-columns:78px auto minmax(0,1fr);gap:8px}.hsem-h input{width:100px}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1521,7 +1526,7 @@ table.t td{vertical-align:middle}
           <button class="ib" onclick="agLegenda(this)" aria-label="O que cada cor quer dizer" title="Legenda das cores"><span class="lgdots"><i style="background:var(--neu)"></i><i style="background:var(--info)"></i><i style="background:var(--ok)"></i></span></button>
           <button class="ib" onclick="agMenu(this)" aria-label="Opções do dia" title="Opções do dia" data-ic="dots"></button>
         </div>
-        <div class="card ag-w desk-only"><div class="ag-g" id="ag-g"></div></div>
+        <div class="note" id="ag-fechado" style="display:none;margin-bottom:12px"><span data-ic="lock"></span><span>O salão está fechado neste dia (Configurações › Horário). Os horários não aparecem como livres.</span></div><div class="card ag-w desk-only"><div class="ag-g" id="ag-g"></div></div>
         <div class="mobile-only" id="ag-mob"></div>
       </div>
 
@@ -1636,7 +1641,7 @@ table.t td{vertical-align:middle}
           <div id="rel-taxas"></div>
           <div class="card pad" id="rel-ano-card" style="margin-top:16px;display:none"><div class="ch"><h3>Mês a mês</h3></div><div class="tscroll"><table class="t"><thead><tr><th>Mês</th><th>Entradas</th><th>Despesas</th><th>Resultado</th><th>Atendimentos</th><th>Ticket médio</th></tr></thead><tbody id="tb-rel"></tbody></table></div></div>
         </div>
-        <p class="fineprint">As metas seguem referências do mercado de salões: ocupação de 70% a 80%, retorno de 60% a 70% e faltas abaixo de 8%. A ocupação conta de segunda a sábado (e o domingo que teve atendimento), no horário de cada profissional.</p>
+        <p class="fineprint">As metas seguem referências do mercado de salões: ocupação de 70% a 80%, retorno de 60% a 70% e faltas abaixo de 8%. A ocupação conta os dias em que o salão abre (e os dias fechados que tiveram atendimento), no horário de cada profissional.</p>
       </div>
 
       <!-- CONFIG -->
@@ -1650,7 +1655,9 @@ table.t td{vertical-align:middle}
               <div class="fgr"><label>Abertura</label><input type="time" id="cfg-ab"></div>
               <div class="fgr"><label>Fechamento</label><input type="time" id="cfg-fe"></div>
             </div>
-<div class="cfg-ft"><button class="btn gd" onclick="saveConfig()"><span data-ic="check"></span>Salvar</button></div></section>
+<p class="lbl" style="margin:22px 0 4px">Por dia da semana</p><p class="faint" style="font-size:13px;margin-bottom:10px">Desligue os dias em que o salão não abre e ajuste o horário de cada dia.</p>
+            <div id="cfg-semana"></div>
+            <div class="cfg-ft"><button class="btn gd" onclick="saveConfig()"><span data-ic="check"></span>Salvar</button></div></section>
             <section class="card pad cfgp" data-k="tax"><div class="ch"><h3>Taxas de cartão</h3></div>
             <div class="fg fg2">
               <div class="fgr"><label>Crédito (%)</label><input type="number" id="cfg-cr" step="0.1"></div>
@@ -2216,7 +2223,7 @@ table.t td{vertical-align:middle}
   <div class="md">
     <div class="mh"><div class="mt">Respostas rápidas</div><button class="xb" onclick="closeModal('m-resp')" aria-label="Fechar">×</button></div>
     <div class="mb">
-      <p class="faint" style="font-size:13.5px;margin-bottom:12px">Aparecem acima do campo de mensagem. Use {nome} para entrar o primeiro nome da cliente. Ficam guardadas neste aparelho.</p>
+      <p class="faint" style="font-size:13.5px;margin-bottom:12px">Aparecem acima do campo de mensagem. Use {nome} para entrar o primeiro nome da cliente. Valem no celular e no computador.</p>
       <div id="resp-l"></div>
       <div class="row" style="gap:8px;margin-top:10px"><button class="btn ol sm" onclick="respAdd()"><span data-ic="plus"></span>Adicionar</button><span class="sp"></span><button class="btn gh sm" onclick="respPadrao()">Voltar ao padrão</button></div>
     </div>
@@ -2756,7 +2763,7 @@ async function loadAll(){
       hora: a.hora?.substring(0,5)||'00:00',
     }));
     D.historico = hist.data || [];
-    D.cfgRow=cfg.data||null;
+    D.cfgRow=cfg.data||null; setTimeout(()=>{ try{ respRender(); }catch(e){} },0);
     loadCats();
     if(cfg.data){
       D.cfg = {
@@ -2809,7 +2816,7 @@ async function carregarSecao(sec){
     });
   } else if(sec==='cfg'){
     if(data){
-      D.cfgRow=data;
+      D.cfgRow=data; setTimeout(()=>{ try{ respRender(); }catch(e){} },0);
       D.cfg = {...(D.cfg||{}),
         taxaCred: numOu(data.taxa_credito,3.5),
         taxaDeb:  numOu(data.taxa_debito,1.5),
@@ -3435,6 +3442,28 @@ function renderDash(){
 // ============================================================
 // AGENDA
 // ============================================================
+// Horário do salão no dia (horário por dia da semana, quando configurado; senão o horário geral)
+const DSEM_NM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+function horSemana(){ let hs=D.cfgRow&&D.cfgRow.horario_semana; if(typeof hs==='string'){ try{ hs=JSON.parse(hs); }catch(e){ hs=null; } } return (hs&&typeof hs==='object')?hs:null; }
+function horaDia(ds){
+  const ab0=(D.cfg&&D.cfg.abertura)||'08:00', fe0=(D.cfg&&D.cfg.fechamento)||'19:00';
+  const hs=horSemana(); const dw=new Date((ds||TODAY)+'T12:00:00').getDay(); const h=hs&&hs[dw];
+  if(!h) return {ab:ab0,fe:fe0,fechado:false};
+  if(h.fechado) return {ab:ab0,fe:fe0,fechado:true};
+  return {ab:h.ab||ab0,fe:h.fe||fe0,fechado:false};
+}
+function horSemanaRender(){
+  const el=document.getElementById('cfg-semana'); if(!el) return; const hs=horSemana()||{};
+  const ab0=document.getElementById('cfg-ab').value||'08:00', fe0=document.getElementById('cfg-fe').value||'19:00';
+  el.innerHTML=[1,2,3,4,5,6,0].map(d=>{ const h=hs[d]||{}; const fx=!!h.fechado;
+    return `<div class="hsem ${fx?'fx':''}" data-d="${d}"><b>${DSEM_NM[d]}</b><label class="sw" title="Aberto neste dia"><input type="checkbox" ${fx?'':'checked'} onchange="this.closest('.hsem').classList.toggle('fx',!this.checked)"><span></span></label>
+      <span class="hsem-h"><input type="time" value="${h.ab||ab0}" aria-label="Abre ${DSEM_NM[d]}"><span class="faint">às</span><input type="time" value="${h.fe||fe0}" aria-label="Fecha ${DSEM_NM[d]}"></span><span class="hsem-f faint">Fechado</span></div>`; }).join('');
+}
+function horSemanaLer(){
+  const o={}; document.querySelectorAll('#cfg-semana .hsem').forEach(r=>{ const d=r.dataset.d, on=r.querySelector('input[type=checkbox]').checked, t=r.querySelectorAll('input[type=time]');
+    o[d]=on?{ab:t[0].value||'08:00',fe:t[1].value||'19:00'}:{fechado:true}; });
+  return o;
+}
 function renderAgenda(){
   popProfs();
   const ds=dStr(S.agDate);
@@ -3457,9 +3486,10 @@ function renderAgenda(){
   g.style.gridTemplateColumns=`56px ${profs.map(()=>'1fr').join(' ')}`;
   g.innerHTML='';
   const corner=document.createElement('div'); corner.className='tc'; g.appendChild(corner);
-  const ab=toMin((D.cfg&&D.cfg.abertura)||'08:00'), fe=toMin((D.cfg&&D.cfg.fechamento)||'19:00');
+  const HD=horaDia(ds); const ab=toMin(HD.ab), fe=toMin(HD.fe);
   const agoraMin=(()=>{ const n=new Date(); return n.getHours()*60+n.getMinutes(); })();
-  const passou=t=> ds<TODAY || (ds===TODAY && t+S.agIv<=agoraMin);
+  const passou=t=> HD.fechado || ds<TODAY || (ds===TODAY && t+S.agIv<=agoraMin);
+  { const av=document.getElementById('ag-fechado'); if(av) av.style.display=HD.fechado?'':'none'; }
   profs.forEach(p=>{ const h=document.createElement('div'); h.className='ph';
     const nAg=D.agendamentos.filter(a=>(a.profissional_id||a.profId)===p.id && (a.data||'').substring(0,10)===ds && !isCanc(a)).length;
     const nLiv=agLivres(p.id,ds,S.agIv).filter(t=>!passou(t)).length;
@@ -3521,7 +3551,7 @@ function renderAgenda(){
 }
 // horários livres de uma profissional num dia (mesma regra da grade: sem agendamento e sem bloqueio)
 function agLivres(pid,ds,step){
-  const ab=toMin((D.cfg&&D.cfg.abertura)||'08:00'), fe=toMin((D.cfg&&D.cfg.fechamento)||'19:00'); const out=[];
+  const HD=horaDia(ds); if(HD.fechado) return []; const ab=toMin(HD.ab), fe=toMin(HD.fe); const out=[];
   const ags=D.agendamentos.filter(a=>(a.profissional_id||a.profId)===pid && (a.data||'').substring(0,10)===ds && !isCanc(a));
   const bls=D.bloqueios.filter(b=>(b.profissional_id||b.profId)===pid && (b.data||'').substring(0,10)===ds);
   for(let t=ab;t+step<=fe;t+=step){
@@ -4335,7 +4365,7 @@ function nvAgHorarios(){
   const b0=new Date((ds<TODAY?ds:TODAY)+'T12:00:00'); let dias='';
   for(let k=0;k<10;k++){ const d=new Date(b0); d.setDate(b0.getDate()+k); const dd=dStr(d); dias+=`<button class="${dd===ds?'on':''}" onclick="nvAgDia('${dd}')"><small>${DS[d.getDay()]}</small><b>${d.getDate()}</b></button>`; }
   document.getElementById('nvag-dias').innerHTML=dias;
-  const need=Math.max(nvAgDur(),30); const ab=toMin((D.cfg&&D.cfg.abertura)||'08:00'), fe=toMin((D.cfg&&D.cfg.fechamento)||'19:00');
+  const need=Math.max(nvAgDur(),30); const HD=horaDia(ds); const ab=toMin(HD.ab), fe=HD.fechado?ab:toMin(HD.fe);
   const agora=(()=>{const n=new Date();return n.getHours()*60+n.getMinutes();})();
   const ags=D.agendamentos.filter(a=>a.id!==S.editAgId&&(a.profissional_id||a.profId)===pid&&(a.data||'').substring(0,10)===ds&&!isCanc(a));
   const bls=D.bloqueios.filter(b=>(b.profissional_id||b.profId)===pid&&(b.data||'').substring(0,10)===ds);
@@ -4343,12 +4373,13 @@ function nvAgHorarios(){
   const lst=[]; if(ds>=TODAY) for(let t=ab;t<fe;t+=30) if(livre(t)) lst.push(frMin(t));
   const hv=hrI.value; if(hv&&!lst.includes(hv)) { lst.push(hv); lst.sort(); }
   document.getElementById('nvag-hlbl').textContent=`Horários livres de ${String(gPNm(pid)||'').split(' ')[0]||'—'}${need>30?` (para ${nvDurTxt(need)})`:''}`;
-  document.getElementById('nvag-hrs').innerHTML=lst.length?lst.map(h=>`<button class="${hv===h?'on':''}" onclick="nvAgHora('${h}')">${h}</button>`).join(''):'<span class="faint">Sem horários livres neste dia. Escolha outro dia ou digite um horário.</span>';
+  document.getElementById('nvag-hrs').innerHTML=lst.length?lst.map(h=>`<button class="${hv===h?'on':''}" onclick="nvAgHora('${h}')">${h}</button>`).join(''):(HD.fechado?'<span class="faint">O salão está fechado neste dia. Escolha outro dia.</span>':'')+'<span class="faint">'+(HD.fechado?'':'Sem horários livres neste dia. Escolha outro dia ou digite um horário.')+'</span>';
   const st=document.getElementById('ag-st');
   document.getElementById('nvag-st').innerHTML=`<div class="nvseg">${[...st.options].map(o=>`<button class="${st.value===o.value?'on':''}" onclick="nvAgSt('${o.value}')">${relEsc(o.textContent.replace(/^[^\wÀ-ÿ]+/,''))}</button>`).join('')}</div>`;
   const t=toMin(hv||'00:00'); const conf=hv&&!document.getElementById('ag-fc').checked&&!livre(t)&&ds>=TODAY;
   const cf=document.getElementById('nvag-conf'); cf.style.display=conf?'flex':'none';
-  if(conf) cf.innerHTML=`${ic('alert')}<span>Com ${nvDurTxt(need)} de serviço, esse horário passa por cima de outro compromisso ou do fechamento. Escolha outro horário ou ligue Forçar encaixe.</span>`;
+  if(conf&&HD.fechado) cf.innerHTML=`${ic('alert')}<span>O salão está fechado neste dia. Para marcar mesmo assim, ligue Forçar encaixe.</span>`;
+  else if(conf) cf.innerHTML=`${ic('alert')}<span>Com ${nvDurTxt(need)} de serviço, esse horário passa por cima de outro compromisso ou do fechamento. Escolha outro horário ou ligue Forçar encaixe.</span>`;
   const cli=gCNm(document.getElementById('ag-cli').value)||'—', tt=nvAgTotal();
   const fim=hv?frMin(t+nvAgDur()):'';
   document.getElementById('nvag-res').innerHTML=`${ic('cal')}<span><b>${relEsc(cli)}</b>, ${fBR(ds).slice(0,5)} às ${hv||'—'}${fim?' até '+fim:''} com ${relEsc(String(gPNm(pid)||'').split(' ')[0])}. ${relEsc((S.agSvcs||[]).map(gSNm).join(', ')||'Sem serviço')}.${tt.combinado?` Valor combinado: <b>${Rf(tt.val)}</b> (tabela ${Rf(tt.base)}).`:''}</span>`;
@@ -5953,10 +5984,11 @@ function relOcup(pids,de,ate){
   const out={}; let tD=0,tO=0;
   pids.forEach(pid=>{
     const p=(D.profs||[]).find(x=>String(x.id)===String(pid))||{};
-    const jan=Math.max(0,toMin(p.saida||fe)-toMin(p.entrada||ab)); let disp=0,oc=0;
+    let disp=0,oc=0; const temSem=!!horSemana();
     for(let d=new Date(de+'T12:00:00'); dStr(d)<=lim; d.setDate(d.getDate()+1)){
-      const ds=dStr(d), k=pid+'|'+ds, b=porDia[k]||0;
-      if(blq.has(k)) continue; if(d.getDay()===0&&!b) continue;
+      const ds=dStr(d), k=pid+'|'+ds, b=porDia[k]||0, HD=horaDia(ds);
+      if(blq.has(k)) continue; if((temSem?HD.fechado:d.getDay()===0)&&!b) continue;
+      const jan=Math.max(0,Math.min(toMin(p.saida||HD.fe),toMin(HD.fe))-Math.max(toMin(p.entrada||HD.ab),toMin(HD.ab)))||Math.max(0,toMin(p.saida||fe)-toMin(p.entrada||ab));
       disp+=jan; oc+=Math.min(b,jan);
     }
     out[pid]=disp?Math.round(oc/disp*100):0; tD+=disp; tO+=oc;
@@ -6493,6 +6525,7 @@ async function salvarClassif(){
 function renderConfig(){
   document.getElementById('cfg-cr').value=D.cfg.taxaCred; document.getElementById('cfg-db').value=D.cfg.taxaDeb;
   document.getElementById('cfg-ab').value=D.cfg.abertura; document.getElementById('cfg-fe').value=D.cfg.fechamento;
+  try{ horSemanaRender(); }catch(e){}
   { const t=taxasParcelado(); document.getElementById('cfg-parc').innerHTML=[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<div><div class="lb">${n}x (%)</div><input type="number" step="0.01" id="cfg-parc-${n}" value="${t[n]??''}" placeholder="—"></div>`).join(''); }
   renderConfigWA();
   try{ renderSeries(); renderAutos(); }catch(e){ console.error(e); }
@@ -6523,6 +6556,8 @@ async function saveConfig(){
     if(r.error){ if(/taxas_parcelado/.test(r.error.message)) toast('Rode o parcelamento.sql para guardar as taxas do parcelado','w'); else toast('Erro nas taxas do parcelado: '+r.error.message,'e'); }
     else D.cfgRow.taxas_parcelado=parc; }
   await sb.from('configuracoes').update({taxa_credito:numOu(document.getElementById('cfg-cr').value,3.5), taxa_debito:numOu(document.getElementById('cfg-db').value,1.5), horario_abertura:document.getElementById('cfg-ab').value||'08:00', horario_fechamento:document.getElementById('cfg-fe').value||'20:00'}).neq('id','00000000-0000-0000-0000-000000000000');
+  if(D.cfgRow&&D.cfgRow.id&&document.getElementById('cfg-semana')?.children.length){ const hs=horSemanaLer(); const r=await sb.from('configuracoes').update({horario_semana:hs}).eq('id',D.cfgRow.id);
+    if(r.error){ toast(/horario_semana/.test(r.error.message)?'Rode o novidades.sql no Supabase para guardar o horário por dia':'Erro no horário por dia: '+r.error.message,'w'); } else D.cfgRow.horario_semana=hs; }
   D.cfg.taxaCred=numOu(document.getElementById('cfg-cr').value,3.5); D.cfg.taxaDeb=numOu(document.getElementById('cfg-db').value,1.5); D.cfg.abertura=document.getElementById('cfg-ab').value; D.cfg.fechamento=document.getElementById('cfg-fe').value;
   hideLoad(); toast('Configurações salvas!');
 }
@@ -6674,7 +6709,8 @@ function reciboPerguntar(ids){
 
 // ---- Respostas rápidas (ficam guardadas neste aparelho)
 const RESP_PADRAO=['Oi! Tudo bem? 💛','Pode vir sim! Te esperamos 💛','Vou verificar a agenda e já te retorno 💛','Obrigada! 💛'];
-function respLista(){ try{ const l=JSON.parse(localStorage.getItem('ns_respostas')||'null'); if(Array.isArray(l)) return l.filter(x=>String(x).trim()); }catch(e){} return RESP_PADRAO.slice(); }
+function respLista(){ let b=D.cfgRow&&D.cfgRow.respostas_rapidas; if(typeof b==='string'){ try{ b=JSON.parse(b); }catch(e){ b=null; } } if(Array.isArray(b)) return b.filter(x=>String(x).trim());
+  try{ const l=JSON.parse(localStorage.getItem('ns_respostas')||'null'); if(Array.isArray(l)) return l.filter(x=>String(x).trim()); }catch(e){} return RESP_PADRAO.slice(); }
 function respSalvarLista(l){ try{ localStorage.setItem('ns_respostas',JSON.stringify(l)); }catch(e){ toast('Não consegui guardar neste aparelho','e'); } }
 function respRender(){
   const el=document.getElementById('msg-quick'); if(!el) return; const vis=el.style.display;
@@ -6692,7 +6728,13 @@ function respDesenhar(){
   document.getElementById('resp-l').innerHTML=S.respEd.map((t,i)=>`<div class="resp-r"><textarea rows="2" oninput="S.respEd[${i}]=this.value" aria-label="Resposta ${i+1}">${relEsc(t)}</textarea><button type="button" class="ib sm ghost" onclick="S.respEd.splice(${i},1);respDesenhar()" aria-label="Remover">${ic('trash')}</button></div>`).join('')||'<p class="faint" style="font-size:14px">Nenhuma resposta. Toque em Adicionar.</p>';
 }
 function respAdd(){ S.respEd.push(''); respDesenhar(); const t=document.querySelectorAll('#resp-l textarea'); t[t.length-1]?.focus(); }
-function respSalvar(){ respSalvarLista(S.respEd.map(x=>String(x).trim()).filter(Boolean)); respRender(); closeModal('m-resp'); toast('Respostas rápidas salvas'); }
+async function respSalvar(){
+  const l=S.respEd.map(x=>String(x).trim()).filter(Boolean); respSalvarLista(l);
+  if(D.cfgRow&&D.cfgRow.id){ const r=await sb.from('configuracoes').update({respostas_rapidas:l}).eq('id',D.cfgRow.id);
+    if(r.error){ toast(/respostas_rapidas/.test(r.error.message)?'Salvas só neste aparelho. Rode o novidades.sql para valer em todos':'Salvas só neste aparelho: '+r.error.message,'w'); respRender(); closeModal('m-resp'); return; }
+    D.cfgRow.respostas_rapidas=l; }
+  respRender(); closeModal('m-resp'); toast('Respostas rápidas salvas');
+}
 function respPadrao(){ S.respEd=RESP_PADRAO.slice(); respDesenhar(); }
 
 // ---- Lista de compras: copia o que está em "Para comprar"
