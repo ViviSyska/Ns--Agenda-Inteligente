@@ -3510,7 +3510,7 @@ function renderAgenda(){
       doDia.filter(a=>isFaltou(a)&&toMin(a.hora)>=t&&toMin(a.hora)<t+S.agIv).forEach(ag=>{
         const dur=(ag.duracao_total||ag.durTotal||30);
         const dv=document.createElement('div'); dv.className='ag-ap cancelada faltou';
-        dv.style.top='2px'; dv.style.height=(Math.max(dur/S.agIv,1)*42-4)+'px';
+        dv.style.top=(((toMin(ag.hora)-t)/S.agIv)*42+2)+'px'; dv.style.height=(Math.max(dur/S.agIv*42,38)-4)+'px';
         dv.innerHTML=`<div class="cn-t">Faltou</div><div class="cn-n">${relEsc(gCNm2(ag))} · disse não</div>`;
         dv.onclick=e=>{ e.stopPropagation(); verAg(ag.id); };
         sl.appendChild(dv);
@@ -3528,8 +3528,8 @@ function renderAgenda(){
         const div=document.createElement('div'); div.className='ag-ap '+efStatus(ag);
         const slotH=42;
         const w=cols>1 ? (100/cols) : 100;
-        div.style.top='2px';
-        div.style.height=(Math.max(dur/S.agIv,1)*slotH-4)+'px';
+        div.style.top=(((st-t)/S.agIv)*slotH+2)+'px';
+        div.style.height=(Math.max(dur/S.agIv*slotH,38)-4)+'px';
         div.style.left='calc('+(idx*w)+'% + 2px)';
         div.style.width='calc('+w+'% - 4px)';
         div.style.right='auto';
@@ -3567,7 +3567,7 @@ function agBarras(profs){
   const seg=(items,on,fn)=>`<div class="nvseg" role="tablist">${items.map(([v,l])=>`<button role="tab" class="${String(v)===String(on)?'on':''}" aria-selected="${String(v)===String(on)}" onclick="${fn}('${v}')">${l}</button>`).join('')}</div>`;
   const pfs=S.user?.role==='prof'?[]:[['','Todas'],...D.profs.map(p=>[p.id,relEsc(String(p.nome||'').split(' ')[0])])];
   const a=document.getElementById('ag-pf-seg'); if(a) a.innerHTML=pfs.length>2?seg(pfs,cur,'agSetPf'):'';
-  const b=document.getElementById('ag-iv-seg'); if(b) b.innerHTML=seg([[10,'10'],[20,'20'],[30,'30 min'],[40,'40'],[50,'50']],S.agIv,'agSetIv');
+  const b=document.getElementById('ag-iv-seg'); if(b) b.innerHTML=seg([[10,'10'],[20,'20'],[30,'30'],[60,'60 min']],S.agIv,'agSetIv');
 }
 function agSetPf(v){ const pf=document.getElementById('ag-pf'); if(pf){ pf.value=v; } renderAgenda(); }
 function agSetIv(v){ S.agIv=+v; document.querySelectorAll('.iv-b').forEach(b=>b.classList.toggle('active',+b.textContent===+v)); renderAgenda(); }
@@ -3625,7 +3625,7 @@ function agLegenda(btn){
 function agMenu(btn){
   const it=(fn,icn,t)=>`<button onclick="nvMenuFechar();${fn}">${ic(icn)}${t}</button>`;
   nvMenu(btn,it('abrirBlk()','ban','Bloquear horário')+it('enviarWhatsAppDia()','msg','WhatsApp do dia')+it('abrirReplicarDia()','copy','Replicar dia')
-    +`<hr><div class="mobile-only" style="padding:6px 10px 8px"><div style="font-size:12.5px;font-weight:600;color:var(--ink-3);margin-bottom:6px">Intervalo da agenda</div><div class="nvseg">${[10,20,30,40,50].map(v=>`<button class="${S.agIv===v?'on':''}" onclick="nvMenuFechar();agSetIv(${v})">${v}</button>`).join('')}</div></div>`);
+    +`<hr><div class="mobile-only" style="padding:6px 10px 8px"><div style="font-size:12.5px;font-weight:600;color:var(--ink-3);margin-bottom:6px">Intervalo da agenda</div><div class="nvseg">${[10,20,30,60].map(v=>`<button class="${S.agIv===v?'on':''}" onclick="nvMenuFechar();agSetIv(${v})">${v}</button>`).join('')}</div></div>`);
 }
 function agNav(d){ const nd=new Date(S.agDate); nd.setDate(nd.getDate()+d); S.agDate=nd; renderAgenda(); }
 function agToday(){ S.agDate=new Date(); renderAgenda(); }
