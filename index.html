@@ -1388,6 +1388,11 @@ table.t td{vertical-align:middle}
 #cfg-autos .th2,#cfg-series .th2{background:none;border:0;padding:0 0 12px}
 #cfg-autos .th2-t,#cfg-series .th2-t{font-size:16px;font-weight:800;text-transform:none;letter-spacing:0;color:var(--ink)}
 @media(max-width:768px){.set{grid-template-columns:minmax(0,1fr);gap:12px}.setnav{flex-direction:row;overflow-x:auto;position:static;scrollbar-width:none;padding:6px}.setnav::-webkit-scrollbar{display:none}.setnav button{flex:none;height:40px;font-size:13.5px;padding:0 12px;white-space:nowrap}#sec-config .fg2{grid-template-columns:minmax(0,1fr)}}
+/* ---- extras ---- */
+.msg-quick .msg-qe{width:36px;padding:0!important;display:grid;place-items:center;flex:none;color:var(--ink-3)}
+.msg-quick{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.msg-quick button{flex:none;white-space:nowrap}
+.resp-r{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.resp-r textarea{flex:1;min-height:52px;resize:vertical;background:var(--surface-2);border:1.5px solid transparent;border-radius:14px;padding:10px 12px;color:var(--ink);font:inherit;font-size:14.5px}.resp-r textarea:focus{outline:none;border-color:var(--y)}
+#msg-top-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#msg-top-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1607,12 +1612,7 @@ table.t td{vertical-align:middle}
           <div class="msg-main tw">
             <div class="msg-top" id="msg-top"><button class="ib sm ghost msg-back" onclick="msgVoltar()" aria-label="Voltar" data-ic="chevL"></button><span id="msg-top-av"></span><div style="flex:1;min-width:0"><div id="msg-top-n" style="font-weight:600"></div><div id="msg-top-sub" style="font-size:11px;color:var(--text3)"></div></div><div id="msg-top-acao" style="display:flex;gap:6px;flex-wrap:wrap;position:relative"></div></div>
             <div class="msg-body" id="msg-body"><div class="fin-empty">Escolha uma conversa para responder</div></div>
-            <div class="msg-quick" id="msg-quick" style="display:none">
-              <button onclick="msgQuick('Oi! Tudo bem? 💛')">Oi! 💛</button>
-              <button onclick="msgQuick('Pode vir sim! Te esperamos 💛')">Pode vir sim</button>
-              <button onclick="msgQuick('Vou verificar a agenda e já te retorno 💛')">Vou verificar</button>
-              <button onclick="msgQuick('Obrigada! 💛')">Obrigada</button>
-            </div>
+            <div class="msg-quick" id="msg-quick" style="display:none"></div>
             <form class="msg-send" id="msg-send" onsubmit="msgSend(event)" style="display:none">
               <textarea id="msg-inp" rows="1" placeholder="Digite sua resposta…" oninput="this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>768){event.preventDefault();msgSend(event)}"></textarea>
               <button class="ib msg-sendb" type="submit" id="msg-send-btn" aria-label="Enviar" data-ic="send"></button>
@@ -2209,6 +2209,18 @@ table.t td{vertical-align:middle}
       <div class="fgr"><label>Buscar cliente</label><input id="nm-q" placeholder="Nome ou telefone" oninput="msgNovaLista()"></div>
       <div id="nm-lista" style="margin-top:10px;max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
     </div>
+  </div>
+</div>
+
+<div class="ov" id="m-resp">
+  <div class="md">
+    <div class="mh"><div class="mt">Respostas rápidas</div><button class="xb" onclick="closeModal('m-resp')" aria-label="Fechar">×</button></div>
+    <div class="mb">
+      <p class="faint" style="font-size:13.5px;margin-bottom:12px">Aparecem acima do campo de mensagem. Use {nome} para entrar o primeiro nome da cliente. Ficam guardadas neste aparelho.</p>
+      <div id="resp-l"></div>
+      <div class="row" style="gap:8px;margin-top:10px"><button class="btn ol sm" onclick="respAdd()"><span data-ic="plus"></span>Adicionar</button><span class="sp"></span><button class="btn gh sm" onclick="respPadrao()">Voltar ao padrão</button></div>
+    </div>
+    <div class="mf"><button class="btn gh" onclick="closeModal('m-resp')">Cancelar</button><button class="btn gd" onclick="respSalvar()"><span data-ic="check"></span>Salvar</button></div>
   </div>
 </div>
 
@@ -4630,7 +4642,7 @@ function verCli(id){
       <div><small>Ticket médio</small><b>${Rf(ticketMedio)}</b></div>
       <div role="button" tabindex="0" style="cursor:pointer" onclick="closeModal('m-dcli');abrirCredito('${id}')" title="Toque para gerenciar"><small>Saldo (crédito) ${ic('chevR')}</small><b style="color:${credito>=0?'var(--ok)':'var(--bad)'}">${Rf(credito)}</b></div>
     </div>
-    ${deve>0.01?`<div class="note nsec" style="background:var(--bad-bg);color:var(--bad)">${ic('alert')}<span>${relEsc(c.nome.split(' ')[0])} deve ${Rf(deve)} de comanda anterior.</span></div>`:''}
+    ${deve>0.01?`<div class="note nsec" style="background:var(--bad-bg);color:var(--bad)">${ic('alert')}<span style="flex:1">${relEsc(c.nome.split(' ')[0])} deve ${Rf(deve)} de comanda anterior.</span>${c.whatsapp?`<button class="btn sm" style="background:var(--surface);color:var(--bad);flex:none" onclick="cobrarCliente('${id}')">${ic('msg')}Cobrar</button>`:''}</div>`:''}
     ${rank.length?`<div class="nsec"><span class="lbl">Serviços favoritos</span><div class="row wrap" style="gap:8px">${rank.map(([sv,n])=>`<span class="tag">${relEsc(gSNm(sv))} · ${n}x</span>`).join('')}</div></div>`:''}
     ${c.observacoes?`<div class="note nsec">${ic('file')}<span>${relEsc(c.observacoes)}</span></div>`:''}`;
   if(t==='hist') corpo=(hist.length?`<div class="list">${hist.map(a=>{
@@ -4693,6 +4705,8 @@ function renderComandas(){
     if(['pendente','confirmado','atendimento'].includes(st)) m.push(['receipt','Finalizar (pagar depois)',`finalizarAg('${a.id}')`]);
     if(a.status==='concluido'&&saldoDev<=0.01) m.push(['repeat','Reabrir comanda',`reabrirComanda('${a.id}')`]);
     if(canc) m.push(['repeat','Reativar',`reativarAg('${a.id}')`]);
+    if(!canc&&gAgPago(a)>0.009) m.push(['receipt','Enviar recibo',`enviarRecibo('${a.id}')`]);
+    if(!canc&&saldoDev>0.01&&(st==='finalizado'||a.status==='concluido'||gAgPago(a)>0||(a.data||'').substring(0,10)<TODAY)) m.push(['msg','Cobrar pelo WhatsApp',`cobrarCliente('${cliId(a)}')`]);
     m.push(['edit','Editar',`editAg('${a.id}')`]);
     if(!isCancelado(a)&&a.status!=='concluido') m.push(['x','Cancelar comanda',`cancelarAg('${a.id}')`,'dz']);
     const abrir=['pendente','confirmado','atendimento','finalizado'].includes(st)||saldoDev>0.01;
@@ -5174,6 +5188,7 @@ async function executarFat(){
     }
     renderComandas(); renderDash();
     if(avisoTaxa) setTimeout(()=>toast(avisoTaxa,'w'),2500);
+    try{ const ids=linhas.map(l=>l.ag.id).filter(id=>D.agendamentos.some(a=>a.id===id&&gAgPago(a)>0.009)); if(ids.length) setTimeout(()=>{ try{ reciboPerguntar(ids); }catch(e){} },avisoTaxa?3200:700); }catch(e){}
   } catch(e){
     // desfaz o que já tinha sido gravado neste faturamento
     if(feitos){
@@ -6228,7 +6243,7 @@ function renderRel(){
 
   if(t==='cli'){
     const conv=x=>x.c.whatsapp?`<button class="btn ol sm" onclick="chamarCliente('${x.c.id}')">${ic('msg')}<span class="desk-only">Convidar</span></button>`:'';
-    const cobrar=g=>{ const c=D.clientes.find(y=>String(y.id)===String(g.cid)); return c?`<button class="btn ol sm" onclick="verCli('${c.id}')">${ic('user')}<span class="desk-only">Ver ficha</span></button>`:''; };
+    const cobrar=g=>{ const c=D.clientes.find(y=>String(y.id)===String(g.cid)); return c?`${c.whatsapp?`<button class="btn ol sm" onclick="cobrarCliente('${c.id}')">${ic('msg')}<span class="desk-only">Cobrar</span></button>`:''}<button class="ib sm" onclick="verCli('${c.id}')" aria-label="Ver ficha" title="Ver ficha">${ic('user')}</button>`:''; };
     document.getElementById('rel-cli-top').innerHTML=`
       <div class="rks three">${relKp('Clientes atendidas',String(D_.cli),relEsc(D_.lab),'','',relDl(D_.cli,C.cli))}${relKp('Novas',String(D_.novas),`${D_.cli?Math.round(D_.novas/D_.cli*100):0}% do total`,'','Normal: 20% a 30%',relDl(D_.novas,C.novas))}${relKp('Voltaram',D_.ret+'%','Já tinham vindo antes',D_.ret>=60?'ok':'warn','Meta: 60% a 70%',relDl(D_.ret,C.ret,true))}</div>
       <div class="nvg" style="margin-top:16px">
@@ -6269,17 +6284,6 @@ function renderRelCli(){
     ${lista.length?`<div class="list">${lista.slice(0,200).map(x=>{ const [sl,sc]=REL_SIT[x.sit]||REL_SIT.sem; return `<div class="li">${nvAv(x.c.nome,'sm')}<div class="t"><b>${relEsc(x.c.nome)}</b><small>${x.n} ${x.n===1?'visita':'visitas'} · gastou ${Rf(x.total)} · última em ${x.ultima?fBR(x.ultima).slice(0,5):'—'} (${x.dias} dias)${x.ritmo?' · vem a cada '+x.ritmo+' dias':''}</small></div><span class="pill ${sc}"><i></i>${sl}</span>${x.c.whatsapp?`<button class="ib sm" onclick="chamarCliente('${x.c.id}')" aria-label="Chamar no WhatsApp" title="Chamar no WhatsApp">${ic('msg')}</button>`:''}</div>`; }).join('')}</div>${lista.length>200?`<p class="faint" style="font-size:13px;margin-top:10px">Mostrando 200 de ${lista.length}.</p>`:''}`
       :relVazio('Nenhuma cliente nesta situação.')}</div>`;
 }
-// Abre a conversa com a cliente já com o convite para voltar
-function chamarCliente(cid){
-  const c=D.clientes.find(x=>x.id===cid); if(!c) return;
-  goTo('mensagens',[...document.querySelectorAll('.ni')].find(x=>(x.getAttribute('onclick')||'').includes("'mensagens'")));
-  setTimeout(()=>{ msgNovaEscolher(cid); const i=document.getElementById('msg-inp'); if(i) i.value=reativarTexto(c); },350);
-}
-function reativarTexto(c){
-  const t='Oi {nome}! Tudo bem? 💛 Sentimos sua falta por aqui no {salao}. Vamos marcar o seu horário? É só me responder por aqui!';
-  return t.replace(/\{nome\}/g,(c.nome||'').split(' ')[0]).replace(/\{salao\}/g,S.salaoNome||'salão');
-}
-
 // Financeiro: entradas x despesas, como pagam, despesas por categoria, comissões, previsto x realizado
 function renderRelFin(D_,C,P){
   const el=document.getElementById('rel-fin'); if(!el) return;
@@ -6611,6 +6615,101 @@ async function estoqueVerificar(){
   if(document.getElementById('sec-estoque')?.classList.contains('active')) renderEst();
 }
 function estBadge(){ const n=(D.estoque||[]).filter(i=>i.na_lista).length; const b=document.getElementById('est-badge'); if(b){ b.textContent=n; b.style.display=n?'':'none'; } }
+// ============================================================
+// EXTRAS — mensagens prontas pelo WhatsApp (convidar, cobrar, recibo), respostas rápidas e lista de compras
+// ============================================================
+const nomeCurto=c=>String((c&&c.nome)||'').trim().split(/\s+/)[0]||'';
+// Abre a conversa da cliente já com o texto escrito (você confere e toca em Enviar).
+// Sem o servidor do WhatsApp configurado, abre o WhatsApp do aparelho com o texto pronto.
+function waEscrever(cid,texto){
+  const c=D.clientes.find(x=>String(x.id)===String(cid)); if(!c){ toast('Cliente não encontrada','e'); return; }
+  if(!c.whatsapp){ toast('Essa cliente não tem WhatsApp no cadastro','e'); return; }
+  document.querySelectorAll('.ov.open').forEach(o=>{ try{ closeModal(o.id); }catch(e){} });
+  if(!(WA_CFG&&WA_CFG.url&&WA_CFG.key)){
+    let d=String(c.whatsapp).replace(/\D/g,''); if(d.length<=11) d='55'+d;
+    window.open(`https://wa.me/${d}?text=${encodeURIComponent(texto)}`,'_blank','noopener'); return;
+  }
+  goTo('mensagens',[...document.querySelectorAll('.ni')].find(x=>(x.getAttribute('onclick')||'').includes("'mensagens'")));
+  setTimeout(()=>{ try{ msgNovaEscolher(c.id); }catch(e){} const i=document.getElementById('msg-inp'); if(i){ i.value=texto; i.style.height='auto'; i.style.height=Math.min(160,i.scrollHeight)+'px'; i.focus(); } },380);
+}
+// Convidar para voltar (clientes sumidas)
+function chamarCliente(cid){ const c=D.clientes.find(x=>String(x.id)===String(cid)); if(c) waEscrever(cid,reativarTexto(c)); }
+function reativarTexto(c){
+  const t='Oi {nome}! Tudo bem? 💛 Sentimos sua falta por aqui no {salao}. Vamos marcar o seu horário? É só me responder por aqui!';
+  return t.replace(/\{nome\}/g,nomeCurto(c)).replace(/\{salao\}/g,S.salaoNome||'salão');
+}
+// Cobrar: lembra a cliente do que ficou em aberto (todas as comandas com saldo)
+function cobrarTexto(cid){
+  const c=D.clientes.find(x=>String(x.id)===String(cid));
+  const l=debitosCliente(cid).filter(a=>gAgSaldo(a)>0.01).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  const tot=l.reduce((t,a)=>t+gAgSaldo(a),0);
+  const linhas=l.map(a=>`• ${fBR((a.data||'').substring(0,10)).slice(0,5)} · ${(a.svcs||[]).map(gSNm).join(', ')||'Atendimento'}: ${Rf(gAgSaldo(a))}`).join('\n');
+  return `Oi ${nomeCurto(c)}! Tudo bem? Passando para lembrar que ficou um valor em aberto aqui no ${S.salaoNome||'salão'}:\n\n${linhas}\n\nTotal: ${Rf(tot)}\n\nQuando puder, me avisa por aqui como prefere pagar. Obrigada! 💛`;
+}
+function cobrarCliente(cid){
+  if(!debitosCliente(cid).some(a=>gAgSaldo(a)>0.01)){ toast('Essa cliente não tem nada em aberto','w'); return; }
+  waEscrever(cid,cobrarTexto(cid));
+}
+// Recibo: o que foi feito, quanto custou e como pagou
+function reciboTexto(ids){
+  const ags=ids.map(id=>D.agendamentos.find(a=>String(a.id)===String(id))).filter(Boolean); if(!ags.length) return '';
+  const c=D.clientes.find(x=>String(x.id)===String(cliId(ags[0])));
+  const nms={pix:'Pix',dinheiro:'Dinheiro',credito:'Crédito',debito:'Débito',saldo:'Saldo'};
+  const pg={}; D.caixa.filter(x=>x.tipo==='entrada'&&ags.some(a=>String(a.id)===String(x.agendamento_id))).forEach(x=>{ const k=nms[x.forma_pagamento]||'Outro'; pg[k]=(pg[k]||0)+Number(x.valor||0); });
+  const tot=ags.reduce((t,a)=>t+gAgtot(a),0), pago=ags.reduce((t,a)=>t+gAgPago(a),0), falta=ags.reduce((t,a)=>t+gAgSaldo(a),0);
+  const linhas=ags.sort((a,b)=>(a.data||'').localeCompare(b.data||'')).map(a=>`• ${fBR((a.data||'').substring(0,10)).slice(0,5)} · ${(a.svcs||[]).map(gSNm).join(', ')||'Atendimento'} (${gPNm2(a)}): ${Rf(gAgtot(a))}`).join('\n');
+  const formas=Object.entries(pg).map(([k,v])=>`${k} ${Rf(v)}`).join(' + ');
+  return `Oi ${nomeCurto(c)}! Aqui está o seu recibo do ${S.salaoNome||'salão'} 💛\n\n${linhas}\n\nTotal: ${Rf(tot)}\nPago: ${Rf(pago)}${formas?' ('+formas+')':''}${falta>0.01?`\nFalta pagar: ${Rf(falta)}`:''}\nData: ${fBR(TODAY)}\n\nObrigada pela preferência!`;
+}
+function enviarRecibo(ids){
+  ids=[].concat(ids); const a=D.agendamentos.find(x=>String(x.id)===String(ids[0])); if(!a) return;
+  waEscrever(cliId(a),reciboTexto(ids));
+}
+// pergunta se quer mandar o recibo logo depois de receber
+function reciboPerguntar(ids){
+  const a=D.agendamentos.find(x=>String(x.id)===String(ids[0])); if(!a) return;
+  const c=D.clientes.find(x=>String(x.id)===String(cliId(a))); if(!c||!c.whatsapp) return;
+  confirm2('✅','Pagamento registrado',`Quer mandar o recibo para ${nomeCurto(c)} pelo WhatsApp? Você confere a mensagem antes de enviar.`,()=>enviarRecibo(ids),'Enviar recibo','gd');
+}
+
+// ---- Respostas rápidas (ficam guardadas neste aparelho)
+const RESP_PADRAO=['Oi! Tudo bem? 💛','Pode vir sim! Te esperamos 💛','Vou verificar a agenda e já te retorno 💛','Obrigada! 💛'];
+function respLista(){ try{ const l=JSON.parse(localStorage.getItem('ns_respostas')||'null'); if(Array.isArray(l)) return l.filter(x=>String(x).trim()); }catch(e){} return RESP_PADRAO.slice(); }
+function respSalvarLista(l){ try{ localStorage.setItem('ns_respostas',JSON.stringify(l)); }catch(e){ toast('Não consegui guardar neste aparelho','e'); } }
+function respRender(){
+  const el=document.getElementById('msg-quick'); if(!el) return; const vis=el.style.display;
+  const curto=t=>{ const s=String(t).replace(/\s+/g,' ').trim(); return s.length>26?s.slice(0,25)+'…':s; };
+  el.innerHTML=respLista().map((t,i)=>`<button type="button" title="${relEsc(t)}" onclick="respUsar(${i})">${relEsc(curto(t))}</button>`).join('')+`<button type="button" class="msg-qe" onclick="respAbrir()" aria-label="Editar respostas rápidas" title="Editar respostas rápidas">${ic('edit')}</button>`;
+  el.style.display=vis;
+}
+function respUsar(i){
+  const t=respLista()[i]; if(t==null) return;
+  let c=null; try{ c=D.clientes.find(x=>x.whatsapp&&msgChaveTel(x.whatsapp)===MSG.cur)||D.clientes.find(x=>x.nome===MSG.curNome)||null; }catch(e){}
+  msgQuick(String(t).replace(/\{nome\}/g,c?nomeCurto(c):'').replace(/\{salao\}/g,S.salaoNome||'salão').replace(/ +!/g,'!'));
+}
+function respAbrir(){ S.respEd=respLista(); respDesenhar(); openModal('m-resp'); }
+function respDesenhar(){
+  document.getElementById('resp-l').innerHTML=S.respEd.map((t,i)=>`<div class="resp-r"><textarea rows="2" oninput="S.respEd[${i}]=this.value" aria-label="Resposta ${i+1}">${relEsc(t)}</textarea><button type="button" class="ib sm ghost" onclick="S.respEd.splice(${i},1);respDesenhar()" aria-label="Remover">${ic('trash')}</button></div>`).join('')||'<p class="faint" style="font-size:14px">Nenhuma resposta. Toque em Adicionar.</p>';
+}
+function respAdd(){ S.respEd.push(''); respDesenhar(); const t=document.querySelectorAll('#resp-l textarea'); t[t.length-1]?.focus(); }
+function respSalvar(){ respSalvarLista(S.respEd.map(x=>String(x).trim()).filter(Boolean)); respRender(); closeModal('m-resp'); toast('Respostas rápidas salvas'); }
+function respPadrao(){ S.respEd=RESP_PADRAO.slice(); respDesenhar(); }
+
+// ---- Lista de compras: copia o que está em "Para comprar"
+function estListaTexto(){
+  const l=(D.estoque||[]).filter(i=>i.na_lista).sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
+  if(!l.length) return '';
+  const tot=l.reduce((t,i)=>t+(Number(i.quantidade)||1)*(Number(i.valor)||0),0);
+  return `Lista de compras · ${S.salaoNome||'Salão'} · ${fBR(TODAY)}\n\n`+l.map(i=>{ const q=Number(i.quantidade)||1, v=Number(i.valor)||0;
+    return `• ${i.nome} · ${q} × ${Rf(v)}${q!==1?' = '+Rf(q*v):''}${i.link?'\n  '+i.link:''}`; }).join('\n')+`\n\nTotal: ${Rf(tot)}`;
+}
+async function estCopiarLista(){
+  const t=estListaTexto(); if(!t){ toast('A lista de compras está vazia','w'); return; }
+  try{ await navigator.clipboard.writeText(t); toast('Lista copiada. É só colar no WhatsApp ou nas notas'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} ta.remove(); ok?toast('Lista copiada'):prompt('Copie a lista:',t); }
+}
+
+try{ respRender(); }catch(e){}
 function estLinha(it){
   const pv=estPrevisao(it), q=Number(it.quantidade)||1, v=Number(it.valor)||0, av=Number(it.aviso_dias)||3;
   let info='', extra='';
@@ -6638,7 +6737,7 @@ function renderEst(){
   const ord=i=>{ const p=estPrevisao(i); return p&&p.acaba?p.acaba:'9999'; };
   const est=l.filter(i=>!i.na_lista).sort((a,b)=>ord(a).localeCompare(ord(b))||String(a.nome).localeCompare(String(b.nome)));
   const tot=lista.reduce((t,i)=>t+(Number(i.quantidade)||1)*(Number(i.valor)||0),0);
-  el.innerHTML=`<div class="row wrap" style="margin:6px 0 12px;gap:8px 12px"><h3 style="font-size:18px;font-weight:800">Para comprar</h3><span class="tag">${lista.length} ${lista.length===1?'item':'itens'} · ${Rf(tot)}</span></div>
+  el.innerHTML=`<div class="row wrap" style="margin:6px 0 12px;gap:8px 12px"><h3 style="font-size:18px;font-weight:800">Para comprar</h3><span class="tag">${lista.length} ${lista.length===1?'item':'itens'} · ${Rf(tot)}</span>${lista.length?`<span class="sp"></span><button class="btn ol sm" onclick="estCopiarLista()">${ic('copy')}Copiar lista</button>`:''}</div>
     <div class="stack-v">${lista.map(estLinha).join('')||nvEmpty('check','Lista vazia','Quando algo estiver acabando, ele aparece aqui sozinho.')}</div>
     <div class="row" style="margin:26px 0 12px;gap:12px"><h3 style="font-size:18px;font-weight:800">Em estoque</h3><span class="tag">${est.length} ${est.length===1?'item':'itens'}</span></div>
     <div class="stack-v">${est.map(estLinha).join('')||nvEmpty('bag','Nada em estoque','Os itens comprados aparecem aqui.')}</div>`;
@@ -7165,7 +7264,7 @@ function msgTopo(){
   const cl=msgCliente(c); const perfil=cl&&c.nome&&c.nome!==cl.nome?`“${c.nome}” no WhatsApp`:(cl?'':'não está no cadastro'); const tel=c.phone?'+'+c.phone:'';
   sub.textContent=[perfil,tel].filter(Boolean).join(' · ');
   ac.innerHTML=cl?`<button class="btn gh xs" onclick="msgDesvincular()" title="Trocar a cliente desta conversa">${ic('link')}${relEsc(cl.nome.split(' ')[0])} · trocar</button>`
-    :`<button class="btn ol xs" onclick="msgCadastrar()">${ic('plus')}<span class="desk-only">Cadastrar </span>cliente</button><button class="btn ol xs" onclick="msgVincularAbrir()">${ic('link')}Já é cliente</button><div id="msg-vinc" style="display:none;position:absolute;right:0;top:110%;z-index:20;width:280px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--sh-3)"><input class="si" id="msg-vinc-q" placeholder="Nome da cliente…" oninput="msgVincularBusca()" style="width:100%"><div id="msg-vinc-r" style="max-height:220px;overflow-y:auto;margin-top:6px"></div></div>`;
+    :`<button class="btn ol xs" onclick="msgCadastrar()" title="Cadastrar cliente" aria-label="Cadastrar cliente">${ic('plus')}<span class="desk-only">Cadastrar cliente</span></button><button class="btn ol xs" onclick="msgVincularAbrir()" title="Já é cliente" aria-label="Já é cliente">${ic('link')}<span class="desk-only">Já é cliente</span></button><div id="msg-vinc" style="display:none;position:absolute;right:0;top:110%;z-index:20;width:280px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--sh-3)"><input class="si" id="msg-vinc-q" placeholder="Nome da cliente…" oninput="msgVincularBusca()" style="width:100%"><div id="msg-vinc-r" style="max-height:220px;overflow-y:auto;margin-top:6px"></div></div>`;
 }
 function msgCadastrar(){
   const c=MSG.chats.find(x=>x.key===MSG.cur); abrirCliente(null);
