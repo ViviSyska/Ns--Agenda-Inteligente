@@ -1374,7 +1374,7 @@ table.t td{vertical-align:middle}
 @media(max-width:600px){.rks{grid-template-columns:repeat(2,minmax(0,1fr))}.rk b{font-size:20px}.rks.three{grid-template-columns:repeat(2,minmax(0,1fr))}.rks.three>:last-child{grid-column:span 2}.insr{grid-template-columns:36px minmax(0,1fr)}.insr .btn{grid-column:2;justify-self:start;margin-top:6px}.relch{height:180px}}
 @media print{.relbar,.tabs,#rel-chart-lg{display:none!important}}
 #sec-relatorios .fineprint{margin-top:22px;font-size:12.5px;color:var(--ink-3)}
-@media(max-width:600px){.bars.wk .v{display:none}#rel-cli .li .t small{white-space:normal}#rel-cli .li .t b{white-space:normal}}
+@media(max-width:600px){.bars.wk .v{font-size:11px}#rel-cli .li .t small{white-space:normal}#rel-cli .li .t b{white-space:normal}}
 /* ---- configurações ---- */
 .set{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
 .setnav{padding:8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:8px}
@@ -1400,6 +1400,13 @@ table.t td{vertical-align:middle}
 .hsem-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hsem-h input{height:40px;border-radius:12px;background:var(--surface-2);border:0;padding:0 10px;color:var(--ink);font:inherit;width:118px}
 .hsem-f{display:none;font-size:14px}.hsem.fx .hsem-h{display:none}.hsem.fx .hsem-f{display:block}.hsem.fx b{color:var(--ink-3)}
 @media(max-width:420px){.hsem{grid-template-columns:78px auto minmax(0,1fr);gap:8px}.hsem-h input{width:100px}}
+.bars .b{cursor:default}
+@media(max-width:600px){.bars{gap:6px}.bars .v{font-size:11px}.bars .x{font-size:11.5px}
+  .bars.many .v{visibility:hidden}.bars.many .b.vk .v,.bars.many .b.sel .v{visibility:visible}
+  .bars.many .b.sel .v{position:relative;z-index:2;background:var(--ink);color:var(--surface);padding:2px 7px;border-radius:999px}
+  .bars.many .b{cursor:pointer}}
+@media(max-width:360px){#tb .tb-h1{display:block!important;font-size:19px!important}}
+@media(max-width:600px){.rk b{font-size:clamp(16px,5.2vw,20px)!important;white-space:nowrap;overflow-wrap:normal}.rks.prv .rk b{font-size:clamp(15px,4.6vw,18px)!important}.rk{padding:14px}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -3415,8 +3422,11 @@ function renderDash(){
   }
   const mx=Math.max(1,...barras.map(b=>b[1]));
   document.getElementById('d-chart-t').textContent=tit; document.getElementById('d-chart-sub').textContent=perLab;
+  if(barras.length>6&&innerWidth<=600) nota=(nota?nota+' ':'')+'Toque numa barra para ver o valor.';
   const nt=document.getElementById('d-chart-note'); nt.textContent=nota; nt.style.display=nota?'':'none';
-  document.getElementById('d-chart').innerHTML=barras.length?barras.map(([x,v],i)=>`<div class="b"><span class="v num">${v?Rf(v).replace(',00',''):'—'}</span><div class="col ${(i===on||on===-1)&&v?'on':''}" style="height:${Math.max(3,v/mx*100)}%;animation-delay:${anim?200+i*70:0}ms;${anim?'':'animation:none'}" title="${x}: ${Rf(v)}"></div><span class="x">${x}</span></div>`).join(''):nvEmpty('chart','Sem movimento','Nada recebido neste período.');
+  { const ch=document.getElementById('d-chart'); ch.classList.toggle('many',barras.length>6); }
+  const iMax=barras.reduce((m,b,i)=>b[1]>barras[m][1]?i:m,0);
+  document.getElementById('d-chart').innerHTML=barras.length?barras.map(([x,v],i)=>`<div class="b ${i===iMax||i===on?'vk':''}" onclick="nvBarSel(this)"><span class="v num">${v?Rk(v):'—'}</span><div class="col ${(i===on||on===-1)&&v?'on':''}" style="height:${Math.max(3,v/mx*100)}%;animation-delay:${anim?200+i*70:0}ms;${anim?'':'animation:none'}" title="${x}: ${Rf(v)}"></div><span class="x">${x}</span></div>`).join(''):nvEmpty('chart','Sem movimento','Nada recebido neste período.');
   // formas de pagamento (anel)
   const pgGroups={pix:0,dinheiro:0,debito:0,credito:0};
   ent.forEach(x=>{ if(pgGroups[x.forma_pagamento]!==undefined) pgGroups[x.forma_pagamento]+=Number(x.valor); });
@@ -3466,6 +3476,9 @@ function horSemanaLer(){
     o[d]=on?{ab:t[0].value||'08:00',fe:t[1].value||'19:00'}:{fechado:true}; });
   return o;
 }
+// valor curto para rótulos de gráfico (o valor completo fica no toque/título)
+function Rk(v){ v=Number(v)||0; if(Math.abs(v)>=1000){ const m=v/1000; return (Math.abs(m)>=10?Math.round(m).toString():m.toFixed(1).replace('.',',').replace(',0',''))+' mil'; } return 'R$ '+Math.round(v); }
+function nvBarSel(el){ const b=el.closest('.b'); if(!b) return; const on=b.classList.contains('sel'); b.parentElement.querySelectorAll('.b.sel').forEach(x=>x.classList.remove('sel')); if(!on) b.classList.add('sel'); }
 function renderAgenda(){
   popProfs();
   const ds=dStr(S.agDate);
@@ -6090,7 +6103,7 @@ function relSemana(D_,i){
   const wm=Math.max(1,...D_.week.map(w=>w[1])), best=D_.week.reduce((a,b)=>b[1]>a[1]?b:a), low=D_.week.reduce((a,b)=>b[1]<a[1]?b:a);
   const full={Dom:'domingo',Seg:'segunda',Ter:'terça',Qua:'quarta',Qui:'quinta',Sex:'sexta','Sáb':'sábado'}; const cap=s=>s[0].toUpperCase()+s.slice(1);
   return `<div class="card pad"><div class="ch"><h3>Movimento por dia da semana</h3></div>
-    <div class="bars wk" style="height:170px">${D_.week.map(([d,v])=>`<div class="b" title="${d}: ${Rf(v)}"><span class="v">${v?Rf(v).replace(',00',''):''}</span><div class="bt"><div class="col ${v===wm?'on':''}" style="height:${Math.max(3,v/wm*100)}%"></div></div><span class="x">${d}</span></div>`).join('')}</div>
+    <div class="bars wk" style="height:170px">${D_.week.map(([d,v])=>`<div class="b" title="${d}: ${Rf(v)}"><span class="v">${v?Rk(v):''}</span><div class="bt"><div class="col ${v===wm?'on':''}" style="height:${Math.max(3,v/wm*100)}%"></div></div><span class="x">${d}</span></div>`).join('')}</div>
     <p class="faint" style="font-size:13px;margin-top:10px">${cap(full[best[0]])} é o dia mais forte${D_.pid?' de '+relEsc(relPNm(D_.pid)):''}. ${cap(full[low[0]])} tem mais espaço para encaixes e promoções.</p></div>`;
 }
 function relSvcCard(D_,C){
