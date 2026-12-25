@@ -1274,6 +1274,39 @@ table.t td{vertical-align:middle}
 .meter.w span{background:var(--warn)}.meter.b span{background:var(--bad)}
 @media(max-width:768px){.kpis3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis3>:last-child{grid-column:span 2}
   .stk{flex-wrap:wrap;padding:14px 16px}.stk .t{flex:1 1 calc(100% - 64px)}.stk>.row:last-child{width:100%;justify-content:flex-end}}
+/* ---- mensagens ---- */
+.msg-banner{background:var(--warn-bg);border:0;color:var(--warn);border-radius:16px;padding:12px 14px;font-size:13.5px;font-weight:600}
+.msg-wrap{gap:0;height:calc(100dvh - 140px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);overflow:hidden;grid-template-columns:340px minmax(0,1fr)}
+.msg-wrap>.tw{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent}
+.msg-side{border-right:1px solid var(--line)!important}
+.msg-hd{display:flex;align-items:center;gap:8px;padding:14px 14px 10px}.msg-hd b{font-size:16px}
+.msg-item{gap:12px;padding:12px 16px;border:0}
+.msg-item:hover{background:var(--surface-2)}
+.msg-item.sel{background:var(--y-soft)}
+.msg-item-n{font-size:14.5px;font-weight:700}.msg-item.unr .msg-item-n{color:var(--ink)}
+.msg-item-t{font-size:12px;color:var(--ink-3)}.msg-item-l{font-size:13.5px;color:var(--ink-3)}
+.msg-item.unr .msg-item-l{color:var(--ink-2)}
+.msg-unr{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ok);color:#fff;font-size:12px;font-weight:800;flex:none}
+:root[data-theme=dark] .msg-unr{background:#22C55E;color:#0B2614}
+.av.msg-av{width:42px;height:42px}
+.msg-top{gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface);min-height:62px}
+#msg-top-n{font-size:15px;font-weight:700}
+.msg-body{background:radial-gradient(circle at 1px 1px,var(--surface-3) 1px,transparent 0) 0 0/22px 22px,var(--bg);padding:20px 18px;gap:8px}
+.msg-day{background:var(--surface);color:var(--ink-3);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.msg-b{max-width:min(78%,460px);padding:10px 14px 6px;border-radius:20px;font-size:14.5px;box-shadow:var(--sh-1);animation:rise .35s var(--ease) both}
+.msg-b.in{background:var(--surface);border:0;border-bottom-left-radius:6px}
+.msg-b.out,[data-theme="dark"] .msg-b.out{background:var(--y-soft);color:var(--ink);border-bottom-right-radius:6px}
+:root[data-theme=dark] .msg-b.out{background:#4A4320}
+.msg-h{font-size:11.5px;color:var(--ink-3);opacity:1}
+.msg-quick{gap:8px;padding:10px 14px 0;border-top:1px solid var(--line)}
+.msg-quick button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:13.5px;font-weight:600}
+.msg-quick button:hover{border-color:var(--ink-3);color:var(--ink)}
+.msg-send{padding:10px 14px 14px;align-items:flex-end;gap:10px}
+.msg-send textarea{min-height:46px;border-radius:24px;padding:12px 16px}
+.ib.msg-back{display:none}@media(max-width:768px){.ib.msg-back{display:inline-grid}}
+.msg-sendb.ld{opacity:.55}
+.msg-sendb{background:var(--y)!important;border-color:var(--y)!important;color:var(--on-y)!important;flex:none}
+@media(max-width:768px){.msg-wrap{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 196px)}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1491,12 +1524,12 @@ table.t td{vertical-align:middle}
         <div id="msg-banner" class="msg-banner" style="display:none"></div>
         <div class="msg-wrap" id="msg-wrap">
           <div class="msg-side tw">
-            <div class="th2"><span class="th2-t">Conversas</span><div class="tb-sp"></div><button class="btn gh xs" onclick="msgAtivarAvisos()" id="msg-notif-btn">🔔 Ativar avisos</button><button class="btn gd xs" onclick="msgNova()">+ Nova conversa</button></div>
-            <div style="padding:8px 12px;border-bottom:var(--brd)"><input type="search" id="msg-q" placeholder="Buscar nome, número ou mensagem…" oninput="renderMsgs(true);msgDesenhar(false)" style="width:100%;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none"></div>
+            <div class="msg-hd"><b>Conversas</b><span class="sp"></span><button class="btn gh sm" onclick="msgAtivarAvisos()" id="msg-notif-btn"><span data-ic="bell"></span>Ativar avisos</button><button class="btn gd sm" onclick="msgNova()"><span data-ic="plus"></span>Nova</button></div>
+            <div style="padding:0 14px 12px"><input type="search" class="si" id="msg-q" placeholder="Buscar nome, número ou mensagem" oninput="renderMsgs(true);msgDesenhar(false)" style="width:100%;max-width:none"></div>
             <div id="msg-list"></div>
           </div>
           <div class="msg-main tw">
-            <div class="msg-top" id="msg-top"><button class="btn gh xs msg-back" onclick="msgVoltar()">← Voltar</button><div style="flex:1;min-width:0"><div id="msg-top-n" style="font-weight:600"></div><div id="msg-top-sub" style="font-size:11px;color:var(--text3)"></div></div><div id="msg-top-acao" style="display:flex;gap:6px;flex-wrap:wrap;position:relative"></div></div>
+            <div class="msg-top" id="msg-top"><button class="ib sm ghost msg-back" onclick="msgVoltar()" aria-label="Voltar" data-ic="chevL"></button><span id="msg-top-av"></span><div style="flex:1;min-width:0"><div id="msg-top-n" style="font-weight:600"></div><div id="msg-top-sub" style="font-size:11px;color:var(--text3)"></div></div><div id="msg-top-acao" style="display:flex;gap:6px;flex-wrap:wrap;position:relative"></div></div>
             <div class="msg-body" id="msg-body"><div class="fin-empty">Escolha uma conversa para responder</div></div>
             <div class="msg-quick" id="msg-quick" style="display:none">
               <button onclick="msgQuick('Oi! Tudo bem? 💛')">Oi! 💛</button>
@@ -1506,7 +1539,7 @@ table.t td{vertical-align:middle}
             </div>
             <form class="msg-send" id="msg-send" onsubmit="msgSend(event)" style="display:none">
               <textarea id="msg-inp" rows="1" placeholder="Digite sua resposta…" oninput="this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>768){event.preventDefault();msgSend(event)}"></textarea>
-              <button class="btn gd" type="submit" id="msg-send-btn">Enviar</button>
+              <button class="ib msg-sendb" type="submit" id="msg-send-btn" aria-label="Enviar" data-ic="send"></button>
             </form>
           </div>
         </div>
@@ -7098,8 +7131,8 @@ function msgTopo(){
   if(!c){ sub.textContent=''; ac.innerHTML=''; return; }
   const cl=msgCliente(c); const perfil=cl&&c.nome&&c.nome!==cl.nome?`“${c.nome}” no WhatsApp`:(cl?'':'não está no cadastro'); const tel=c.phone?'+'+c.phone:'';
   sub.textContent=[perfil,tel].filter(Boolean).join(' · ');
-  ac.innerHTML=cl?`<button class="btn gh xs" onclick="msgDesvincular()" title="Trocar a cliente desta conversa">🔗 ${relEsc(cl.nome.split(' ')[0])} · trocar</button>`
-    :`<button class="btn ol xs" onclick="msgCadastrar()">＋ Cadastrar cliente</button><button class="btn ol xs" onclick="msgVincularAbrir()">🔗 Já é cliente</button><div id="msg-vinc" style="display:none;position:absolute;right:0;top:110%;z-index:20;width:260px;background:var(--card);border:var(--brd);border-radius:var(--r2);padding:8px;box-shadow:var(--sh)"><input class="si" id="msg-vinc-q" placeholder="Nome da cliente…" oninput="msgVincularBusca()" style="width:100%"><div id="msg-vinc-r" style="max-height:220px;overflow-y:auto;margin-top:6px"></div></div>`;
+  ac.innerHTML=cl?`<button class="btn gh xs" onclick="msgDesvincular()" title="Trocar a cliente desta conversa">${ic('link')}${relEsc(cl.nome.split(' ')[0])} · trocar</button>`
+    :`<button class="btn ol xs" onclick="msgCadastrar()">${ic('plus')}<span class="desk-only">Cadastrar </span>cliente</button><button class="btn ol xs" onclick="msgVincularAbrir()">${ic('link')}Já é cliente</button><div id="msg-vinc" style="display:none;position:absolute;right:0;top:110%;z-index:20;width:280px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--sh-3)"><input class="si" id="msg-vinc-q" placeholder="Nome da cliente…" oninput="msgVincularBusca()" style="width:100%"><div id="msg-vinc-r" style="max-height:220px;overflow-y:auto;margin-top:6px"></div></div>`;
 }
 function msgCadastrar(){
   const c=MSG.chats.find(x=>x.key===MSG.cur); abrirCliente(null);
@@ -7144,7 +7177,7 @@ async function msgPoll(){
           const antUn=ant?ant.unread:0;
           if(c.unread>antUn&&!(msgAtiva()&&MSG.cur===c.key&&!document.hidden)){
             const txt=(c.last&&c.last.text)||'';
-            toast(`💬 ${msgNomeChat(c)}: ${txt.slice(0,60)}`,'ok');
+            toast(`${msgNomeChat(c)}: ${txt.slice(0,60)}`,'ok');
             try{ if('Notification' in window&&Notification.permission==='granted'&&document.hidden) new Notification(msgNomeChat(c),{body:txt.slice(0,120),tag:'ns-msg-'+c.key}); }catch(e){}
           }
         });
@@ -7186,7 +7219,7 @@ function renderMsgs(soLista){
   if(!soLista){ msgStart(); }
   const avisos=[];
   if(MSG.err) avisos.push(MSG.err);
-  else if(MSG.state&&MSG.state!=='open') avisos.push('⚠️ WhatsApp desconectado no servidor — você ainda vê as conversas, mas não consegue responder. Abra o QR em Configurações.');
+  else if(MSG.state&&MSG.state!=='open') avisos.push('WhatsApp desconectado no servidor: você ainda vê as conversas, mas não consegue responder. Abra o QR em Configurações.');
   ban.style.display=avisos.length?'block':'none'; ban.innerHTML=avisos.join('<br>');
   const nb=document.getElementById('msg-notif-btn');
   if(nb) nb.style.display=('Notification' in window&&Notification.permission==='default')?'':'none';
@@ -7194,19 +7227,19 @@ function renderMsgs(soLista){
   const chats=!q?MSG.chats:MSG.chats.filter(c=>msgNomeChat(c).toLowerCase().includes(q)||((c.last&&c.last.text)||'').toLowerCase().includes(q)||(qd&&String(c.phone||c.key||'').includes(qd)));
   list.innerHTML=chats.length?chats.map(c=>`
     <div class="msg-item ${MSG.cur===c.key?'sel':''} ${c.unread?'unr':''}" onclick="msgAbrir('${c.key}')">
-      <div class="c-av msg-av">${relEsc(ini(msgNomeChat(c).replace(/^\+/,'')||'?'))}</div>
+      ${/^\+?\d[\d\s()-]+$/.test(msgNomeChat(c))?`<span class="av msg-av">${ic('user')}</span>`:nvAv(msgNomeChat(c),'msg-av')}
       <div class="msg-item-main">
         <div class="msg-item-top"><span class="msg-item-n">${relEsc(msgNomeChat(c))}</span><span class="msg-item-t">${msgHora(c.last&&c.last.ts)}</span></div>
         <div class="msg-item-l">${c.last&&c.last.direction==='out'?'Você: ':''}${relEsc(((c.last&&c.last.text)||'').slice(0,70))}</div>
       </div>
-      ${c.unread?`<span class="ni-bdg" style="display:inline-flex">${c.unread}</span>`:''}
+      ${c.unread?`<span class="msg-unr">${c.unread}</span>`:''}
     </div>`).join(''):`<div class="fin-empty">${q?'Nada encontrado.':MSG.seen===null&&!MSG.err?'Carregando…':'Nenhuma conversa ainda.<br>Quando alguém te escrever, aparece aqui.'}</div>`;
 }
 async function msgAbrir(key){
   MSG.cur=key; MSG.novoTel=null;
   const c=MSG.chats.find(x=>x.key===key); MSG.curNome=c?msgNomeChat(c):'';
   document.getElementById('msg-wrap').classList.add('open');
-  document.getElementById('msg-top-n').textContent=MSG.curNome; msgTopo();
+  document.getElementById('msg-top-n').textContent=MSG.curNome; { const av=document.getElementById('msg-top-av'); if(av) av.innerHTML=/^\+?\d[\d\s()-]+$/.test(MSG.curNome)?`<span class="av sm">${ic('user')}</span>`:nvAv(MSG.curNome,'sm'); } msgTopo();
   document.getElementById('msg-send').style.display='flex';
   document.getElementById('msg-quick').style.display='flex';
   renderMsgs(true);
@@ -7285,7 +7318,7 @@ async function msgSend(ev){
   if(ev&&ev.preventDefault) ev.preventDefault();
   const inp=document.getElementById('msg-inp'); const text=(inp.value||'').trim();
   if(!text||!MSG.cur||MSG.busy) return;
-  MSG.busy=true; const btn=document.getElementById('msg-send-btn'); btn.disabled=true; btn.textContent='Enviando…';
+  MSG.busy=true; const btn=document.getElementById('msg-send-btn'); btn.disabled=true; btn.classList.add('ld');
   try{
     let r;
     if(MSG.novoTel){
@@ -7301,7 +7334,7 @@ async function msgSend(ev){
     } else if(r.status===503){ toast('⚠️ WhatsApp desconectado no servidor. Abra o QR em Configurações.','w'); }
     else { toast('❌ Não consegui enviar'+(r.j&&r.j.error?` (${r.j.error})`:''),'e'); }
   }catch(e){ toast('❌ Sem conexão com o servidor. Tente de novo em instantes.','e'); }
-  MSG.busy=false; btn.disabled=false; btn.textContent='Enviar';
+  MSG.busy=false; btn.disabled=false; btn.classList.remove('ld');
 }
 function msgAtivarAvisos(){
   try{ Notification.requestPermission().then(()=>renderMsgs(true)); }catch(e){ toast('Seu navegador não permite avisos','w'); }
