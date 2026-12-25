@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Ficha e termo — Depilação a laser</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: calmo, clínico e acolhedor — uma ficha de clínica estética bem feita.
@@ -16,19 +16,21 @@ COLOUR and TYPE: branco + amarelo do salão + tons de pele; Fraunces nos título
 LAYOUT: uma coluna de até 720px, seções numeradas em cartões, botão fixo de gerar PDF.
 */
 :root{color-scheme:light dark;
---bg:light-dark(#fffbe8,#16140c);--card:light-dark(#ffffff,#211e12);--ink:light-dark(#2b2508,#f6f1dc);
---muted:light-dark(#6f6750,#bdb497);--line:light-dark(#efe4b8,#3d3720);--acc:light-dark(#8a6500,#ffd43b);
---yel:#ffcc1a;--onyel:#2b2508;--accbg:light-dark(#fff3c4,#3a3212);--ok:light-dark(#2f6d4f,#8fd3b1);--err:light-dark(#b3261e,#ff8a80)}
+--bg:light-dark(#F6F6F3,#17181B);--card:light-dark(#FFFFFF,#202227);--ink:light-dark(#18181B,#F3F3F1);
+--muted:light-dark(#5B5B63,#B4B4BB);--line:light-dark(#E7E7E2,#30333A);--acc:light-dark(#7A6000,#FFD700);
+--yel:#FFD700;--onyel:#1A1A1A;--accbg:light-dark(#FFF6CC,#3A3418);--ok:light-dark(#11703A,#4ADE80);--err:light-dark(#B91C1C,#FF8A8A);
+--field:light-dark(#F1F1EC,#2A2C32);--sh:light-dark(0 1px 2px rgba(24,24,27,.04),0 8px 24px rgba(24,24,27,.05),0 1px 2px rgba(0,0,0,.3));
+--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 120px}
-header h1{font:600 clamp(28px,5vw,40px)/1.08 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+header h1{letter-spacing:-.02em;font:800 clamp(26px,5vw,36px)/1.12 "Plus Jakarta Sans",system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
 header p{color:var(--muted);margin:0 0 22px;max-width:60ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-bottom:16px}
-.card h2{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0 0 4px;color:var(--ink);display:flex;gap:10px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);margin-bottom:16px;box-shadow:var(--sh)}
+.card h2{letter-spacing:-.01em;font:800 19px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;margin:0 0 4px;color:var(--ink);display:flex;gap:10px;align-items:center}
 .card h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yel);flex:none}
-header{border-top:6px solid var(--yel);padding-top:18px}
+header{padding-top:4px}header::before{content:"NS";display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--yel);color:var(--onyel);font-weight:800;font-size:16px;margin-bottom:18px}
 .card .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
 .f{display:flex;flex-direction:column;gap:5px;grid-column:span 6}
@@ -36,7 +38,7 @@ header{border-top:6px solid var(--yel);padding-top:18px}
 @media(max-width:600px){.f.h,.f.t{grid-column:span 6}}
 label{font-size:14px;font-weight:600}
 label .r{color:var(--err)}
-input,textarea{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input,textarea{font:16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
 textarea{min-height:84px;resize:vertical}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
@@ -45,7 +47,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
 input:focus,textarea:focus{outline:none;border-color:var(--yel);box-shadow:0 0 0 3px var(--accbg)}
 .bad{border-color:var(--err)!important}
 .skins{display:grid;gap:10px}
-.skin{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--bg);min-height:64px}
+.skin{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;background:var(--bg);min-height:64px}
 .skin input{position:absolute;opacity:0;pointer-events:none}
 .sw{flex:none;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.2)}
 .skin b{display:block;font-size:15.5px;line-height:1.3}
@@ -63,20 +65,20 @@ details li{margin-bottom:6px}
 .check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:600;padding:6px 0}
 .check input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--acc);margin-top:1px}
 .decl{font-size:15px;margin:0 0 10px}
-.sh{font:600 17px/1.2 Fraunces,Georgia,serif;margin:22px 0 4px}
+.sh{font:600 17px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;margin:22px 0 4px}
 .ses{display:grid;grid-template-columns:44px 170px minmax(0,1fr) 44px;gap:8px;align-items:start;margin-bottom:10px}
-.ses .n{width:44px;height:46px;border-radius:10px;background:var(--yel);color:var(--onyel);font-weight:700;display:grid;place-items:center}
+.ses .n{width:44px;height:46px;border-radius:14px;background:var(--yel);color:var(--onyel);font-weight:700;display:grid;place-items:center}
 .ses textarea{min-height:46px;height:46px}
 .ses .x{min-height:46px;height:46px;padding:0;width:44px;font-size:20px;line-height:1}
 @media(max-width:600px){.ses{grid-template-columns:44px minmax(0,1fr) 44px}.ses textarea{grid-column:1/-1}}
 .add{width:100%}
-.resp{margin-top:14px;padding:14px;border-radius:12px;background:var(--accbg);border:1px solid var(--line)}
+.resp{margin-top:14px;padding:16px;border-radius:18px;background:var(--accbg);border:1px solid var(--line)}
 .minor{font-weight:600}
 #declMenor{font-size:15px;margin:0 0 10px;padding:10px 12px;border-left:4px solid var(--yel);background:var(--accbg);border-radius:6px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px}
 .bar .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button{font:600 16px Figtree,system-ui,sans-serif;border-radius:12px;min-height:48px;padding:0 20px;cursor:pointer;border:1.5px solid var(--acc)}
-.pri{background:var(--yel);color:var(--onyel);border-color:var(--yel);flex:1 1 220px}
+button{font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:999px;min-height:50px;padding:0 22px;cursor:pointer;border:1.5px solid var(--acc);transition:transform .15s var(--ease),background-color .2s}button:active{transform:scale(.97)}
+.pri{background:var(--yel);color:var(--onyel);border-color:var(--yel);flex:1 1 220px;box-shadow:0 6px 18px rgba(230,194,0,.35)}.pri:hover{background:#F5CB00}
 .sec{background:var(--card);color:var(--ink);border-color:var(--line)}
 button:focus-visible{outline:3px solid var(--accbg);outline-offset:2px}
 #msg{flex-basis:100%;font-size:14px;margin:0;min-height:0}
@@ -92,7 +94,7 @@ button:focus-visible{outline:3px solid var(--accbg);outline-offset:2px}
 .q .t{font-size:15.5px;flex:1 1 260px}
 .q .t b{color:var(--acc);margin-right:4px}
 .yn{display:flex;gap:6px;flex:none}
-.yn label{position:relative;display:grid;place-items:center;min-width:64px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;background:var(--bg)}
+.yn label{position:relative;display:grid;place-items:center;min-width:68px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;background:var(--bg)}
 .yn input{position:absolute;opacity:0;pointer-events:none}
 .yn label:has(input:checked){background:var(--yel);border-color:var(--yel);color:var(--onyel)}
 .yn label:has(input:focus-visible){box-shadow:0 0 0 3px var(--accbg)}
@@ -110,17 +112,18 @@ button:focus-visible{outline:3px solid var(--accbg);outline-offset:2px}
 @media(max-width:600px){.stepper{gap:4px}.stepper .ln{display:none}.st{flex:1 1 0;justify-content:center;gap:6px;padding:0 8px 0 5px;font-size:14px}.st i{width:26px;height:26px}}
 @media(prefers-reduced-motion:no-preference){#p1,#p2{animation:fi .25s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}}}
 
-.sig{width:100%;height:170px;border:1.5px dashed var(--acc);border-radius:12px;background:#fff;display:block}
+.sig{width:100%;height:170px;border:1.5px dashed var(--acc);border-radius:18px;background:#fff;display:block}
 .sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
 .sigbar button{min-height:36px;padding:0 12px;font-size:14px}
 .p1{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 16px;font-size:15px}
 .p1 div span{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.3px}
 .centro{text-align:center;padding:40px 10px}
-.centro h2{justify-content:center}
-.ok-ico{font-size:52px;line-height:1;margin-bottom:10px}
+.centro h2{justify-content:center}.centro h2::before{display:none}
+.ok-ico{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 14px;border-radius:24px;background:var(--accbg);color:var(--acc)}.ok-ico svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){.card{animation:rise .45s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
 .gov-passos{margin:10px 0 0;padding-left:20px;display:grid;gap:12px;text-align:left}
-.gov-passos li{line-height:1.45}.gov-passos .sec{margin:2px 0}.gov-anexar{display:inline-flex;align-items:center;cursor:pointer;font:600 16px Figtree,system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:0 20px}
-.gmsg{display:block;font-size:14px;margin-top:6px}.gmsg.e{color:#b42318}.gmsg.ok{color:#067647}.gov-ok{background:#ecfdf3;color:#067647;border-radius:10px;padding:8px 12px;margin:10px 0 0}
+.gov-passos li{line-height:1.45}.gov-passos .sec{margin:2px 0}.gov-anexar{display:inline-flex;align-items:center;cursor:pointer;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border:1.5px solid var(--line);border-radius:999px;min-height:50px;padding:0 22px}
+.gmsg{display:block;font-size:14px;margin-top:6px}.gmsg.e{color:#b42318}.gmsg.ok{color:#067647}.gov-ok{background:#ecfdf3;color:#067647;border-radius:14px;padding:8px 12px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -209,16 +212,17 @@ const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const rpc=async(fn,body)=>{const r=await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY},body:JSON.stringify(body)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Erro '+r.status));return j};
 const T=window.TERMO,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const token=new URLSearchParams(location.search).get('t')||'';
+const ICK={link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',alert:'<svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',doc:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>'};
 const tela=(ico,tit,txt)=>{$('f').hidden=true;$('bar').hidden=true;$('stepper').hidden=true;$('sub').textContent='';$('tela').innerHTML=`<section class="card centro"><div class="ok-ico">${ico}</div><h2>${esc(tit)}</h2><p class="sub" style="margin:8px auto 0;max-width:46ch">${txt}</p></section>`};
 let INFO=null,pad=null;
 (async()=>{
-  if(!token){tela('🔗','Link incompleto','Peça para o salão enviar o link de novo.');return}
-  try{INFO=await rpc('termo_ver',{p_token:token})}catch(e){tela('⚠️','Não consegui abrir','Verifique a internet e abra o link de novo. ('+esc(e.message)+')');return}
-  if(!INFO){tela('🔗','Link não encontrado','Este link não existe mais. Peça para o salão enviar um novo.');return}
+  if(!token){tela(ICK.link,'Link incompleto','Peça para o salão enviar o link de novo.');return}
+  try{INFO=await rpc('termo_ver',{p_token:token})}catch(e){tela(ICK.alert,'Não consegui abrir','Verifique a internet e abra o link de novo. ('+esc(e.message)+')');return}
+  if(!INFO){tela(ICK.link,'Link não encontrado','Este link não existe mais. Peça para o salão enviar um novo.');return}
   if(INFO.status==='concluido'&&INFO.prof_assinatura){
-    tela('📄','Ficha e termo assinados',`Assinado por você${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''} e pela profissional${INFO.prof_assinou_em?' em '+esc(T.fmtDH(INFO.prof_assinou_em)):''}.<br><br><button class="pri" type="button" id="baixar" style="flex:none">⬇ Baixar PDF assinado</button><span id="pdfmsg" style="display:block;margin-top:8px;font-size:14px"></span>`);
+    tela(ICK.doc,'Ficha e termo assinados',`Assinado por você${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''} e pela profissional${INFO.prof_assinou_em?' em '+esc(T.fmtDH(INFO.prof_assinou_em)):''}.<br><br><button class="pri" type="button" id="baixar" style="flex:none">⬇ Baixar PDF assinado</button><span id="pdfmsg" style="display:block;margin-top:8px;font-size:14px"></span>`);
     ligarBaixar();govMostrar();return}
-  if(INFO.status!=='aguardando_cliente'){tela('✅','Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Assim que a profissional assinar, você recebe a cópia em PDF por aqui.`);govMostrar();return}
+  if(INFO.status!=='aguardando_cliente'){tela(ICK.ok,'Termo já assinado',`Você já preencheu e assinou${INFO.cliente_assinou_em?' em '+esc(T.fmtDH(INFO.cliente_assinou_em)):''}. Obrigada! Assim que a profissional assinar, você recebe a cópia em PDF por aqui.`);govMostrar();return}
   montar();
 })();
 function montar(){
@@ -285,7 +289,7 @@ function ligarBaixar(){const b=$('baixar');if(b)b.addEventListener('click',()=>b
 async function baixarPDF(m){try{m.textContent='Gerando…';await T.carregarJsPDF();T.buildPDF(INFO).save(T.nomeArquivo(INFO));m.textContent='Pronto! Veja nos seus downloads.'}catch(e){m.textContent='Não consegui gerar o PDF: '+e.message}}
 function govMostrar(){
   const box=document.createElement('section');box.className='card';box.id='gov';
-  const ja=INFO.pdf_gov_em?`<p class="gov-ok">✅ PDF assinado pelo gov.br recebido em ${esc(T.fmtDH(INFO.pdf_gov_em))}. Se precisar, pode mandar de novo.</p>`:'';
+  const ja=INFO.pdf_gov_em?`<p class="gov-ok">PDF assinado pelo gov.br recebido em ${esc(T.fmtDH(INFO.pdf_gov_em))}. Se precisar, pode mandar de novo.</p>`:'';
   box.innerHTML=`<h2>Quer assinar também pelo gov.br? <span class="sub" style="font-weight:400">(opcional)</span></h2>
   ${ja}<ol class="gov-passos">
     <li><button type="button" class="sec" id="gbaixar">⬇ Baixar o PDF da ficha</button><span id="gmsg1" class="gmsg"></span></li>
@@ -308,7 +312,7 @@ async function govAnexar(inp){
     const assinado=/\/ByteRange\s*\[/.test(txt)&&/\/Type\s*\/Sig\b|\/FT\s*\/Sig\b|adbe\.pkcs7|ETSI\.CAdES/.test(txt);
     await rpc('termo_anexar_gov',{p_token:token,p_nome:f.name,p_base64:btoa(txt),p_tem_assinatura:assinado});
     INFO.pdf_gov_em=new Date().toISOString();
-    m.className='gmsg ok';m.textContent=assinado?'✅ Recebido! O salão já tem o PDF com sua assinatura do gov.br.':'Recebido, mas não encontrei assinatura digital nesse PDF. Confira se baixou o arquivo depois de assinar no gov.br e mande de novo.';
+    m.className='gmsg ok';m.textContent=assinado?'Recebido! O salão já tem o PDF com sua assinatura do gov.br.':'Recebido, mas não encontrei assinatura digital nesse PDF. Confira se baixou o arquivo depois de assinar no gov.br e mande de novo.';
   }catch(e){m.className='gmsg e';m.textContent='Não consegui enviar: '+e.message}
 }
 let enviando=false;
@@ -319,7 +323,7 @@ $("next").addEventListener("click",async()=>{
   if(enviando)return;enviando=true;$("next").disabled=true;msg("Enviando…");
   try{
     await rpc('termo_assinar',{p_token:token,p_parte2:P2(),p_parte3:{aceite:true,texto:T.DECL_T,menor:$("menor").checked},p_assinatura:pad.png()});
-    tela('✅','Pronto, obrigada!',`Sua ficha e o termo foram assinados e enviados para ${esc(INFO.salao_nome||'o salão')}. A profissional assina também e você recebe uma cópia se pedir.`);
+    tela(ICK.ok,'Pronto, obrigada!',`Sua ficha e o termo foram assinados e enviados para ${esc(INFO.salao_nome||'o salão')}. A profissional assina também e você recebe uma cópia se pedir.`);
     Object.assign(INFO,{status:'aguardando_profissional',parte2:P2(),parte3:{aceite:true,texto:T.DECL_T,menor:$("menor").checked},cliente_assinatura:pad.png(),cliente_assinou_em:new Date().toISOString(),pdf_gov_em:null});
     govMostrar();
   }catch(e){msg("Não consegui enviar: "+e.message,"e");enviando=false;$("next").disabled=false}
