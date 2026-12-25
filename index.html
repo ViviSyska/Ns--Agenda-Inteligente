@@ -1158,6 +1158,62 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
   .agtool{flex-wrap:nowrap}.agtool .daynav{flex:1;min-width:0}.agtool .daynav b{flex:1;min-width:0;text-align:center;padding:0 4px;overflow:hidden;text-overflow:ellipsis}
   .agtool .sp{display:none}
 }
+/* ---- novo agendamento ---- */
+.nvag .mh{align-items:flex-start}
+.nvag-sub{font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.stepper{display:flex;gap:8px;margin:4px 0 14px}
+.stepper div{flex:1;height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.stepper div span{display:block;height:100%;background:var(--y);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease)}
+.stepper div.on span{transform:scaleX(1)}
+.nvag-p{animation:rise .4s var(--ease)}
+.nsec{margin-top:18px}.nsec>.lbl{display:block;margin-bottom:8px}
+.lbl{font-size:13px;font-weight:600;color:var(--ink-2)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1.5px solid var(--line);cursor:pointer;transition:all .2s var(--ease);background:var(--surface)}
+.opt:hover{border-color:var(--ink-3)}
+.opt.on{border-color:var(--y-press);background:var(--y-soft)}
+.opt .t{flex:1;min-width:0}.opt .t b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opt .t small{color:var(--ink-3);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .ck{min-width:24px;height:24px;padding:0 4px;border-radius:999px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:11px;font-weight:800;color:var(--ink-3);transition:all .2s}
+.opt.on .ck{background:var(--y);border-color:var(--y);color:var(--on-y)}
+.opt .ck svg.i{width:14px;height:14px;stroke-width:3}
+.opt[role=radio]:not(.on) .ck svg{opacity:0}
+.opt.pk{border-style:dashed}.opt.pk.on{border-style:solid}
+.pkic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--live-bg);color:var(--live);flex:none}
+.pkic.sm{width:32px;height:32px;border-radius:10px}
+.nvag-gr{font-size:12px;font-weight:700;color:var(--ink-3);margin:12px 2px 6px}
+.selbox{padding:14px;border-radius:18px;background:var(--surface-2)}
+.selrow{display:flex;align-items:center;gap:10px;padding:8px 0;animation:rise .3s var(--ease)}
+.selrow .t{flex:1;min-width:0}.selrow .t b{display:block;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.selrow .t small{color:var(--ink-3);font-size:12.5px}
+.pricebox{margin-top:12px;padding:14px;border-radius:18px;border:1.5px dashed var(--line);transition:background-color .2s,border-color .2s}
+.pricebox.on{border-style:solid;border-color:var(--y-press);background:var(--y-soft)}
+.pricebox.on .fgr input{background:var(--surface)}
+.nvag-info{font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.5}
+.nvag-info:empty{display:none}
+.sw{position:relative;width:48px;height:28px;flex:none;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--surface-3);transition:background-color .25s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
+.sw input:checked+span{background:var(--y)}.sw input:checked+span::after{transform:translateX(20px)}
+.sw input:focus-visible+span{outline:3px solid var(--y-press);outline-offset:2px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.times button{height:44px;border-radius:14px;background:var(--surface-2);font-weight:700;font-variant-numeric:tabular-nums;border:0;cursor:pointer;color:var(--ink);transition:all .2s var(--ease)}
+.times button:hover{background:var(--surface-3)}
+.times button.on{background:var(--y);color:var(--on-y);transform:scale(1.04)}
+.nvag-tot{flex:1;min-width:0;display:flex;flex-direction:column}
+.nvag-tot small{font-size:12.5px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvag-tot b{font-size:20px;letter-spacing:-.02em}
+#m-ag .ac-sel{display:flex;align-items:center;gap:10px;padding:12px 14px}
+#m-ag .ac-sel-nm{font-weight:700;flex:1}
+#m-ag .ac-clr{font-size:13px;font-weight:700;color:var(--ink-2);padding:6px 12px;border-radius:999px;background:var(--surface);line-height:1.2}
+@media(max-width:768px){
+  #m-ag .mf{flex-wrap:nowrap}
+  #m-ag .mf .btn{flex:none;min-width:0;width:auto;padding:0 16px}
+  #m-ag .nvag-tot b{font-size:18px}
+}
+.conf-ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:18px;background:var(--warn-bg);color:var(--warn);font-size:0}
+.conf-ic svg.i{width:26px;height:26px}.conf-ic.dz{background:var(--bad-bg);color:var(--bad)}.conf-ic.okk{background:var(--ok-bg);color:var(--ok)}
+.conf-t{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.conf-s{font-size:14px;color:var(--ink-2);white-space:pre-line;line-height:1.5}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1540,73 +1596,55 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 
 <!-- AGENDAMENTO (novo/editar) -->
 <div class="ov" id="m-ag">
-  <div class="md w">
-    <div class="mh"><div class="mt" id="m-ag-t">Novo agendamento</div><button class="xb" onclick="closeModal('m-ag')">×</button></div>
+  <div class="md w nvag">
+    <div class="mh"><div style="flex:1;min-width:0"><div class="mt" id="m-ag-t">Novo agendamento</div><div class="nvag-sub" id="nvag-sub">Passo 1 de 3 · Cliente e profissional</div></div><button class="xb" onclick="closeModal('m-ag')" aria-label="Fechar">×</button></div>
     <div class="mb">
-      <div class="fg">
-        <div class="fg fg2">
-          <div class="fgr"><label>Cliente *</label>
-            <div class="ac-wrap" id="ag-cli-wrap">
-              <div id="ag-cli-chip" style="display:none" class="ac-sel">
-                <span class="ac-sel-nm" id="ag-cli-nm">—</span>
-                <button type="button" class="ac-clr" onclick="clearAcCli()">×</button>
-              </div>
-              <input type="text" class="ac-inp" id="ag-cli-search" placeholder="Nome ou telefone..." autocomplete="off"
-                oninput="filtrarAcCli()" onfocus="filtrarAcCli()">
-              <div class="ac-dd" id="ag-cli-dd"></div>
-              <input type="hidden" id="ag-cli">
-            </div>
-            <div style="margin-top:6px"><button class="btn gh xs" onclick="closeModal('m-ag');abrirCliente(null)">+ Novo cliente</button></div>
-          </div>
-          <div class="fgr"><label>Profissional *</label><select id="ag-prf"></select></div>
-        </div>
-        <div class="fg fg2">
-          <div class="fgr"><label>Data *</label><input type="date" id="ag-dt" onchange="atualizarAgTotal()"></div>
-          <div class="fgr"><label>Horário *</label><input type="time" id="ag-hr" onchange="calcSeq();atualizarAgTotal()"></div>
-        </div>
-        <div class="fgr">
-          <label>📦 PACOTES (pode escolher mais de um)</label>
-          <input type="text" class="ac-inp" id="ag-pkg-search" placeholder="Buscar pacote..." autocomplete="off"
-            oninput="filtrarAcPkg()" onfocus="filtrarAcPkg()" style="margin-bottom:5px">
-          <select id="ag-pkg" onchange="aplicarPacoteAg()" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 10px;color:var(--text);font-size:13px;outline:none;width:100%">
-            <option value="">— Adicionar pacote —</option>
-          </select>
-          <div id="ag-pkg-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
-          <div id="ag-pkg-info" style="display:none;margin-top:6px;font-size:11px;color:var(--y-ink)"></div>
-        </div>
-        <div class="fgr">
-          <label>Serviços</label>
-          <div id="ag-svc-chips" style="display:flex;flex-wrap:wrap;gap:5px;min-height:28px;margin-bottom:6px"></div>
-          <div class="ac-wrap">
-            <input type="text" class="ac-inp" id="ag-svc-search" placeholder="Buscar e adicionar serviço..." autocomplete="off"
-              oninput="filtrarSvcsAg()" onfocus="filtrarSvcsAg()">
-            <div class="ac-dd" id="ag-svc-dd"></div>
+      <div class="stepper" id="nvag-stp"><div><span></span></div><div><span></span></div><div><span></span></div></div>
+      <div id="nvag-slot" class="note y" style="display:none;margin-bottom:12px"></div>
+      <!-- PASSO 1: cliente e profissional -->
+      <div class="nvag-p" data-p="0">
+        <div class="ac-wrap" id="ag-cli-wrap">
+          <div id="ag-cli-chip" style="display:none" class="ac-sel"><span data-ic="user"></span><span class="ac-sel-nm" id="ag-cli-nm">—</span><button type="button" class="ac-clr" onclick="clearAcCli()">Trocar</button></div>
+          <div class="lg-in" id="ag-cli-box"><span data-ic="search"></span><input type="text" id="ag-cli-search" placeholder="Buscar cliente por nome ou telefone" autocomplete="off" oninput="filtrarAcCli()" onfocus="filtrarAcCli()"></div>
+          <input type="hidden" id="ag-cli">
+          <div class="nsec" id="ag-cli-lst"><span class="lbl" id="ag-cli-lbl">Clientes recentes</span><div class="opts" id="ag-cli-dd" style="margin-top:8px"></div>
+            <button class="btn gh sm" style="margin-top:8px" onclick="nvCliNova()" id="nvcli-btn"><span data-ic="plus"></span>Cadastrar cliente nova</button>
+            <div class="pricebox on" id="nvcli-box" style="display:none"><div class="row" style="margin-bottom:12px"><span data-ic="user"></span><b style="flex:1">Cadastrar cliente nova</b></div>
+              <div class="fg fg2"><div class="fgr"><label for="nvcli-nm">Nome</label><input id="nvcli-nm" placeholder="Nome e sobrenome"></div><div class="fgr"><label for="nvcli-wp">WhatsApp</label><input id="nvcli-wp" inputmode="tel" placeholder="(11) 90000-0000"></div></div>
+              <p class="faint" style="font-size:13px;margin-top:10px">Depois de salvar, ela já fica escolhida neste agendamento.</p>
+              <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn gh sm" onclick="nvCliNova(false)">Cancelar</button><button class="btn gd sm" onclick="nvCliSalvar()"><span data-ic="check"></span>Salvar e usar</button></div></div>
           </div>
         </div>
-        <div id="ag-seq" style="display:none" class="info-box"></div>
-        <div id="ag-total-info" style="font-size:12px;color:var(--text2);margin-bottom:8px"></div>
-        <!-- VALOR PERSONALIZADO — combina de antemão sem precisar anotar -->
-        <div style="background:var(--bg3);border:1px dashed var(--gold3);border-radius:var(--r2);padding:10px 12px;margin-bottom:4px">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2);margin-bottom:6px">
-            <input type="checkbox" id="ag-custom-chk" style="accent-color:var(--gold)" onchange="toggleAgCustomVal()">
-            <span>💰 Combinar valor diferente do calculado (inclusive R$ 0,00 / cortesia)</span>
-          </label>
-          <div id="ag-custom-wrap" style="display:none">
-            <input type="number" id="ag-custom-val" placeholder="0.00" step="0.01" min="0" oninput="atualizarAgTotal()"
-              style="background:var(--inp);border:1px solid var(--gold3);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:14px;font-weight:700;outline:none;width:100%">
-            <div style="font-size:10px;color:var(--text3);margin-top:4px">Esse valor já fica salvo no agendamento — no faturamento ele vem pronto, sem precisar anotar em outro lugar.</div>
-          </div>
+        <div class="nsec"><span class="lbl">Profissional</span><div class="chips" id="nvag-prf" style="margin-top:8px"></div><select id="ag-prf" hidden></select></div>
+      </div>
+      <!-- PASSO 2: serviços e pacotes -->
+      <div class="nvag-p" data-p="1">
+        <div id="nvag-sel"></div>
+        <div class="pricebox" id="nvag-price">
+          <div class="li" style="border:0;padding:0"><div class="t"><b>Cobrar outro valor</b><small style="white-space:normal" id="nvag-price-sub">Para clientes com preço combinado, inclusive cortesia (R$ 0,00).</small></div>
+            <label class="sw"><input type="checkbox" id="ag-custom-chk" onchange="toggleAgCustomVal();nvAgRefresh()" aria-label="Cobrar outro valor"><span></span></label></div>
+          <div id="ag-custom-wrap" style="display:none;margin-top:12px"><div class="fgr"><label for="ag-custom-val">Valor combinado (R$)</label><input type="number" id="ag-custom-val" placeholder="0,00" step="0.01" min="0" inputmode="decimal" oninput="atualizarAgTotal()"></div>
+            <p class="faint" style="font-size:13px;margin-top:8px">Esse valor já fica salvo no agendamento. No faturamento ele vem pronto.</p></div>
         </div>
-        <div class="fgr"><label>Status</label>
-          <select id="ag-st"><option value="pendente">Pendente</option><option value="confirmado">Confirmado</option></select>
-        </div>
-        <div class="fgr"><label>Observações</label><textarea id="ag-ob" placeholder="Preferências, observações..."></textarea></div>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2)">
-          <input type="checkbox" id="ag-fc" style="accent-color:var(--gold)"> Forçar agendamento (ignorar conflitos)
-        </label>
+        <div id="ag-total-info" class="nvag-info"></div>
+        <div class="lg-in nsec"><span data-ic="search"></span><input type="text" id="nvag-q" placeholder="Buscar serviço ou pacote" autocomplete="off" oninput="nvAgLista()"></div>
+        <div class="nsec" id="nvag-lst"></div>
+        <div hidden><input id="ag-pkg-search"><select id="ag-pkg" onchange="aplicarPacoteAg()"><option value=""></option></select><div id="ag-pkg-chips"></div><div id="ag-pkg-info"></div><div id="ag-svc-chips"></div><input id="ag-svc-search"><div class="ac-dd" id="ag-svc-dd"></div></div>
+      </div>
+      <!-- PASSO 3: data e horário -->
+      <div class="nvag-p" data-p="2">
+        <span class="lbl">Dia</span><div class="days" id="nvag-dias" style="margin-top:8px"></div>
+        <span class="lbl" id="nvag-hlbl">Horários livres</span><div class="times" id="nvag-hrs" style="margin-top:8px"></div>
+        <div class="fg fg2 nsec"><div class="fgr"><label for="ag-dt">Outra data</label><input type="date" id="ag-dt" onchange="atualizarAgTotal();nvAgHorarios()"></div><div class="fgr"><label for="ag-hr">Outro horário</label><input type="time" id="ag-hr" onchange="calcSeq();atualizarAgTotal();nvAgHorarios()"></div></div>
+        <div id="ag-seq" style="display:none" class="info-box nsec"></div>
+        <div class="li nsec" style="border:0;padding:0"><div class="t"><b>Forçar encaixe</b><small style="white-space:normal">Permite marcar mesmo com outro horário no mesmo período.</small></div><label class="sw"><input type="checkbox" id="ag-fc" onchange="nvAgHorarios()" aria-label="Forçar encaixe"><span></span></label></div>
+        <div class="nsec"><span class="lbl">Status</span><div id="nvag-st" style="margin-top:8px"></div><select id="ag-st" hidden><option value="pendente">Agendado</option><option value="confirmado">Confirmado</option></select></div>
+        <div class="fgr nsec"><label for="ag-ob">Observações</label><textarea id="ag-ob" rows="2" placeholder="Algo que a profissional precisa saber"></textarea></div>
+        <div id="nvag-conf" class="note nsec" style="display:none;background:var(--warn-bg);color:var(--warn)"></div>
+        <div id="nvag-res" class="note y nsec"></div>
       </div>
     </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-ag')">Cancelar</button><button class="btn gd" onclick="salvarAg()">Salvar</button></div>
+    <div class="mf"><div class="nvag-tot"><small id="nvag-tot-s">0 itens</small><b id="nvag-tot-v" class="money">R$ 0,00</b></div><button class="btn ol" id="nvag-back" onclick="nvAgPasso(-1)">Voltar</button><button class="btn gd" id="nvag-next" onclick="nvAgPasso(1)">Continuar</button></div>
   </div>
 </div>
 
@@ -2145,8 +2183,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
   <div class="md conf-md">
     <div class="mb" style="text-align:center;padding:28px 20px">
       <div class="conf-ic" id="conf-ic">⚠️</div>
-      <div style="font-family:var(--f2);font-size:20px;color:var(--text);margin-bottom:6px" id="conf-t">CONFIRMAR</div>
-      <div style="font-size:13px;color:var(--text3)" id="conf-s">Esta ação não pode ser desfeita.</div>
+      <div class="conf-t" id="conf-t">Confirmar</div>
+      <div class="conf-s" id="conf-s">Esta ação não pode ser desfeita.</div>
     </div>
     <div class="mf" style="justify-content:center">
       <button class="btn gh" onclick="closeModal('m-conf')">Cancelar</button>
@@ -2530,11 +2568,12 @@ function atualizarTelas(){
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('open');atualizarTelas()}}));
 
 function confirm2(ico,title,sub,cb,btnTxt='CONFIRMAR',btnCls='rd'){
-  document.getElementById('conf-ic').textContent=ico;
-  document.getElementById('conf-t').textContent=title;
-  document.getElementById('conf-s').textContent=sub;
+  const ICM={'⚠️':'alert','❌':'x','🗑':'trash','🗑️':'trash','🔓':'lock','↩':'repeat','✅':'check','💰':'wallet','📱':'msg','🚪':'logout'};
+  const ie=document.getElementById('conf-ic'); ie.innerHTML=ic(ICM[ico]||'alert'); ie.className='conf-ic '+(btnCls==='rd'?'dz':ico==='✅'?'okk':'');
+  document.getElementById('conf-t').textContent=emFrase(String(title).replace(/^[^\wÀ-ÿ]+/,''));
+  document.getElementById('conf-s').textContent=String(sub).replace(/^[^\wÀ-ÿ(]+/,'');
   const btn=document.getElementById('conf-ok');
-  btn.textContent=btnTxt; btn.className=`btn ${btnCls}`;
+  btn.textContent=emFrase(btnTxt); btn.className=`btn ${btnCls==='rd'?'rd':btnCls||'gd'}`;
   btn.onclick=()=>{ closeModal('m-conf'); cb(); };
   openModal('m-conf');
 }
@@ -4049,25 +4088,26 @@ function atualizarAgTotal(){
   const chk=document.getElementById('ag-custom-chk');
   const raw=document.getElementById('ag-custom-val')?.value;
   const custom=chk?.checked && raw!=='' && raw!=null ? parseFloat(raw) : null;
-  let h=`💵 Valor calculado: <b>${Rf(base)}</b>`;
-  { const cid=document.getElementById('ag-cli')?.value; if(cid){ const ds=debitosCliente(cid, S.editAgId); if(ds.length) h=`<span style="color:var(--red);font-weight:700">⚠️ Cliente deve ${Rf(ds.reduce((t,a)=>t+gAgSaldo(a),0))} de comanda anterior</span><br>`+h; } }
-  const ss=agSessoesTxt(agFormObj()); if(ss.length) h+=`<br><span style="color:var(--y-ink)">📦 ${ss.map(relEsc).join(' · ')}</span>`;
+  let h=`Valor calculado: <b>${Rf(base)}</b>`;
+  { const cid=document.getElementById('ag-cli')?.value; if(cid){ const ds=debitosCliente(cid, S.editAgId); if(ds.length) h=`<span style="color:var(--red);font-weight:700">Cliente deve ${Rf(ds.reduce((t,a)=>t+gAgSaldo(a),0))} de comanda anterior</span><br>`+h; } }
+  const ss=agSessoesTxt(agFormObj()); if(ss.length) h+=`<br><span style="color:var(--y-ink)">${ss.map(relEsc).join(' · ')}</span>`;
   { const cid=document.getElementById('ag-cli')?.value; const pks=(S.agPkgs||[]);
     if(cid && pks.length && (S.agSvcs||[]).length){
       const atual=pks.map(pid=>{ const pk=D.pacotes.find(p=>p.id===pid); const set=new Set(((pk&&pk.svcs)||[]).map(String)); return pid+':'+(S.agSvcs||[]).map(String).filter(x=>set.has(x)).sort().join(','); }).sort().join('|');
       const salvo=cliPacotes(cid).filter(x=>pks.includes(x.pacote_id)).map(x=>x.pacote_id+':'+(x.svcs||[]).map(String).sort().join(',')).sort().join('|');
-      if(atual!==salvo && !agNivelAvisos(agFormObj()).length) h+=`<br><a href="#" onclick="guardarPacoteDaCliente();return false" style="color:var(--y-ink);font-weight:700">💾 Guardar como pacote da cliente</a> <span style="color:var(--text3)">(no próximo agendamento já entra sozinho)</span>`;
+      if(atual!==salvo && !agNivelAvisos(agFormObj()).length) h+=`<br><a href="#" onclick="guardarPacoteDaCliente();return false" style="color:var(--y-ink);font-weight:700">Guardar como pacote da cliente</a> <span style="color:var(--text3)">(no próximo agendamento já entra sozinho)</span>`;
     } }
-  const nv=agNivelAvisos(agFormObj()); if(nv.length) h+=`<br><span style="color:var(--red);font-weight:700">⚠️ ${nv.map(relEsc).join(' · ')} (passe para o nível acima ou cobre a área extra)</span>`;
+  const nv=agNivelAvisos(agFormObj()); if(nv.length) h+=`<br><span style="color:var(--red);font-weight:700">${nv.map(relEsc).join(' · ')} (passe para o nível acima ou cobre a área extra)</span>`;
   if(custom!==null && !isNaN(custom)){
     const d=Math.round((custom-base)*100)/100;
     h+=` · combinado: <b>${Rf(custom)}</b>`+(Math.abs(d)>0.01?` <span style="color:var(--red)">(${Rf(Math.abs(d))} a ${d<0?'menos':'mais'} que o calculado)</span>`:'');
   }
   el.innerHTML=h;
+  try{ nvAgRodape(); }catch(e){}
 }
 function abrirAg(data,hora,profId){
   S.editAgId=null;
-  document.getElementById('m-ag-t').textContent='NOVO AGENDAMENTO';
+  document.getElementById('m-ag-t').textContent='Novo agendamento';
   popCliSelect(); popProfsModal(); popPkgSelect([]);
   const pkgSel=document.getElementById('ag-pkg'); if(pkgSel)pkgSel.value='';
   const pkgSearch=document.getElementById('ag-pkg-search'); if(pkgSearch)pkgSearch.value='';
@@ -4085,7 +4125,7 @@ function abrirAg(data,hora,profId){
   const ps=document.getElementById('ag-prf');
   if(profId){ for(const o of ps.options) if(o.value===profId){o.selected=true;break} }
   else if(D.profs.length && !ps.value) ps.value=D.profs[0].id;
-  atualizarAgTotal(); openModal('m-ag');
+  S.nvSlot=!!(data&&hora); atualizarAgTotal(); openModal('m-ag'); nvAgIr(0);
 }
 // O seletor de status só tem Pendente/Confirmado. Para comandas pagas/em atendimento/canceladas,
 // acrescenta a opção do status atual — senão o select fica vazio e o salvar apagava o status.
@@ -4102,7 +4142,7 @@ function setAgStatusSel(st){
 function editAg(id){
   const ag=D.agendamentos.find(a=>a.id===id); if(!ag)return;
   S.editAgId=id;
-  document.getElementById('m-ag-t').textContent='EDITAR AGENDAMENTO';
+  document.getElementById('m-ag-t').textContent='Editar agendamento';
   popCliSelect(ag.cliente_id||ag.clienteId||''); popProfsModal(); popPkgSelect(agPkgIds(ag));
   document.getElementById('ag-dt').value=(ag.data||'').substring(0,10);
   document.getElementById('ag-hr').value=ag.hora;
@@ -4129,8 +4169,129 @@ function editAg(id){
   if(!ps.value && D.profs.length) ps.value=D.profs[0].id;
   S.agSvcs=[...(ag.svcs||[])]; renderAgSvcChips();
   document.getElementById('ag-svc-search').value=''; document.getElementById('ag-svc-dd').classList.remove('open');
-  calcSeq(); atualizarAgTotal(); openModal('m-ag');
+  S.nvSlot=false; calcSeq(); atualizarAgTotal(); openModal('m-ag'); nvAgIr(2);
 }
+// ============================================================
+// NOVO AGENDAMENTO EM 3 PASSOS (novo visual) — usa os mesmos campos e o mesmo salvarAg()
+// ============================================================
+const NVAG_PASSOS=['Cliente e profissional','Serviços','Data e horário'];
+function nvAgIr(n){
+  S.nvPasso=n; const md=document.querySelector('#m-ag .md');
+  md.querySelectorAll('.nvag-p').forEach(p=>p.style.display=+p.dataset.p===n?'':'none');
+  md.querySelectorAll('#nvag-stp>div').forEach((d,i)=>d.classList.toggle('on',i<=n));
+  document.getElementById('nvag-sub').textContent=`Passo ${n+1} de 3 · ${NVAG_PASSOS[n]}`;
+  document.getElementById('nvag-back').style.display=n?'':'none';
+  const nx=document.getElementById('nvag-next'); nx.innerHTML=n<2?`Continuar ${ic('arrowR')}`:`${ic('check')} ${S.editAgId?'Salvar':'Agendar'}`;
+  const sl=document.getElementById('nvag-slot');
+  if(S.nvSlot&&n<2){ sl.style.display='flex'; sl.innerHTML=`${ic('clock')}<span>Horário escolhido na agenda: <b>${fBR(document.getElementById('ag-dt').value).slice(0,5)} às ${document.getElementById('ag-hr').value} com ${relEsc(String(gPNm(document.getElementById('ag-prf').value)||'').split(' ')[0])}</b>.</span>`; } else sl.style.display='none';
+  if(n===0){ if(!document.getElementById('ag-cli').value) filtrarAcCli(); nvCliNova(false); }
+  nvAgRefresh(); md.querySelector('.mb').scrollTop=0;
+  if(n===0&&!document.getElementById('ag-cli').value&&matchMedia('(min-width:769px)').matches) setTimeout(()=>document.getElementById('ag-cli-search')?.focus(),60);
+}
+function nvAgPasso(d){
+  const n=S.nvPasso||0;
+  if(d>0&&n===0){ if(!document.getElementById('ag-cli').value){ toast('Escolha a cliente','w'); return; } if(!document.getElementById('ag-prf').value){ toast('Escolha a profissional','w'); return; } }
+  if(d>0&&n===1&&!(S.agSvcs||[]).length){ toast('Escolha pelo menos um serviço','w'); return; }
+  if(d>0&&n===2){ salvarAg(); return; }
+  nvAgIr(Math.max(0,Math.min(2,n+d)));
+}
+function nvAgDur(){ return (S.agSvcs||[]).reduce((t,id)=>t+(gSDur(id)||30),0); }
+const nvDurTxt=m=>m>=60?`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}`:`${m} min`;
+function nvAgTotal(){ const chk=document.getElementById('ag-custom-chk'), raw=document.getElementById('ag-custom-val')?.value; const base=agBaseForm(); const c=chk?.checked&&raw!==''&&raw!=null?parseFloat(raw):null; return {base, val:c!==null&&!isNaN(c)?c:base, combinado:c!==null&&!isNaN(c)&&Math.abs(c-base)>0.009}; }
+function nvAgRodape(){
+  const s=document.getElementById('nvag-tot-s'), v=document.getElementById('nvag-tot-v'); if(!s) return;
+  const t=nvAgTotal(), n=(S.agSvcs||[]).length, d=nvAgDur(), np=(S.agPkgs||[]).length;
+  s.textContent=`${n} ${n===1?'serviço':'serviços'}${np?' · '+np+' pacote'+(np>1?'s':''):''}${d?' · '+nvDurTxt(d):''}`;
+  v.innerHTML=t.combinado?`${Rf(t.val)} <s class="faint" style="font-size:13px;font-weight:600">${Rf(t.base)}</s>`:Rf(t.val);
+  const ps=document.getElementById('nvag-price-sub'); if(ps) ps.textContent=`Para clientes com preço combinado, inclusive cortesia. A tabela dá ${Rf(t.base)}.`;
+  document.getElementById('nvag-price')?.classList.toggle('on',!!document.getElementById('ag-custom-chk')?.checked);
+}
+function nvAgRefresh(){
+  if(!document.getElementById('m-ag')?.classList.contains('open')) return;
+  const n=S.nvPasso||0;
+  const pv=document.getElementById('ag-prf').value;
+  document.getElementById('nvag-prf').innerHTML=D.profs.filter(p=>p.ativo!==false).map(p=>`<button class="chip ${pv===p.id?'on':''}" onclick="nvAgPrf('${p.id}')">${nvAv(p.nome,'xs')}${relEsc(String(p.nome||'').split(' ')[0])}</button>`).join('');
+  if(n===1){ nvAgEscolhidos(); nvAgLista(); }
+  if(n===2) nvAgHorarios();
+  nvAgRodape(); icPreencher(document.getElementById('m-ag'));
+}
+function nvAgPrf(id){ document.getElementById('ag-prf').value=id; nvAgRefresh(); }
+function nvAgEscolhidos(){
+  const el=document.getElementById('nvag-sel'); if(!el) return;
+  const pks=(S.agPkgs||[]).map(id=>D.pacotes.find(x=>x.id===id)).filter(Boolean);
+  const sv=S.agSvcs||[];
+  if(!pks.length&&!sv.length){ el.innerHTML=`<div class="note">${ic('info')}<span>Toque nos serviços ou pacotes abaixo. Dá para escolher mais de um.</span></div>`; return; }
+  const ini=document.getElementById('ag-hr').value, d=nvAgDur(), fim=ini&&d?frMin(toMin(ini)+d):'';
+  el.innerHTML=`<div class="selbox"><div class="row" style="margin-bottom:6px"><b>Escolhidos</b><span class="tag">${sv.length+pks.length}</span><span class="sp"></span><small class="faint">${nvDurTxt(d)}${fim?` · ${ini} a ${fim}`:''}</small></div>
+    ${pks.map(pk=>`<div class="selrow"><span class="pkic sm">${ic('gift')}</span><div class="t"><b>Pacote ${relEsc(pk.nome)}</b><small>${(Number(pk.sessoes)||1)>1?pk.sessoes+' sessões · ':''}${(pk.svcs||[]).length} serviço(s)</small></div><span class="money">${Rf(pk.valor)}</span><button class="ib sm ghost" onclick="removerPacoteAg('${pk.id}')" aria-label="Tirar pacote ${relEsc(pk.nome)}">${ic('x')}</button></div>`).join('')}
+    ${sv.map((id,i)=>{ const s=D.servicos.find(x=>x.id===id); if(!s) return ''; const noPk=pks.some(pk=>(pk.svcs||[]).map(String).includes(String(id))); return `<div class="selrow"><span class="av sm" style="border-radius:10px;background:var(--surface);color:var(--ink-2)">${ic('scissors')}</span><div class="t"><b>${relEsc(s.nome)}</b><small>${nvDurTxt(s.duracao_min||s.dur||30)}${noPk?' · no pacote':''}</small></div><span class="money">${noPk?'—':Rf(s.valor)}</span><button class="ib sm ghost" onclick="remAgSvc(${i})" aria-label="Tirar ${relEsc(s.nome)}">${ic('x')}</button></div>`; }).join('')}</div>`;
+}
+const nvNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function nvAgLista(){
+  const el=document.getElementById('nvag-lst'); if(!el) return;
+  const q=nvNorm(document.getElementById('nvag-q')?.value||'');
+  const cnt={}; (S.agSvcs||[]).forEach(id=>cnt[id]=(cnt[id]||0)+1);
+  const sv=D.servicos.filter(s=>!q||nvNorm(s.nome+' '+normCat(s.categoria)).includes(q));
+  const pk=D.pacotes.filter(p=>!q||nvNorm(p.nome+' pacote '+(p.svcs||[]).map(gSNm).join(' ')).includes(q));
+  let h='';
+  if(sv.length){
+    const grupos={}; sv.forEach(s=>{ const c=normCat(s.categoria); const cm=(typeof CAT_META!=='undefined'&&CAT_META[c])||{lbl:s.categoria||'Outros'}; const gl=String(cm.lbl||'Outros').replace(/^[^\wÀ-ÿ]+/,'').trim()||'Outros'; (grupos[gl]=grupos[gl]||[]).push(s); });
+    h+=`<span class="lbl">Serviços</span>`+Object.entries(grupos).map(([g,l])=>`<div class="nvag-gr">${relEsc(g)}</div><div class="opts">${l.map(s=>{ const on=cnt[s.id]; return `<div class="opt ${on?'on':''}" role="button" tabindex="0" onclick="selAgSvc('${s.id}')"><span class="av sm" style="border-radius:12px;background:var(--surface-2);color:var(--ink-2)">${ic('scissors')}</span><div class="t"><b>${relEsc(s.nome)}</b><small>${nvDurTxt(s.duracao_min||s.dur||30)}</small></div><span class="money">${Rf(s.valor)}</span><span class="ck">${on?(on>1?on+'x':ic('check')):ic('plus')}</span></div>`; }).join('')}</div>`).join('');
+  }
+  if(pk.length) h+=`<span class="lbl" style="display:block;margin-top:16px">Pacotes</span><div class="opts" style="margin-top:8px">${pk.map(p=>{ const on=(S.agPkgs||[]).includes(p.id); return `<div class="opt pk ${on?'on':''}" role="checkbox" aria-checked="${on}" tabindex="0" onclick="nvAgPkg('${p.id}')"><span class="pkic">${ic('gift')}</span><div class="t"><b>${relEsc(p.nome)}</b><small>${relEsc((p.svcs||[]).map(gSNm).join(' + ')||'sem serviços')}${(Number(p.sessoes)||1)>1?' · '+p.sessoes+' sessões':''}</small></div><span class="money">${Rf(p.valor)}</span><span class="ck">${on?ic('check'):ic('plus')}</span></div>`; }).join('')}</div>`;
+  el.innerHTML=h||nvEmpty('search','Nada encontrado','Tente outro nome, como "escova" ou "laser".');
+}
+function nvAgPkg(pid){
+  if((S.agPkgs||[]).includes(pid)){ removerPacoteAg(pid); return; }
+  const inf=document.getElementById('ag-pkg-info'); if(inf){ inf.textContent=''; inf.style.color=''; }
+  const sel=document.getElementById('ag-pkg'); if(![...sel.options].some(o=>o.value===pid)) sel.add(new Option('',pid)); sel.value=pid; aplicarPacoteAg();
+  if(inf&&/red/.test(inf.style.color)&&inf.textContent) toast(inf.textContent.replace(/^[^\wÀ-ÿ]+/,''),'w');
+  nvAgRefresh();
+}
+function nvAgHorarios(){
+  const dtI=document.getElementById('ag-dt'), hrI=document.getElementById('ag-hr'), pid=document.getElementById('ag-prf').value;
+  const ds=dtI.value||TODAY; const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const b0=new Date((ds<TODAY?ds:TODAY)+'T12:00:00'); let dias='';
+  for(let k=0;k<10;k++){ const d=new Date(b0); d.setDate(b0.getDate()+k); const dd=dStr(d); dias+=`<button class="${dd===ds?'on':''}" onclick="nvAgDia('${dd}')"><small>${DS[d.getDay()]}</small><b>${d.getDate()}</b></button>`; }
+  document.getElementById('nvag-dias').innerHTML=dias;
+  const need=Math.max(nvAgDur(),30); const ab=toMin((D.cfg&&D.cfg.abertura)||'08:00'), fe=toMin((D.cfg&&D.cfg.fechamento)||'19:00');
+  const agora=(()=>{const n=new Date();return n.getHours()*60+n.getMinutes();})();
+  const ags=D.agendamentos.filter(a=>a.id!==S.editAgId&&(a.profissional_id||a.profId)===pid&&(a.data||'').substring(0,10)===ds&&!isCanc(a));
+  const bls=D.bloqueios.filter(b=>(b.profissional_id||b.profId)===pid&&(b.data||'').substring(0,10)===ds);
+  const livre=t=>t+need<=fe && !(ds===TODAY&&t<agora) && !ags.some(a=>{const s0=toMin(a.hora),e0=s0+(a.duracao_total||a.durTotal||30);return s0<t+need&&e0>t;}) && !bls.some(b=>b.tipo==='dia'||(toMin(b.inicio||'00:00')<t+need&&toMin(b.fim||'23:59')>t));
+  const lst=[]; if(ds>=TODAY) for(let t=ab;t<fe;t+=30) if(livre(t)) lst.push(frMin(t));
+  const hv=hrI.value; if(hv&&!lst.includes(hv)) { lst.push(hv); lst.sort(); }
+  document.getElementById('nvag-hlbl').textContent=`Horários livres de ${String(gPNm(pid)||'').split(' ')[0]||'—'}${need>30?` (para ${nvDurTxt(need)})`:''}`;
+  document.getElementById('nvag-hrs').innerHTML=lst.length?lst.map(h=>`<button class="${hv===h?'on':''}" onclick="nvAgHora('${h}')">${h}</button>`).join(''):'<span class="faint">Sem horários livres neste dia. Escolha outro dia ou digite um horário.</span>';
+  const st=document.getElementById('ag-st');
+  document.getElementById('nvag-st').innerHTML=`<div class="nvseg">${[...st.options].map(o=>`<button class="${st.value===o.value?'on':''}" onclick="nvAgSt('${o.value}')">${relEsc(o.textContent.replace(/^[^\wÀ-ÿ]+/,''))}</button>`).join('')}</div>`;
+  const t=toMin(hv||'00:00'); const conf=hv&&!document.getElementById('ag-fc').checked&&!livre(t)&&ds>=TODAY;
+  const cf=document.getElementById('nvag-conf'); cf.style.display=conf?'flex':'none';
+  if(conf) cf.innerHTML=`${ic('alert')}<span>Com ${nvDurTxt(need)} de serviço, esse horário passa por cima de outro compromisso ou do fechamento. Escolha outro horário ou ligue Forçar encaixe.</span>`;
+  const cli=gCNm(document.getElementById('ag-cli').value)||'—', tt=nvAgTotal();
+  const fim=hv?frMin(t+nvAgDur()):'';
+  document.getElementById('nvag-res').innerHTML=`${ic('cal')}<span><b>${relEsc(cli)}</b>, ${fBR(ds).slice(0,5)} às ${hv||'—'}${fim?' até '+fim:''} com ${relEsc(String(gPNm(pid)||'').split(' ')[0])}. ${relEsc((S.agSvcs||[]).map(gSNm).join(', ')||'Sem serviço')}.${tt.combinado?` Valor combinado: <b>${Rf(tt.val)}</b> (tabela ${Rf(tt.base)}).`:''}</span>`;
+  calcSeq();
+}
+function nvAgDia(ds){ document.getElementById('ag-dt').value=ds; atualizarAgTotal(); nvAgHorarios(); }
+function nvAgHora(h){ document.getElementById('ag-hr').value=h; calcSeq(); atualizarAgTotal(); nvAgHorarios(); }
+function nvAgSt(v){ document.getElementById('ag-st').value=v; nvAgHorarios(); }
+function nvCliNova(abrir=true){
+  const bx=document.getElementById('nvcli-box'), bt=document.getElementById('nvcli-btn'); if(!bx) return;
+  bx.style.display=abrir?'':'none'; bt.style.display=abrir?'none':'';
+  if(abrir){ const q=document.getElementById('ag-cli-search').value.trim(); const nm=document.getElementById('nvcli-nm'), wp=document.getElementById('nvcli-wp');
+    nm.value=/[a-zà-ÿ]/i.test(q)?q:''; wp.value=/^\d/.test(q)?q:''; setTimeout(()=>(nm.value?wp:nm).focus(),50); }
+}
+async function nvCliSalvar(){
+  const nm=document.getElementById('nvcli-nm').value.trim(), wp=document.getElementById('nvcli-wp').value.trim();
+  if(!nm||!wp){ toast('Preencha o nome e o WhatsApp','e'); return; }
+  showLoad('Salvando...');
+  const {data,error}=await sb.from('clientes').insert({nome:nm, whatsapp:wp, observacoes:''}).select().single();
+  if(error){ hideLoad(); toast(/duplicate|unique/i.test(error.message)?'Esse WhatsApp já está cadastrado':'Não consegui cadastrar: '+error.message,'e'); return; }
+  await reloadSection('clientes'); hideLoad();
+  nvCliNova(false); selAcCli(data.id); toast(`${nm} cadastrada e escolhida`);
+}
+
 // ── Chips de serviço no modal de agendamento ─────────────────
 function filtrarSvcsAg(){
   const q=(document.getElementById('ag-svc-search')?.value||'').toLowerCase().trim();
@@ -4191,6 +4352,7 @@ function renderAgSvcChips(){
     </span>`;
   }).join('');
   atualizarAgTotal();
+  try{ nvAgRefresh(); }catch(e){}
 }
 function addAgSvc(presel){ if(presel) selAgSvc(presel); }
 function calcSeq(){
@@ -4252,7 +4414,7 @@ async function salvarAg(confirmado){
       const nome=pacote_ids.length?('pacote '+pacote_ids.map(id=>(D.pacotes.find(x=>x.id===id)||{}).nome).filter(Boolean).join(' + ')):'serviços';
       const el=document.getElementById('conf-s'); if(el) el.style.whiteSpace='pre-line';
       confirm2('⚠️','VALOR DIFERENTE DO CALCULADO',
-        `${nome[0].toUpperCase()+nome.slice(1)}: ${Rf(baseNova)}\nVocê combinou: ${Rf(vc)} (${Rf(Math.abs(dif))} a ${dif<0?'menos':'mais'})\n\nDeseja prosseguir com ${Rf(vc)}?\n(Para usar o valor calculado, volte e desmarque "Combinar valor diferente".)`,
+        `${nome[0].toUpperCase()+nome.slice(1)}: ${Rf(baseNova)}\nVocê combinou: ${Rf(vc)} (${Rf(Math.abs(dif))} a ${dif<0?'menos':'mais'})\n\nDeseja prosseguir com ${Rf(vc)}?\n(Para usar o valor calculado, volte e desligue "Cobrar outro valor".)`,
         ()=>salvarAg(true),'SIM, PROSSEGUIR','gr');
       return;
     }
@@ -7528,15 +7690,19 @@ function popCliSelect(preId){
   document.getElementById('ag-cli-search').style.display='';
   document.getElementById('ag-cli-search').value='';
   document.getElementById('ag-cli-dd').classList.remove('open');
+  const bx=document.getElementById('ag-cli-box'); if(bx) bx.style.display=''; const ls=document.getElementById('ag-cli-lst'); if(ls) ls.style.display='';
   if(preId) _setAcCli(preId);
 }
 function filtrarAcCli(){
   const q=(document.getElementById('ag-cli-search').value||'').toLowerCase().trim();
-  const lst= q ? D.clientes.filter(c=>c.nome.toLowerCase().includes(q)||(c.whatsapp||'').includes(q)) : D.clientes.slice(0,30);
-  const dd=document.getElementById('ag-cli-dd');
-  if(!lst.length){ dd.innerHTML='<div class="ac-it" style="color:var(--text3)">Nenhum cliente encontrado</div>'; dd.classList.add('open'); return; }
-  dd.innerHTML=lst.map(c=>`<div class="ac-it" onclick="selAcCli('${c.id}')"><strong>${c.nome}</strong>${c.whatsapp?`<span style="color:var(--text3);font-size:11px;margin-left:6px">${c.whatsapp}</span>`:''}</div>`).join('');
-  dd.classList.add('open');
+  const qd=q.replace(/\D/g,''); const soNum=qd&&!/[a-zà-ÿ]/.test(q);
+  let lst;
+  if(q) lst=D.clientes.filter(c=>soNum?(c.whatsapp||'').replace(/\D/g,'').includes(qd):nvNorm(c.nome).includes(nvNorm(q))).slice(0,8);
+  else { const ult={}; D.agendamentos.forEach(a=>{ const id=cliId(a); const d=(a.data||'')+(a.hora||''); if(id&&(!ult[id]||d>ult[id])) ult[id]=d; }); lst=D.clientes.slice().sort((a,b)=>(ult[b.id]||'').localeCompare(ult[a.id]||'')).slice(0,5); }
+  const dd=document.getElementById('ag-cli-dd'); const lbl=document.getElementById('ag-cli-lbl'); if(lbl) lbl.textContent=q?'Resultado':'Clientes recentes';
+  const sel=document.getElementById('ag-cli').value;
+  if(!lst.length){ dd.innerHTML=`<div class="note">${ic('user')}<span style="flex:1">Nenhuma cliente com esse nome.</span><button class="btn ol sm" onclick="nvCliNova()">${ic('plus')}Cadastrar</button></div>`; return; }
+  dd.innerHTML=lst.map(c=>`<div class="opt ${sel===c.id?'on':''}" role="radio" aria-checked="${sel===c.id}" tabindex="0" onclick="selAcCli('${c.id}')">${nvAv(c.nome,'sm')}<div class="t"><b>${relEsc(c.nome)}</b><small>${relEsc(c.whatsapp||'sem telefone')}</small></div><span class="ck">${ic('check')}</span></div>`).join('');
 }
 function selAcCli(id){
   _setAcCli(id);
@@ -7626,15 +7792,18 @@ function _setAcCli(id){
   document.getElementById('ag-cli-chip').style.display='flex';
   document.getElementById('ag-cli-search').style.display='none';
   document.getElementById('ag-cli-dd').classList.remove('open');
+  const bx=document.getElementById('ag-cli-box'); if(bx) bx.style.display='none'; const ls=document.getElementById('ag-cli-lst'); if(ls) ls.style.display='none';
   try{ aplicarPacoteDaCliente(id); }catch(e){ console.warn(e); }
   try{ atualizarAgTotal(); }catch(e){}
+  try{ nvAgRefresh(); }catch(e){}
 }
 function clearAcCli(){
   document.getElementById('ag-cli').value='';
   document.getElementById('ag-cli-chip').style.display='none';
   document.getElementById('ag-cli-search').style.display='';
   document.getElementById('ag-cli-search').value='';
-  document.getElementById('ag-cli-search').focus();
+  const bx=document.getElementById('ag-cli-box'); if(bx) bx.style.display=''; const ls=document.getElementById('ag-cli-lst'); if(ls) ls.style.display='';
+  filtrarAcCli(); document.getElementById('ag-cli-search').focus();
 }
 document.addEventListener('click',e=>{
   if(!e.target.closest('#ag-cli-wrap')) document.getElementById('ag-cli-dd')?.classList.remove('open');
