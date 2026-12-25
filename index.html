@@ -179,6 +179,14 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
 .ag-sl{border-bottom:1px solid var(--bc);border-right:var(--brd);min-height:42px;position:relative;cursor:pointer;transition:background .1s}
 .ag-sl:hover{background:rgba(255,215,0,.04)}
 .ag-sl.bl{background:repeating-linear-gradient(45deg,var(--bg3),var(--bg3) 5px,var(--bg2) 5px,var(--bg2) 10px);cursor:pointer}
+.est-g{margin-bottom:18px}.est-gh{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-family:var(--f2);font-size:18px;letter-spacing:.5px}
+.est-gh small{font-family:var(--f);font-size:12px;color:var(--text3);letter-spacing:0}
+.est-it{display:flex;gap:10px;align-items:center;background:var(--card);border:var(--brd);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.est-it.alerta{border-color:var(--gold3)}.est-inf{flex:1;min-width:0}
+.est-nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.est-sb{font-size:12px;color:var(--text2);margin-top:2px}.est-pv{font-size:11px;color:var(--text3);margin-top:2px}
+.est-ac{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){.est-it{flex-wrap:wrap}.est-ac{width:100%;justify-content:flex-start}}
 .ag-sl.bl:hover{outline:1px dashed var(--text3);outline-offset:-2px}
 .bl-lbl{position:absolute;inset:2px 4px auto 4px;font-size:10px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .ag-ap{position:absolute;left:2px;right:2px;border-radius:5px;padding:4px 7px;font-size:11px;overflow:hidden;cursor:pointer;z-index:2;border-left:3px solid;transition:filter .15s}
@@ -805,6 +813,7 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
       <button class="ni" id="n-cmd" onclick="goTo('comandas',this)"><span class="ni-ic">🧾</span>Comandas</button>
       <button class="ni" id="n-cx" onclick="goTo('caixa',this)"><span class="ni-ic">💰</span>Fluxo de Caixa</button>
       <button class="ni" id="n-dp" onclick="goTo('despesas',this)"><span class="ni-ic">💸</span>Despesas</button>
+      <button class="ni" id="n-est" onclick="goTo('estoque',this)"><span class="ni-ic">🛒</span>Estoque<span class="ni-bdg" id="est-badge" style="display:none">0</span></button>
       <div class="nav-s">GESTÃO</div>
       <button class="ni" onclick="goTo('servicos',this)"><span class="ni-ic">✂️</span>Serviços</button>
       <button class="ni" onclick="goTo('pacotes',this)"><span class="ni-ic">📦</span>Pacotes</button>
@@ -944,6 +953,13 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
         <div class="tw" id="dp-tw"><div class="th2"><span class="th2-t">DESPESAS</span></div>
           <table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>VALOR</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="tb-dp"></tbody></table>
         </div>
+      </div>
+
+      <!-- ESTOQUE / LISTA DE COMPRAS -->
+      <div id="sec-estoque" class="sec">
+        <button class="btn gd sec-add" onclick="abrirEst(null)">+ NOVO ITEM</button>
+        <div class="sh" style="margin-bottom:12px"><input id="est-busca" class="si" placeholder="🔍 Buscar item..." oninput="renderEst()" style="flex:1;max-width:320px"></div>
+        <div id="est-corpo"></div>
       </div>
 
       <!-- SERVIÇOS -->
@@ -1475,6 +1491,25 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
 </div>
 
 <!-- BLOQUEIO -->
+<div class="ov" id="m-est">
+  <div class="md">
+    <div class="mh"><div class="mt" id="est-t">NOVO ITEM</div><button class="xb" onclick="closeModal('m-est')">×</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgr"><label>NOME DO ITEM</label><input id="est-nm" placeholder="Ex.: Luva descartável M (caixa)"></div>
+        <div class="fgr"><label>LINK PARA COMPRA <span style="font-weight:400;color:var(--text3)">(opcional)</span></label><input id="est-lk" type="url" inputmode="url" placeholder="https://..."></div>
+        <div class="fg fg2">
+          <div class="fgr"><label>VALOR (1 UNIDADE)</label><input id="est-vl" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00"></div>
+          <div class="fgr"><label>QUANTIDADE</label><input id="est-qt" type="number" step="1" min="1" inputmode="numeric" value="1"></div>
+        </div>
+        <div class="fgr"><label>AVISAR QUANTOS DIAS ANTES DE ACABAR</label><input id="est-av" type="number" min="0" max="60" value="3"></div>
+        <label id="est-ja-box" style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="est-ja"> Já comprei hoje (não colocar na lista agora)</label>
+        <div id="est-hist"></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn rd" id="est-del" style="display:none;margin-right:auto" onclick="excluirEst(S.estId)">Excluir</button><button class="btn gh" onclick="closeModal('m-est')">Cancelar</button><button class="btn gd" onclick="salvarEst()">SALVAR</button></div>
+  </div>
+</div>
 <div class="ov" id="m-block">
   <div class="md">
     <div class="mh"><div class="mt" id="bl-t">BLOQUEAR HORÁRIO</div><button class="xb" onclick="closeModal('m-block')">×</button></div>
@@ -2004,7 +2039,7 @@ function atualizarTelas(){
       if(!S.user) return;
       const ativa=document.querySelector('.sec.active'); if(!ativa) return;
       const sec=ativa.id.replace('sec-','');
-      const rend={dashboard:renderDash,agenda:renderAgenda,clientes:renderClientes,comandas:renderComandas,caixa:renderCaixa,despesas:renderDesp,servicos:renderSvc,pacotes:renderPkg,relatorios:renderRel};
+      const rend={dashboard:renderDash,agenda:renderAgenda,clientes:renderClientes,comandas:renderComandas,caixa:renderCaixa,despesas:renderDesp,estoque:renderEst,servicos:renderSvc,pacotes:renderPkg,relatorios:renderRel};
       if(rend[sec]) rend[sec]();
     }catch(e){ console.warn('atualizarTelas',e); }
   },60);
@@ -2102,6 +2137,7 @@ async function carregarSecao(sec){
     despesas:  ()=>sb.from('despesas').select('*').order('data',{ascending:false}),
     caixa:     ()=>sb.from('caixa').select('*').order('data',{ascending:false}),
     cfg:       ()=>sb.from('configuracoes').select('*').limit(1).single(),
+    estoque:   ()=>sb.from('estoque').select('*').order('nome'),
     // sem a coluna pdf_gov (o PDF do gov.br é pesado — só baixa quando clicar). Se o termos-govbr.sql ainda não rodou, cai no '*'
     termos:    async()=>{ const q=c=>sb.from('termos').select(c).order('criado_em',{ascending:false}); let r=await q(TERMO_COLS+',sessoes'); if(r.error) r=await q(TERMO_COLS); return r.error?q('*'):r; },
   };
@@ -2109,6 +2145,7 @@ async function carregarSecao(sec){
   const {data,error}=await loaders[sec]();
   if(error) return; // mantém o que já tinha se a busca falhar
   if(sec==='termos'){ termosAvisarNovos(data||[]); D.termos=data||[]; return; }
+  if(sec==='estoque'){ D.estoque=data||[]; estoqueVerificar(); return; }
   if(sec==='agendamentos'){
     D.agendamentos=(data||[]).map(a=>({...a,svcs:(a.agendamento_servicos||[]).map(x=>x.servico_id),hora:a.hora?.substring(0,5)||'00:00'}));
   } else if(sec==='pacotes'){
@@ -2322,12 +2359,12 @@ async function entrarSalao(m){
   { const ue=document.getElementById('u-em'); if(ue){ ue.textContent=S.email||''; ue.title=S.email||''; } }
   try{ sessionStorage.setItem('ns_ok','1'); }catch(e){}
   inatIniciar(); toast('Entrou como '+(S.email||'')+' · '+(S.salaoNome||''));
-  ['n-cfg','n-rel','n-cx','n-dp','n-msg'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=user.role==='prof'?'none':''});
+  ['n-cfg','n-rel','n-cx','n-dp','n-msg','n-est'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=user.role==='prof'?'none':''});
   bnPerfil();
   if(window.innerWidth<768) document.getElementById('mob-b').style.display='flex';
   goTo('dashboard', document.querySelector('.ni.active'));
   iniciarRelatorioDiario();
-  if(user.role==='admin'){ msgStart(); serieGerar(); }
+  if(user.role==='admin'){ msgStart(); serieGerar(); carregarSecao('estoque').catch(()=>{}); }
   if(!window.__waCh){
     window.__waCh=sb.channel('wa-updates')
     .on('postgres_changes',{event:'UPDATE',schema:'public',table:'agendamentos'},payload=>{
@@ -2361,8 +2398,8 @@ async function entrarSalao(m){
 // Sincroniza com mudanças feitas em OUTRO celular/computador.
 // Tabela do banco → parte dos dados na memória
 const TAB_SEC={termos:'termos',agendamentos:'agendamentos',agendamento_servicos:'agendamentos',caixa:'caixa',clientes:'clientes',historico_cliente:'historico',
-  despesas:'despesas',servicos:'servicos',pacotes:'pacotes',pacote_servicos:'pacotes',profissionais:'profs',bloqueios:'bloqueios',configuracoes:'cfg'};
-const SINC_TUDO=['agendamentos','caixa','clientes','historico','despesas','servicos','pacotes','profs','bloqueios','cfg','termos'];
+  despesas:'despesas',servicos:'servicos',pacotes:'pacotes',pacote_servicos:'pacotes',profissionais:'profs',bloqueios:'bloqueios',configuracoes:'cfg',estoque:'estoque'};
+const SINC_TUDO=['agendamentos','caixa','clientes','historico','despesas','servicos','pacotes','profs','bloqueios','cfg','termos','estoque'];
 let _sincT=null, _sincRodando=false, _sincPend=new Set();
 function sincOutroAparelho(secs){
   (secs||['agendamentos','caixa']).forEach(x=>_sincPend.add(x));
@@ -2541,7 +2578,7 @@ function doLogout(){
 // ============================================================
 // NAV
 // ============================================================
-const PGT={dashboard:'DASHBOARD',agenda:'AGENDA INTELIGENTE',clientes:'CLIENTES',comandas:'COMANDAS',caixa:'FLUXO DE CAIXA',despesas:'DESPESAS',servicos:'SERVIÇOS',pacotes:'PACOTES',relatorios:'RELATÓRIOS',mensagens:'MENSAGENS',config:'CONFIGURAÇÕES'};
+const PGT={dashboard:'DASHBOARD',agenda:'AGENDA INTELIGENTE',clientes:'CLIENTES',comandas:'COMANDAS',caixa:'FLUXO DE CAIXA',despesas:'DESPESAS',estoque:'ESTOQUE',servicos:'SERVIÇOS',pacotes:'PACOTES',relatorios:'RELATÓRIOS',mensagens:'MENSAGENS',config:'CONFIGURAÇÕES'};
 const FLT_SECS=['dashboard','caixa','despesas','relatorios'];
 
 function goTo(sec,el){
@@ -2553,7 +2590,7 @@ function goTo(sec,el){
   document.getElementById('fbar').style.display=FLT_SECS.includes(sec)?'flex':'none';
   setTbAct(sec); bnMarcar(sec);
   try{document.getElementById('ct').scrollTop=0;}catch(e){}
-  const rend={dashboard:renderDash,agenda:renderAgenda,clientes:renderClientes,comandas:renderComandas,caixa:renderCaixa,despesas:renderDesp,servicos:renderSvc,pacotes:renderPkg,relatorios:renderRel,mensagens:renderMsgs,config:renderConfig};
+  const rend={dashboard:renderDash,agenda:renderAgenda,clientes:renderClientes,comandas:renderComandas,caixa:renderCaixa,despesas:renderDesp,estoque:renderEst,servicos:renderSvc,pacotes:renderPkg,relatorios:renderRel,mensagens:renderMsgs,config:renderConfig};
   if(rend[sec]) rend[sec]();
   if(window.innerWidth<768) document.getElementById('sb').classList.remove('mo');
 }
@@ -2567,6 +2604,7 @@ function setTbAct(sec){
     servicos:  ['+ SERVIÇO',     ()=>abrirSvc(null)],
     pacotes:   ['+ PACOTE',      ()=>abrirPkg(null)],
     despesas:  ['+ DESPESA',     ()=>abrirDp(null)],
+    estoque:   ['+ ITEM',        ()=>abrirEst(null)],
     comandas:  ['+ AGENDAMENTO', ()=>abrirAg()],
   };
   if(m[sec]){ btn.textContent=m[sec][0]; btn.onclick=m[sec][1]; btn.style.display='flex'; }
@@ -5714,6 +5752,123 @@ async function salvarPrf(){
   await reloadSection('profs'); hideLoad(); closeModal('m-prf'); renderConfig(); popProfs();
 }
 function delProf(id){ confirm2('👤','EXCLUIR PROFISSIONAL','Esta ação não pode ser desfeita.',async()=>{ showLoad(); await sb.from('profissionais').update({ativo:false}).eq('id',id); await reloadSection('profs'); hideLoad(); renderConfig(); popProfs(); toast('Excluído','w'); }); }
+
+
+// ============================================================
+// ESTOQUE / LISTA DE COMPRAS — aprende quanto cada item dura
+// ============================================================
+const estDias=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const estSomaDias=(d,n)=>{ const x=new Date(d+'T12:00:00'); x.setDate(x.getDate()+Math.round(n)); return dStr(x); };
+const estCompras=it=>(Array.isArray(it.compras)?it.compras:[]).filter(c=>c&&c.data).slice().sort((a,b)=>a.data.localeCompare(b.data));
+// Quanto dura: média (últimas 3 vezes) dos dias entre uma compra e a seguinte, por unidade comprada.
+function estPrevisao(it){
+  const c=estCompras(it); if(!c.length) return null;
+  const ult=c[c.length-1];
+  const porUn=[]; for(let i=1;i<c.length;i++){ const d=estDias(c[i-1].data,c[i].data); if(d>0) porUn.push(d/Math.max(1,Number(c[i-1].qtd)||1)); }
+  if(!porUn.length) return {ult, aprendendo:true};
+  const l=porUn.slice(-3), dpu=l.reduce((t,x)=>t+x,0)/l.length;
+  const dura=dpu*Math.max(1,Number(ult.qtd)||1);
+  const acaba=estSomaDias(ult.data,dura);
+  return {ult, dura:Math.round(dura), acaba, faltam:estDias(dStr(new Date()),acaba), vezes:c.length};
+}
+const estEsc=t=>relEsc(t);
+// Põe na lista sozinho quando está para acabar (uma vez por previsão) e avisa
+let _estAvisados=new Set();
+async function estoqueVerificar(){
+  const hoje=dStr(new Date()), avisar=[];
+  for(const it of (D.estoque||[])){
+    const pv=estPrevisao(it); if(!pv||!pv.acaba||it.na_lista) continue;
+    const av=Number.isFinite(Number(it.aviso_dias))?Number(it.aviso_dias):3;
+    if(pv.faltam<=av && it.auto_em!==pv.acaba && S.user?.role==='admin'){
+      const r=await sb.from('estoque').update({na_lista:true,auto_em:pv.acaba}).eq('id',it.id);
+      if(!r.error){ it.na_lista=true; it.auto_em=pv.acaba; avisar.push({it,pv}); }
+    }
+  }
+  avisar.filter(x=>!_estAvisados.has(x.it.id)).forEach(({it,pv})=>{ _estAvisados.add(it.id);
+    toast(`🛒 ${it.nome} ${pv.faltam<0?'já deve ter acabado':pv.faltam===0?'deve acabar hoje':'deve acabar em '+pv.faltam+' dia(s)'} — coloquei na lista de compras`,'w'); });
+  estBadge();
+  if(document.getElementById('sec-estoque')?.classList.contains('active')) renderEst();
+}
+function estBadge(){ const n=(D.estoque||[]).filter(i=>i.na_lista).length; const b=document.getElementById('est-badge'); if(b){ b.textContent=n; b.style.display=n?'':'none'; } }
+function estLinha(it){
+  const pv=estPrevisao(it), q=Number(it.quantidade)||1, v=Number(it.valor)||0;
+  let prev='';
+  if(!pv) prev='Ainda não comprado';
+  else if(pv.aprendendo) prev=`Comprado em ${fBR(pv.ult.data)} · 🧠 aprendendo: quando comprar de novo eu calculo quanto dura`;
+  else prev=`Dura ~${pv.dura} dia(s) · comprado em ${fBR(pv.ult.data)} · ${pv.faltam<0?'<b style="color:var(--red)">deve ter acabado em '+fBR(pv.acaba)+'</b>':pv.faltam<=((Number(it.aviso_dias)||3))?'<b style="color:var(--gold)">acaba por volta de '+fBR(pv.acaba)+'</b>':'acaba por volta de '+fBR(pv.acaba)}`;
+  const alerta=pv&&!pv.aprendendo&&pv.faltam<=((Number(it.aviso_dias)||3));
+  const link=it.link?`<a class="btn ol xs" href="${estEsc(/^https?:\/\//i.test(it.link)?it.link:'https://'+it.link)}" target="_blank" rel="noopener">🔗 Comprar</a>`:'';
+  const acao=it.na_lista?`<button class="btn gr xs" onclick="estComprei('${it.id}')">✓ Comprei</button>`:`<button class="btn gh xs" onclick="estPorLista('${it.id}',true)">🛒 Pôr na lista</button>`;
+  return `<div class="est-it${alerta?' alerta':''}"><div class="est-inf"><div class="est-nm">${estEsc(it.nome)}</div>
+    <div class="est-sb">${q} × ${Rf(v)}${q!==1?' = <b>'+Rf(q*v)+'</b>':''}</div><div class="est-pv">${prev}</div></div>
+    <div class="est-ac">${link}${acao}${it.na_lista?`<button class="btn gh xs" title="Tirar da lista sem comprar" onclick="estPorLista('${it.id}',false)">Tirar</button>`:''}<button class="btn gh xs" title="Editar" onclick="abrirEst('${it.id}')">✏️</button><button class="btn gh xs" title="Excluir" onclick="excluirEst('${it.id}')">🗑</button></div></div>`;
+}
+function renderEst(){
+  const el=document.getElementById('est-corpo'); if(!el) return; estBadge();
+  const q=(document.getElementById('est-busca')?.value||'').toLowerCase().trim();
+  const l=(D.estoque||[]).filter(i=>!q||String(i.nome||'').toLowerCase().includes(q));
+  if(!(D.estoque||[]).length){ el.innerHTML=`<div class="empty"><div class="empty-ic">🛒</div><div class="empty-t">Nenhum item ainda</div><div class="empty-s">Cadastre o que você compra para o salão. Quando marcar “Comprei” de novo, eu aprendo quanto tempo dura e coloco na lista antes de acabar.</div></div>`; return; }
+  const lista=l.filter(i=>i.na_lista).sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
+  const ord=i=>{ const p=estPrevisao(i); return p&&p.acaba?p.acaba:'9999'; };
+  const est=l.filter(i=>!i.na_lista).sort((a,b)=>ord(a).localeCompare(ord(b))||String(a.nome).localeCompare(String(b.nome)));
+  const tot=lista.reduce((t,i)=>t+(Number(i.quantidade)||1)*(Number(i.valor)||0),0);
+  el.innerHTML=`<div class="est-g"><div class="est-gh">🛒 PARA COMPRAR <small>${lista.length} item(ns) · total ${Rf(tot)}</small></div>${lista.map(estLinha).join('')||'<div style="font-size:13px;color:var(--text3);padding:6px 2px">Nada para comprar agora ✓</div>'}</div>
+    <div class="est-g"><div class="est-gh">📦 EM ESTOQUE <small>${est.length} item(ns)</small></div>${est.map(estLinha).join('')||'<div style="font-size:13px;color:var(--text3);padding:6px 2px">—</div>'}</div>`;
+}
+function abrirEst(id){
+  const it=id?(D.estoque||[]).find(x=>String(x.id)===String(id)):null; S.estId=it?it.id:null;
+  const $=k=>document.getElementById(k);
+  $('est-t').textContent=it?'EDITAR ITEM':'NOVO ITEM';
+  $('est-nm').value=it?it.nome||'':''; $('est-lk').value=it?it.link||'':'';
+  $('est-vl').value=it&&Number(it.valor)?Number(it.valor):''; $('est-qt').value=it?(Number(it.quantidade)||1):1;
+  $('est-av').value=it&&Number.isFinite(Number(it.aviso_dias))?Number(it.aviso_dias):3;
+  $('est-ja').checked=false; $('est-ja-box').style.display=it?'none':'flex'; $('est-del').style.display=it?'':'none';
+  S.estCompras=it?estCompras(it).map(c=>({...c})):[];
+  estHistRender(); openModal('m-est'); setTimeout(()=>$('est-nm').focus(),50);
+}
+function estHistRender(){
+  const el=document.getElementById('est-hist'); if(!el) return;
+  if(!S.estId){ el.innerHTML=''; return; }
+  const c=S.estCompras||[];
+  el.innerHTML=`<div style="font-size:11px;font-weight:700;color:var(--text3);margin:6px 0 4px">COMPRAS (${c.length}) — pode corrigir a data ou apagar uma compra errada</div>`
+    +(c.length?`<div class="campo-mini">`+c.map((x,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><input type="date" value="${x.data}" onchange="S.estCompras[${i}].data=this.value" style="width:140px"><span style="font-size:12px;color:var(--text2);flex:1">${Number(x.qtd)||1} un · ${Rf(Number(x.valor)||0)}</span><button class="btn gh xs" onclick="S.estCompras.splice(${i},1);estHistRender()">×</button></div>`).join('')+`</div>`
+      :'<div style="font-size:12px;color:var(--text3)">Nenhuma compra registrada.</div>');
+}
+async function salvarEst(){
+  const $=k=>document.getElementById(k);
+  const nome=$('est-nm').value.trim(); if(!nome){ toast('Coloque o nome do item','e'); return; }
+  const qtd=Math.max(1,parseFloat($('est-qt').value)||1), valor=Math.max(0,Math.round((parseFloat(String($('est-vl').value).replace(',','.'))||0)*100)/100);
+  const row={nome,link:$('est-lk').value.trim()||null,valor,quantidade:qtd,aviso_dias:Math.max(0,parseInt($('est-av').value)||0)};
+  showLoad('Salvando...'); let r;
+  if(S.estId){ row.compras=(S.estCompras||[]).filter(c=>c.data).sort((a,b)=>a.data.localeCompare(b.data)); r=await sb.from('estoque').update(row).eq('id',S.estId); }
+  else { const ja=$('est-ja').checked; row.na_lista=!ja; row.compras=ja?[{data:dStr(new Date()),qtd,valor}]:[]; r=await sb.from('estoque').insert(row); }
+  hideLoad();
+  if(r.error){ toast(/relation|does not exist|estoque/i.test(r.error.message)?'Rode o estoque.sql no Supabase primeiro':'Erro: '+r.error.message,'e'); return; }
+  closeModal('m-est'); toast(S.estId?'Item atualizado ✓':'Item cadastrado ✓','s'); S.estId=null;
+  await carregarSecao('estoque'); renderEst();
+}
+async function estComprei(id){
+  const it=(D.estoque||[]).find(x=>String(x.id)===String(id)); if(!it) return;
+  const compras=[...estCompras(it),{data:dStr(new Date()),qtd:Number(it.quantidade)||1,valor:Number(it.valor)||0}];
+  const r=await sb.from('estoque').update({compras,na_lista:false}).eq('id',id);
+  if(r.error){ toast('Erro: '+r.error.message,'e'); return; }
+  it.compras=compras; it.na_lista=false; renderEst();
+  const pv=estPrevisao(it);
+  toast(pv&&!pv.aprendendo?`✓ ${it.nome} comprado · deve durar ~${pv.dura} dia(s), eu aviso por volta de ${fBR(estSomaDias(pv.acaba,-(Number(it.aviso_dias)||0)))}`:`✓ ${it.nome} comprado · na próxima compra eu aprendo quanto tempo dura`,'s');
+}
+async function estPorLista(id,sim){
+  const it=(D.estoque||[]).find(x=>String(x.id)===String(id)); if(!it) return;
+  const pv=estPrevisao(it), upd={na_lista:sim}; if(!sim&&pv&&pv.acaba) upd.auto_em=pv.acaba; // tirou: não coloca de novo nesta mesma previsão
+  const r=await sb.from('estoque').update(upd).eq('id',id); if(r.error){ toast('Erro: '+r.error.message,'e'); return; }
+  Object.assign(it,upd); renderEst();
+}
+function excluirEst(id){
+  const it=(D.estoque||[]).find(x=>String(x.id)===String(id)); if(!it) return;
+  confirm2('🗑','EXCLUIR ITEM',`“${relEsc(it.nome)}” e o histórico de compras dele serão apagados.`,async()=>{
+    const r=await sb.from('estoque').delete().eq('id',id); if(r.error){ toast('Erro: '+r.error.message,'e'); return; }
+    closeModal('m-est'); S.estId=null; D.estoque=(D.estoque||[]).filter(x=>x.id!==id); renderEst(); toast('Item excluído','w');
+  },'EXCLUIR','rd');
+}
 
 // ============================================================
 // BLOQUEIOS
