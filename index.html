@@ -1510,6 +1510,26 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
     <div class="mf"><button class="btn rd" id="est-del" style="display:none;margin-right:auto" onclick="excluirEst(S.estId)">Excluir</button><button class="btn gh" onclick="closeModal('m-est')">Cancelar</button><button class="btn gd" onclick="salvarEst()">SALVAR</button></div>
   </div>
 </div>
+<div class="ov" id="m-estc">
+  <div class="md">
+    <div class="mh"><div class="mt" id="estc-t">COMPREI</div><button class="xb" onclick="closeModal('m-estc')">×</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fg fg2">
+          <div class="fgr"><label>DATA DA COMPRA</label><input type="date" id="estc-dt"></div>
+          <div class="fgr"><label>QUANTIDADE</label><input type="number" id="estc-qt" min="1" step="1" inputmode="numeric" oninput="estcTotal()"></div>
+        </div>
+        <div class="fg fg2">
+          <div class="fgr"><label>VALOR (1 UNIDADE)</label><input type="number" id="estc-vl" min="0" step="0.01" inputmode="decimal" oninput="estcTotal()"></div>
+          <div class="fgr"><label>PAGAMENTO</label><select id="estc-fp"><option value="pix">Pix</option><option value="dinheiro">Dinheiro</option><option value="debito">Débito</option><option value="credito">Crédito</option></select></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="estc-dp" checked onchange="estcTotal()"> Lançar em Despesas (categoria Produtos, paga)</label>
+        <div id="estc-tot" style="font-size:13px;color:var(--text2)"></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn gh" onclick="closeModal('m-estc')">Cancelar</button><button class="btn gr" onclick="estConfirmarCompra()">✓ CONFIRMAR COMPRA</button></div>
+  </div>
+</div>
 <div class="ov" id="m-block">
   <div class="md">
     <div class="mh"><div class="mt" id="bl-t">BLOQUEAR HORÁRIO</div><button class="xb" onclick="closeModal('m-block')">×</button></div>
@@ -5830,8 +5850,8 @@ function estHistRender(){
   const el=document.getElementById('est-hist'); if(!el) return;
   if(!S.estId){ el.innerHTML=''; return; }
   const c=S.estCompras||[];
-  el.innerHTML=`<div style="font-size:11px;font-weight:700;color:var(--text3);margin:6px 0 4px">COMPRAS (${c.length}) — pode corrigir a data ou apagar uma compra errada</div>`
-    +(c.length?`<div class="campo-mini">`+c.map((x,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><input type="date" value="${x.data}" onchange="S.estCompras[${i}].data=this.value" style="width:140px"><span style="font-size:12px;color:var(--text2);flex:1">${Number(x.qtd)||1} un · ${Rf(Number(x.valor)||0)}</span><button class="btn gh xs" onclick="S.estCompras.splice(${i},1);estHistRender()">×</button></div>`).join('')+`</div>`
+  el.innerHTML=`<div style="font-size:11px;font-weight:700;color:var(--text3);margin:6px 0 4px">COMPRAS (${c.length}) — pode corrigir a data ou apagar uma compra errada (a despesa acompanha)</div>`
+    +(c.length?`<div class="campo-mini">`+c.map((x,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><input type="date" value="${x.data}" onchange="S.estCompras[${i}].data=this.value" style="width:140px"><span style="font-size:12px;color:var(--text2);flex:1">${Number(x.qtd)||1} un · ${Rf(Number(x.valor)||0)}${x.despesa_id?' · 💸 em Despesas':''}</span><button class="btn gh xs" onclick="S.estCompras.splice(${i},1);estHistRender()">×</button></div>`).join('')+`</div>`
       :'<div style="font-size:12px;color:var(--text3)">Nenhuma compra registrada.</div>');
 }
 async function salvarEst(){
@@ -5840,21 +5860,59 @@ async function salvarEst(){
   const qtd=Math.max(1,parseFloat($('est-qt').value)||1), valor=Math.max(0,Math.round((parseFloat(String($('est-vl').value).replace(',','.'))||0)*100)/100);
   const row={nome,link:$('est-lk').value.trim()||null,valor,quantidade:qtd,aviso_dias:Math.max(0,parseInt($('est-av').value)||0)};
   showLoad('Salvando...'); let r;
-  if(S.estId){ row.compras=(S.estCompras||[]).filter(c=>c.data).sort((a,b)=>a.data.localeCompare(b.data)); r=await sb.from('estoque').update(row).eq('id',S.estId); }
+  if(S.estId){ row.compras=(S.estCompras||[]).filter(c=>c.data).sort((a,b)=>a.data.localeCompare(b.data)); r=await sb.from('estoque').update(row).eq('id',S.estId);
+    if(!r.error){ const it=(D.estoque||[]).find(x=>x.id===S.estId); const ficou=new Set(row.compras.map(c=>c.despesa_id).filter(Boolean));
+      const tirar=estCompras(it||{}).map(c=>c.despesa_id).filter(d=>d&&!ficou.has(d));
+      for(const d of tirar){ await sb.from('caixa').delete().eq('despesa_id',d); await sb.from('despesas').delete().eq('id',d); }
+      // data corrigida: acompanha na despesa e no caixa
+      for(const c of row.compras.filter(c=>c.despesa_id)){ const a=estCompras(it||{}).find(x=>x.despesa_id===c.despesa_id); if(a&&a.data!==c.data){ await sb.from('despesas').update({data:c.data}).eq('id',c.despesa_id); await sb.from('caixa').update({data:c.data}).eq('despesa_id',c.despesa_id); } }
+      if(tirar.length||row.compras.some(c=>c.despesa_id)) await Promise.all([carregarSecao('despesas'),carregarSecao('caixa')]); } }
   else { const ja=$('est-ja').checked; row.na_lista=!ja; row.compras=ja?[{data:dStr(new Date()),qtd,valor}]:[]; r=await sb.from('estoque').insert(row); }
   hideLoad();
   if(r.error){ toast(/relation|does not exist|estoque/i.test(r.error.message)?'Rode o estoque.sql no Supabase primeiro':'Erro: '+r.error.message,'e'); return; }
   closeModal('m-est'); toast(S.estId?'Item atualizado ✓':'Item cadastrado ✓','s'); S.estId=null;
   await carregarSecao('estoque'); renderEst();
 }
-async function estComprei(id){
-  const it=(D.estoque||[]).find(x=>String(x.id)===String(id)); if(!it) return;
-  const compras=[...estCompras(it),{data:dStr(new Date()),qtd:Number(it.quantidade)||1,valor:Number(it.valor)||0}];
-  const r=await sb.from('estoque').update({compras,na_lista:false}).eq('id',id);
-  if(r.error){ toast('Erro: '+r.error.message,'e'); return; }
-  it.compras=compras; it.na_lista=false; renderEst();
+// ✓ Comprei: confirma data/quantidade/valor e já lança a despesa (com saída no caixa)
+function estComprei(id){
+  const it=(D.estoque||[]).find(x=>String(x.id)===String(id)); if(!it) return; S.estCId=it.id;
+  const $=k=>document.getElementById(k);
+  $('estc-t').textContent='COMPREI — '+String(it.nome||'').toUpperCase();
+  $('estc-dt').value=dStr(new Date()); $('estc-qt').value=Number(it.quantidade)||1; $('estc-vl').value=Number(it.valor)||'';
+  let fp='pix'; try{ fp=localStorage.getItem('est_fp')||'pix'; }catch(e){} $('estc-fp').value=fp;
+  $('estc-dp').checked=true; estcTotal(); openModal('m-estc');
+}
+function estcTotal(){
+  const q=Math.max(1,parseFloat(document.getElementById('estc-qt').value)||1), v=parseFloat(document.getElementById('estc-vl').value)||0;
+  const dp=document.getElementById('estc-dp').checked;
+  document.getElementById('estc-tot').innerHTML=`Total: <b>${Rf(q*v)}</b>${dp&&q*v>0?' · vai para Despesas e sai do caixa nesta data':dp?' · sem valor, não lança despesa':''}`;
+}
+async function estConfirmarCompra(){
+  const it=(D.estoque||[]).find(x=>String(x.id)===String(S.estCId)); if(!it) return;
+  const $=k=>document.getElementById(k);
+  const data=$('estc-dt').value||dStr(new Date()), qtd=Math.max(1,parseFloat($('estc-qt').value)||1);
+  const valor=Math.max(0,Math.round((parseFloat($('estc-vl').value)||0)*100)/100), fp=$('estc-fp').value, total=Math.round(qtd*valor*100)/100;
+  try{ localStorage.setItem('est_fp',fp); }catch(e){}
+  showLoad('Salvando...');
+  let despesa_id=null;
+  if($('estc-dp').checked&&total>0){
+    const desc=`${it.nome}${qtd!==1?' ('+qtd+' un)':''}`;
+    const r=await sb.from('despesas').insert({descricao:desc,valor:total,categoria:'Produtos',data,status:'pago'}).select('id').single();
+    if(r.error){ hideLoad(); toast('Não consegui lançar a despesa: '+r.error.message,'e'); return; }
+    despesa_id=r.data.id;
+    const c=await sb.from('caixa').insert({tipo:'saida',descricao:desc,valor:total,data,forma_pagamento:fp,despesa_id});
+    if(c.error){ await sb.from('despesas').delete().eq('id',despesa_id); hideLoad(); toast('Não consegui lançar no caixa: '+c.error.message,'e'); return; }
+  }
+  const compra={data,qtd,valor,...(despesa_id?{despesa_id}:{})};
+  const compras=[...estCompras(it),compra].sort((a,b)=>a.data.localeCompare(b.data));
+  const upd={compras,na_lista:false}; if(valor>0) upd.valor=valor; // guarda o último preço pago
+  const r=await sb.from('estoque').update(upd).eq('id',it.id);
+  if(r.error){ if(despesa_id){ await sb.from('caixa').delete().eq('despesa_id',despesa_id); await sb.from('despesas').delete().eq('id',despesa_id); } hideLoad(); toast('Erro: '+r.error.message,'e'); return; }
+  Object.assign(it,upd); closeModal('m-estc');
+  if(despesa_id) await Promise.all([carregarSecao('despesas'),carregarSecao('caixa')]);
+  hideLoad(); renderEst();
   const pv=estPrevisao(it);
-  toast(pv&&!pv.aprendendo?`✓ ${it.nome} comprado · deve durar ~${pv.dura} dia(s), eu aviso por volta de ${fBR(estSomaDias(pv.acaba,-(Number(it.aviso_dias)||0)))}`:`✓ ${it.nome} comprado · na próxima compra eu aprendo quanto tempo dura`,'s');
+  toast(`✓ ${it.nome} comprado${despesa_id?' · '+Rf(total)+' lançado em Despesas':''}`+(pv&&!pv.aprendendo?` · dura ~${pv.dura} dia(s)`:' · na próxima compra eu aprendo quanto dura'),'s');
 }
 async function estPorLista(id,sim){
   const it=(D.estoque||[]).find(x=>String(x.id)===String(id)); if(!it) return;
