@@ -1262,6 +1262,18 @@ table.t td{vertical-align:middle}
   #sec-comandas .flt-row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
   #sec-comandas .flt-row select{grid-column:1/-1}
 }
+/* ---- caixa, despesas, estoque ---- */
+.kpis3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis3>.kpi{cursor:default}
+.stack-v>*+*{margin-top:12px}
+.stk{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.stk .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:var(--surface-2);color:var(--ink-2);flex:none}
+.stk .t{flex:1;min-width:0}.stk .t>b{font-weight:700;display:block}.stk .t small b{display:inline}.stk .t small{display:block;font-size:13px;color:var(--ink-3)}
+.meter{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin-top:8px;max-width:340px}
+.meter span{display:block;height:100%;border-radius:999px;background:var(--ok);transform-origin:left;animation:growx .9s var(--ease) both}
+.meter.w span{background:var(--warn)}.meter.b span{background:var(--bad)}
+@media(max-width:768px){.kpis3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis3>:last-child{grid-column:span 2}
+  .stk{flex-wrap:wrap;padding:14px 16px}.stk .t{flex:1 1 calc(100% - 64px)}.stk>.row:last-child{width:100%;justify-content:flex-end}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1430,30 +1442,28 @@ table.t td{vertical-align:middle}
 
       <!-- CAIXA -->
       <div id="sec-caixa" class="sec">
-        <div class="cr" id="cx-cards"></div>
-        <div class="tw"><div class="th2"><span class="th2-t">Movimentações</span></div><div id="cx-list"></div></div>
+        <div class="nvg kpis3" id="cx-cards"></div>
+        <div class="card pad" style="margin-top:16px"><div class="ch"><h3>Movimentações</h3><span class="faint" style="font-size:13px">Agrupadas por dia</span></div><div id="cx-list"></div></div>
       </div>
 
       <!-- DESPESAS -->
       <div id="sec-despesas" class="sec">
-        <button class="btn gd sec-add" onclick="abrirDp(null)">+ Nova despesa</button>
-        <div class="cr" id="dp-cards"></div>
-        <div id="dp-empty" class="empty" style="display:none"><div class="empty-ic">💸</div><div class="empty-t">Nenhuma despesa registrada</div></div>
-        <div class="tw" id="dp-tw"><div class="th2"><span class="th2-t">Despesas</span></div>
-          <table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tb-dp"></tbody></table>
-        </div>
+        <button class="btn gd sec-add" onclick="abrirDp(null)"><span data-ic="plus"></span>Nova despesa</button>
+        <div class="nvg kpis3" id="dp-cards"></div>
+        <div id="dp-empty" style="display:none"></div>
+        <div class="card pad" id="dp-tw" style="margin-top:16px"><div class="ch"><h3>Contas do período</h3></div><div class="list" id="tb-dp"></div></div>
       </div>
 
       <!-- ESTOQUE / LISTA DE COMPRAS -->
       <div id="sec-estoque" class="sec">
-        <button class="btn gd sec-add" onclick="abrirEst(null)">+ Novo item</button>
-        <div class="sh" style="margin-bottom:12px"><input id="est-busca" class="si" placeholder="Buscar item..." oninput="renderEst()" style="flex:1;max-width:320px"></div>
+        <button class="btn gd sec-add" onclick="abrirEst(null)"><span data-ic="plus"></span>Novo item</button>
+        <div class="row wrap" style="margin-bottom:12px"><input id="est-busca" class="si" placeholder="Buscar item" oninput="renderEst()" style="flex:1;max-width:420px"></div>
         <div id="est-corpo"></div>
       </div>
 
       <!-- SERVIÇOS -->
       <div id="sec-servicos" class="sec">
-        <button class="btn gd sec-add" onclick="abrirSvc(null)">+ Novo serviço</button>
+        <button class="btn gd sec-add" onclick="abrirSvc(null)"><span data-ic="plus"></span>Novo serviço</button>
         <div class="sh" style="margin-bottom:12px">
           <input id="svc-search" class="si" placeholder="Buscar serviço..." oninput="renderSvc()" style="flex:1;max-width:320px">
           <div id="svc-cat-bar" style="display:flex;gap:4px;background:var(--bg3);border-radius:var(--r2);padding:3px;border:var(--brd);flex-wrap:wrap">
@@ -1470,7 +1480,7 @@ table.t td{vertical-align:middle}
 
       <!-- PACOTES -->
       <div id="sec-pacotes" class="sec">
-        <button class="btn gd sec-add" onclick="abrirPkg(null)">+ Novo pacote</button>
+        <button class="btn gd sec-add" onclick="abrirPkg(null)"><span data-ic="plus"></span>Novo pacote</button>
         <div class="srch-row" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="search" id="pkg-q" placeholder="Pesquisar pacote ou serviço..." oninput="renderPkg()" style="flex:1;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:10px 12px;color:var(--text);font-size:14px;outline:none"><span id="pkg-count" style="font-size:12px;color:var(--text3);white-space:nowrap"></span></div>
         <div id="pkg-empty" class="empty" style="display:none"><div class="empty-ic">📦</div><div class="empty-t">Nenhum pacote criado</div><div class="empty-s">Crie pacotes com desconto para seus clientes</div></div>
         <div class="pk-grid" id="pkg-grid"></div>
@@ -5115,12 +5125,20 @@ function renderCaixa(){
   const cx=fCx();
   const ent=cx.filter(x=>x.tipo==='entrada').reduce((t,x)=>t+Number(x.valor),0);
   const sai=cx.filter(x=>x.tipo==='saida').reduce((t,x)=>t+Number(x.valor),0);
+  const nEnt=cx.filter(x=>x.tipo==='entrada').length;
   document.getElementById('cx-cards').innerHTML=`
-    <div class="sc cG"><div class="sc-l">Entradas</div><div class="sc-v gr">${Rf(ent)}</div></div>
-    <div class="sc cR"><div class="sc-l">Saídas</div><div class="sc-v rd">${Rf(sai)}</div></div>
-    <div class="sc"><div class="sc-l">Saldo</div><div class="sc-v ${ent-sai>=0?'gd':'rd'}">${Rf(ent-sai)}</div></div>`;
-  const nms={pix:'PIX',dinheiro:'Dinheiro',credito:'Crédito',debito:'Débito'};
-  document.getElementById('cx-list').innerHTML=cx.map(x=>`<div class="cf"><div class="cf-ic ${x.tipo==='entrada'?'e':'s'}">${x.tipo==='entrada'?'↑':'↓'}</div><div style="flex:1"><div style="font-size:13px">${x.descricao||x.desc}</div><div style="font-size:11px;color:var(--text3)">${fBR((x.data||'').substring(0,10))} · ${nms[x.forma_pagamento||x.pgto]||'—'}</div></div><div style="font-family:var(--fm);font-size:13px;font-weight:600;color:${x.tipo==='entrada'?'var(--green)':'var(--red)'}">${x.tipo==='entrada'?'+':'−'}${Rf(Number(x.valor))}</div></div>`).join('')||'<div style="padding:20px;text-align:center;color:var(--text3);font-size:12px">Nenhuma movimentação</div>';
+    <div class="card kpi"><div class="lab"><span class="ic" style="color:var(--ok)">${ic('up')}</span>Entradas</div><div class="val pos">${Rf(ent)}</div><div class="sub">${nEnt} recebimento${nEnt===1?'':'s'}</div></div>
+    <div class="card kpi"><div class="lab"><span class="ic" style="color:var(--bad)">${ic('dn')}</span>Saídas</div><div class="val neg">${Rf(sai)}</div><div class="sub">Despesas e taxas pagas</div></div>
+    <div class="card kpi" style="background:var(--y);color:var(--on-y);border-color:transparent"><div class="lab" style="color:var(--on-y)"><span class="ic" style="background:rgba(26,26,26,.1);color:var(--on-y)">${ic('wallet')}</span>Saldo do período</div><div class="val">${Rf(ent-sai)}</div><div class="sub" style="color:rgba(26,26,26,.7)">Entradas menos saídas</div></div>`;
+  const nms={pix:'Pix',dinheiro:'Dinheiro',credito:'Crédito',debito:'Débito',saldo:'Saldo'};
+  const DSEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const dias={}; cx.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')).forEach(x=>{ const d=(x.data||'').substring(0,10); (dias[d]=dias[d]||[]).push(x); });
+  const linha=x=>{ const e=x.tipo==='entrada'; const ag=x.agendamento_id&&D.agendamentos.find(a=>String(a.id)===String(x.agendamento_id));
+    const tit=ag?gCNm2(ag):(x.descricao||x.desc||'—'); const sub=ag?((ag.svcs||[]).map(gSNm).join(', ')||'Comanda'):(e?'Entrada':(x.despesa_id?'Despesa':'Saída'));
+    return `<div class="li"><span class="av sm" style="background:${e?'var(--ok-bg)':'var(--bad-bg)'};color:${e?'var(--ok)':'var(--bad)'}">${ic(e?'up':'dn')}</span><div class="t"><b>${relEsc(tit)}</b><small>${relEsc(sub)} · ${nms[x.forma_pagamento||x.pgto]||'—'}</small></div><span class="money ${e?'pos':'neg'}">${e?'+':'−'}${Rf(Number(x.valor))}</span></div>`; };
+  document.getElementById('cx-list').innerHTML=Object.keys(dias).length?Object.entries(dias).map(([d,l])=>{ const dd=new Date(d+'T12:00:00'); const tot=l.reduce((t,x)=>t+(x.tipo==='entrada'?1:-1)*Number(x.valor),0);
+      return `<div style="margin-top:8px"><div class="row" style="padding:10px 4px 4px"><b style="font-size:14px">${DSEM[dd.getDay()]}, ${dd.getDate()} de ${MS[dd.getMonth()]}</b><span class="sp"></span><span class="money ${tot>=0?'pos':'neg'}" style="font-size:14px">${tot>=0?'+':'−'}${Rf(Math.abs(tot))}</span></div><div class="list">${l.map(linha).join('')}</div></div>`; }).join('')
+    :nvEmpty('wallet','Nenhuma movimentação','Os recebimentos e as despesas pagas aparecem aqui.');
 }
 
 // ============================================================
@@ -5130,14 +5148,14 @@ function abrirDp(id){
   document.getElementById('dp-eid').value=id||'';
   if(id){
     const d=D.despesas.find(x=>x.id===id); if(!d)return;
-    document.getElementById('m-dp-t').textContent='EDITAR DESPESA';
+    document.getElementById('m-dp-t').textContent='Editar despesa';
     document.getElementById('dp-dc').value=d.descricao||d.desc;
     document.getElementById('dp-vl').value=d.valor;
     document.getElementById('dp-ct').value=d.categoria||d.cat||'Outros';
     document.getElementById('dp-dt').value=(d.data||'').substring(0,10);
     document.getElementById('dp-st').value=d.status;
   } else {
-    document.getElementById('m-dp-t').textContent='NOVA DESPESA';
+    document.getElementById('m-dp-t').textContent='Nova despesa';
     document.getElementById('dp-dc').value=''; document.getElementById('dp-vl').value='';
     document.getElementById('dp-dt').value=TODAY; document.getElementById('dp-st').value='pendente';
   }
@@ -5149,25 +5167,22 @@ function renderDesp(){
   const dp=fDp();
   const pago=dp.filter(d=>d.status==='pago').reduce((t,d)=>t+Number(d.valor),0);
   const pend=dp.filter(d=>d.status==='pendente').reduce((t,d)=>t+Number(d.valor),0);
+  const prox=dp.filter(d=>d.status==='pendente').sort((a,b)=>(a.data||'').localeCompare(b.data||''))[0];
   document.getElementById('dp-cards').innerHTML=`
-    <div class="sc cR"><div class="sc-l">Pago</div><div class="sc-v rd">${Rf(pago)}</div></div>
-    <div class="sc"><div class="sc-l">Pendente</div><div class="sc-v">${Rf(pend)}</div></div>
-    <div class="sc"><div class="sc-l">Total</div><div class="sc-v">${Rf(pago+pend)}</div></div>`;
+    <div class="card kpi"><div class="lab"><span class="ic" style="color:var(--ok)">${ic('check')}</span>Pago</div><div class="val">${Rf(pago)}</div><div class="sub">${dp.filter(d=>d.status==='pago').length} conta(s)</div></div>
+    <div class="card kpi"><div class="lab"><span class="ic" style="color:var(--warn)">${ic('clock')}</span>A pagar</div><div class="val">${Rf(pend)}</div><div class="sub">${prox?'Próxima: '+relEsc(prox.descricao||prox.desc)+' em '+fBR((prox.data||'').substring(0,10)).slice(0,5):'Nada a pagar'}</div></div>
+    <div class="card kpi"><div class="lab"><span class="ic">${ic('down')}</span>Total</div><div class="val">${Rf(pago+pend)}</div><div class="sub">Única, recorrente ou parcelada</div></div>`;
   document.getElementById('dp-empty').style.display=dp.length?'none':'block';
+  document.getElementById('dp-empty').innerHTML=nvEmpty('down','Nenhuma conta neste período','Toque em Mês ou Ano para ver mais, ou lance uma despesa nova.');
   document.getElementById('dp-tw').style.display=dp.length?'block':'none';
-  const cats={Produtos:'var(--blue)',Aluguel:'var(--orange)',Energia:'var(--gold)',Salários:'var(--green)',Marketing:'var(--red)',Equipamentos:'var(--blue)',Outros:'var(--text3)'};
-  document.getElementById('tb-dp').innerHTML=dp.map(d=>`<tr>
-    <td style="font-family:var(--fm);font-size:12px">${fBR((d.data||'').substring(0,10))}</td>
-    <td>${d.descricao||d.desc}</td>
-    <td><span style="display:inline-flex;align-items:center;gap:4px;font-size:11px"><span style="width:6px;height:6px;border-radius:50%;background:${cats[d.categoria||d.cat]||'var(--text3)'}"></span>${d.categoria||d.cat}</span></td>
-    <td style="font-family:var(--fm);color:var(--red)">${Rf(Number(d.valor))}</td>
-    <td><span class="bd ${d.status==='pago'?'gr':'gd'}">${d.status}</span></td>
-    <td style="display:flex;gap:4px">
-      ${d.status==='pendente'?`<button class="btn gr xs" onclick="pagarDp('${d.id}')">Pagar</button>`:''}
-      <button class="btn ol xs" onclick="abrirDp('${d.id}')">✏</button>
-      <button class="btn rd xs" onclick="delDp('${d.id}')">✕</button>
-    </td>
-  </tr>`).join('');
+  const CI={Produtos:['drop','c5'],Aluguel:['building','c4'],Energia:['zap','c1'],Salários:['users','c2'],Marketing:['sparkle','c3'],Equipamentos:['scissors','c4'],Taxas:['card','c2'],Outros:['tag','c3']};
+  window.__dpMenus={};
+  document.getElementById('tb-dp').innerHTML=dp.slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')).map(d=>{ const cat=d.categoria||d.cat||'Outros'; const [icn,cc]=CI[cat]||(/taxa/i.test(cat)?CI.Taxas:CI.Outros); const pg=d.status==='pago';
+    window.__dpMenus[d.id]=[['edit','Editar despesa',`abrirDp('${d.id}')`],['trash','Excluir',`delDp('${d.id}')`,'dz']];
+    return `<div class="li"><span class="av ${cc}" style="border-radius:14px">${ic(icn)}</span><div class="t"><b>${relEsc(d.descricao||d.desc)}</b><small>${relEsc(cat)} · ${pg?'pago':'vence'} ${fBR((d.data||'').substring(0,10)).slice(0,5)}</small></div>
+      <span class="desk-only"><span class="pill ${pg?'s-ok':'s-warn'}"><i></i>${pg?'Pago':'A pagar'}</span></span>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="money">${Rf(Number(d.valor))}</span>${pg?'':`<button class="btn gd sm" onclick="pagarDp('${d.id}')">Pagar</button>`}</div>
+      <button class="ib sm ghost" onclick="nvMenu(this,(window.__dpMenus['${d.id}']||[]).map(x=>'<button class=&quot;'+(x[3]||'')+'&quot; onclick=&quot;nvMenuFechar();'+x[2]+'&quot;>'+ic(x[0])+x[1]+'</button>').join(''))" aria-label="Mais ações">${ic('dots')}</button></div>`; }).join('');
 }
 // ── Despesa recorrente / parcelada: gera uma despesa por mês ──
 function dpMaisMeses(ds,k){ const [y,m,d]=ds.split('-').map(Number); const alvo=new Date(y,m-1+k,1); const ult=new Date(alvo.getFullYear(),alvo.getMonth()+1,0).getDate();
@@ -6531,34 +6546,41 @@ async function estoqueVerificar(){
 }
 function estBadge(){ const n=(D.estoque||[]).filter(i=>i.na_lista).length; const b=document.getElementById('est-badge'); if(b){ b.textContent=n; b.style.display=n?'':'none'; } }
 function estLinha(it){
-  const pv=estPrevisao(it), q=Number(it.quantidade)||1, v=Number(it.valor)||0;
-  let prev='';
-  if(!pv) prev='Ainda não comprado';
-  else if(pv.aprendendo) prev=`Comprado em ${fBR(pv.ult.data)} · 🧠 aprendendo: quando comprar de novo eu calculo quanto dura`;
-  else prev=`Dura ~${pv.dura} dia(s) · comprado em ${fBR(pv.ult.data)} · ${pv.faltam<0?'<b style="color:var(--red)">deve ter acabado em '+fBR(pv.acaba)+'</b>':pv.faltam<=((Number(it.aviso_dias)||3))?'<b style="color:var(--y-ink)">acaba por volta de '+fBR(pv.acaba)+'</b>':'acaba por volta de '+fBR(pv.acaba)}`;
-  const alerta=pv&&!pv.aprendendo&&pv.faltam<=((Number(it.aviso_dias)||3));
-  const link=it.link?`<a class="btn ol xs" href="${estEsc(/^https?:\/\//i.test(it.link)?it.link:'https://'+it.link)}" target="_blank" rel="noopener">🔗 Comprar</a>`:'';
-  const acao=it.na_lista?`<button class="btn gr xs" onclick="estComprei('${it.id}')">✓ Comprei</button>`:`<button class="btn gh xs" onclick="estPorLista('${it.id}',true)">🛒 Pôr na lista</button>`;
-  return `<div class="est-it${alerta?' alerta':''}"><div class="est-inf"><div class="est-nm">${estEsc(it.nome)}</div>
-    <div class="est-sb">${q} × ${Rf(v)}${q!==1?' = <b>'+Rf(q*v)+'</b>':''}</div><div class="est-pv">${prev}</div></div>
-    <div class="est-ac">${link}${acao}${it.na_lista?`<button class="btn gh xs" title="Tirar da lista sem comprar" onclick="estPorLista('${it.id}',false)">Tirar</button>`:''}<button class="btn gh xs" title="Editar" onclick="abrirEst('${it.id}')">✏️</button><button class="btn gh xs" title="Excluir" onclick="excluirEst('${it.id}')">🗑</button></div></div>`;
+  const pv=estPrevisao(it), q=Number(it.quantidade)||1, v=Number(it.valor)||0, av=Number(it.aviso_dias)||3;
+  let info='', extra='';
+  if(!pv) info='Ainda não comprado';
+  else if(pv.aprendendo){ info=`Comprado em ${fBR(pv.ult.data).slice(0,5)}`; extra=`<div style="margin-top:8px"><span class="tag" style="white-space:normal;height:auto;padding:6px 12px;line-height:1.35">${ic('sparkle')}Aprendendo: na próxima compra eu calculo quanto dura</span></div>`; }
+  else {
+    info=`Dura cerca de ${pv.dura} dia${pv.dura===1?'':'s'} · comprado em ${fBR(pv.ult.data).slice(0,5)}`;
+    if(pv.faltam<0) extra=`<div style="margin-top:8px"><span class="pill s-bad"><i></i>Deve ter acabado em ${fBR(pv.acaba).slice(0,5)}</span></div>`;
+    else { const usado=Math.max(0,Math.min(100,Math.round((1-pv.faltam/Math.max(1,pv.dura))*100))); extra=`<div class="meter ${pv.faltam<=av?'w':''}"><span style="width:${100-usado}%"></span></div><small style="margin-top:4px">${pv.faltam<=av?'<b style="color:var(--warn)">Acaba por volta de '+fBR(pv.acaba).slice(0,5)+'</b>':'Acaba por volta de '+fBR(pv.acaba).slice(0,5)}</small>`; }
+  }
+  const url=it.link?estEsc(/^https?:\/\//i.test(it.link)?it.link:'https://'+it.link):'';
+  window.__estMenus=window.__estMenus||{};
+  window.__estMenus[it.id]=[...(it.na_lista?[['x','Tirar da lista',`estPorLista('${it.id}',false)`]]:[]),...(url?[['link','Abrir loja',`window.open('${url}','_blank','noopener')`]]:[]),['edit','Editar item',`abrirEst('${it.id}')`],['trash','Excluir',`excluirEst('${it.id}')`,'dz']];
+  return `<div class="card stk hov"><span class="ic">${ic(it.na_lista?'cart':'bag')}</span>
+    <div class="t"><b>${estEsc(it.nome)}</b><small>${q} × ${Rf(v)}${q!==1?` = <b style="color:var(--ink)">${Rf(q*v)}</b>`:''}</small><small>${info}</small>${extra}</div>
+    <div class="row" style="gap:6px;flex:none">${it.na_lista?`${url?`<a class="ib sm desk-only" href="${url}" target="_blank" rel="noopener" aria-label="Abrir loja" title="Abrir loja">${ic('link')}</a>`:''}<button class="btn gd sm" onclick="estComprei('${it.id}')">${ic('check')}Comprei</button>`:`<button class="btn ol sm" onclick="estPorLista('${it.id}',true)">${ic('cart')}<span class="desk-only">Pôr na lista</span></button>`}
+      <button class="ib sm ghost" onclick="nvMenu(this,(window.__estMenus['${it.id}']||[]).map(x=>'<button class=&quot;'+(x[3]||'')+'&quot; onclick=&quot;nvMenuFechar();'+x[2].replace(/&quot;/g,'')+'&quot;>'+ic(x[0])+x[1]+'</button>').join(''))" aria-label="Mais ações">${ic('dots')}</button></div></div>`;
 }
 function renderEst(){
   const el=document.getElementById('est-corpo'); if(!el) return; estBadge();
   const q=(document.getElementById('est-busca')?.value||'').toLowerCase().trim();
   const l=(D.estoque||[]).filter(i=>!q||String(i.nome||'').toLowerCase().includes(q));
-  if(!(D.estoque||[]).length){ el.innerHTML=`<div class="empty"><div class="empty-ic">🛒</div><div class="empty-t">Nenhum item ainda</div><div class="empty-s">Cadastre o que você compra para o salão. Quando marcar “Comprei” de novo, eu aprendo quanto tempo dura e coloco na lista antes de acabar.</div></div>`; return; }
+  if(!(D.estoque||[]).length){ el.innerHTML=nvEmpty('bag','Nenhum item ainda','Cadastre o que você compra para o salão. Quando marcar Comprei de novo, eu aprendo quanto tempo dura e coloco na lista antes de acabar.'); return; }
   const lista=l.filter(i=>i.na_lista).sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
   const ord=i=>{ const p=estPrevisao(i); return p&&p.acaba?p.acaba:'9999'; };
   const est=l.filter(i=>!i.na_lista).sort((a,b)=>ord(a).localeCompare(ord(b))||String(a.nome).localeCompare(String(b.nome)));
   const tot=lista.reduce((t,i)=>t+(Number(i.quantidade)||1)*(Number(i.valor)||0),0);
-  el.innerHTML=`<div class="est-g"><div class="est-gh">🛒 PARA COMPRAR <small>${lista.length} item(ns) · total ${Rf(tot)}</small></div>${lista.map(estLinha).join('')||'<div style="font-size:13px;color:var(--text3);padding:6px 2px">Nada para comprar agora ✓</div>'}</div>
-    <div class="est-g"><div class="est-gh">📦 EM ESTOQUE <small>${est.length} item(ns)</small></div>${est.map(estLinha).join('')||'<div style="font-size:13px;color:var(--text3);padding:6px 2px">—</div>'}</div>`;
+  el.innerHTML=`<div class="row wrap" style="margin:6px 0 12px;gap:8px 12px"><h3 style="font-size:18px;font-weight:800">Para comprar</h3><span class="tag">${lista.length} ${lista.length===1?'item':'itens'} · ${Rf(tot)}</span></div>
+    <div class="stack-v">${lista.map(estLinha).join('')||nvEmpty('check','Lista vazia','Quando algo estiver acabando, ele aparece aqui sozinho.')}</div>
+    <div class="row" style="margin:26px 0 12px;gap:12px"><h3 style="font-size:18px;font-weight:800">Em estoque</h3><span class="tag">${est.length} ${est.length===1?'item':'itens'}</span></div>
+    <div class="stack-v">${est.map(estLinha).join('')||nvEmpty('bag','Nada em estoque','Os itens comprados aparecem aqui.')}</div>`;
 }
 function abrirEst(id){
   const it=id?(D.estoque||[]).find(x=>String(x.id)===String(id)):null; S.estId=it?it.id:null;
   const $=k=>document.getElementById(k);
-  $('est-t').textContent=it?'EDITAR ITEM':'NOVO ITEM';
+  $('est-t').textContent=it?'Editar item':'Novo item de estoque';
   $('est-nm').value=it?it.nome||'':''; $('est-lk').value=it?it.link||'':'';
   $('est-vl').value=it&&Number(it.valor)?Number(it.valor):''; $('est-qt').value=it?(Number(it.quantidade)||1):1;
   $('est-av').value=it&&Number.isFinite(Number(it.aviso_dias))?Number(it.aviso_dias):3;
