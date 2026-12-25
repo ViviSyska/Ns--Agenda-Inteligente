@@ -906,6 +906,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 .tos::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat}
 .tos.e::before{background:#EF4444 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/15px no-repeat}
 .tos.w::before{background:var(--warn-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239E4A06' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E") center/15px no-repeat}
+#tw .tos{width:max-content}
 @keyframes tUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* ---- autocomplete / estados vazios ---- */
@@ -1238,6 +1239,29 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 #m-dcli .mh{align-items:flex-start}
 #m-dcli .info small svg.i{width:14px;height:14px}
 @media(max-width:768px){#m-dcli .mf .btn{flex:none;width:auto;min-width:0}#m-dcli .mf .sp{flex:1}}
+/* ---- comandas e receber ---- */
+table.t{width:100%;border-collapse:collapse}
+table.t td{vertical-align:middle}
+.acts{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.pay button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;background:var(--surface-2);font-weight:700;font-size:14px;border:1.5px solid transparent;color:var(--ink);cursor:pointer;transition:all .22s var(--ease)}
+.pay button svg.i{width:24px;height:24px}
+.pay button:hover{background:var(--surface-3)}
+.pay button.sel{background:var(--y-soft);border-color:var(--y-press);transform:translateY(-2px)}
+.chk{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r);background:var(--surface-2);cursor:pointer;transition:background-color .2s,box-shadow .2s;border:0}
+.chk.on{background:var(--y-soft);box-shadow:inset 0 0 0 1.5px var(--y-press)}
+.cc-item.chk{margin-bottom:0}
+.cc-item input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--y-press);flex:none}
+.pg-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--surface-2);border:0;margin:0;font-size:14px}
+#m-fat .mh{align-items:flex-start}
+#m-fat #fat-ok.btn.gr{background:var(--y);color:var(--on-y);box-shadow:0 6px 16px rgba(230,194,0,.32);height:50px;padding:0 24px}
+#m-fat .nvag-tot b{font-size:24px}
+@media(max-width:768px){
+  .pay{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #m-fat .mf{flex-wrap:nowrap}#m-fat .mf .btn{flex:none;width:auto;min-width:0}
+  #sec-comandas .flt-row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+  #sec-comandas .flt-row select{grid-column:1/-1}
+}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1380,26 +1404,28 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 
       <!-- COMANDAS -->
       <div id="sec-comandas" class="sec">
-        <div class="flt-row" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center">
-          <input class="si" placeholder="Buscar cliente, serviço..." id="cmd-search" oninput="renderComandas()" style="flex:1;min-width:160px">
-          <select id="cmd-f" onchange="renderComandas()" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:8px 10px;color:var(--text);font-size:12px;outline:none">
+        <div class="row wrap" style="margin-bottom:12px"><input class="si" placeholder="Buscar cliente, serviço ou profissional" id="cmd-search" oninput="renderComandas()" style="flex:1;max-width:420px"><div class="chips" id="cmd-chips"></div></div>
+        <div class="flt-row row wrap" style="margin-bottom:14px;gap:8px">
+          <select id="cmd-f" onchange="renderComandas()" aria-label="Status">
+            <option value="abertas">Em aberto</option>
             <option value="">Todos os status</option>
-            <option value="pendente">— Agendado</option>
-            <option value="confirmado">🟡 Confirmado</option>
-            <option value="atendimento">🟣 Em Atendimento</option>
-            <option value="finalizado">🧾 Finalizado · a pagar</option>
-            <option value="concluido">🟢 Pago</option>
-            <option value="cancelado">❌ Cancelado</option>
-            <option value="faltou">🚫 Faltou</option>
+            <option value="pendente">Agendado</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="atendimento">Em atendimento</option>
+            <option value="finalizado">Pendente (a pagar)</option>
+            <option value="concluido">Pago</option>
+            <option value="cancelado">Cancelado</option>
+            <option value="faltou">Faltou</option>
           </select>
-          <label class="flt-dt"><span class="flt-l">De</span><input type="date" id="cmd-dt-ini" onchange="renderComandas()" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:7px 9px;color:var(--text);font-size:12px;outline:none" title="Data início"></label>
-          <span class="flt-ate" style="color:var(--text3);font-size:12px">até</span>
-          <label class="flt-dt"><span class="flt-l">Até</span><input type="date" id="cmd-dt-fim" onchange="renderComandas()" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:7px 9px;color:var(--text);font-size:12px;outline:none" title="Data fim"></label>
-          <button class="btn gh xs flt-clr" onclick="document.getElementById('cmd-dt-ini').value='';document.getElementById('cmd-dt-fim').value='';renderComandas()" title="Limpar datas"><span class="flt-x">✕</span><span class="flt-xt"> Limpar datas</span></button>
+          <label class="flt-dt"><span class="flt-l">De</span><input type="date" id="cmd-dt-ini" onchange="renderComandas()" title="Data início"></label>
+          <span class="flt-ate faint" style="font-size:13px">até</span>
+          <label class="flt-dt"><span class="flt-l">Até</span><input type="date" id="cmd-dt-fim" onchange="renderComandas()" title="Data fim"></label>
+          <button class="btn gh sm flt-clr" onclick="document.getElementById('cmd-dt-ini').value='';document.getElementById('cmd-dt-fim').value='';renderComandas()" title="Limpar datas"><span data-ic="x"></span><span class="flt-xt">Limpar datas</span></button>
         </div>
-        <div class="tw">
-          <table><thead><tr><th>Cliente</th><th>Serviços</th><th>Profissional</th><th>Data/hora</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tb-cmd"></tbody></table>
+        <div class="card desk-only" style="padding:0;overflow:hidden">
+          <div class="tw" style="border:0;box-shadow:none;border-radius:0"><table class="t"><thead><tr><th>Cliente</th><th>Profissional</th><th>Data</th><th style="text-align:right">Total</th><th>Status</th><th style="text-align:right">Ações</th></tr></thead><tbody id="tb-cmd"></tbody></table></div>
         </div>
+        <div class="mobile-only" id="cmd-mob"></div>
       </div>
 
       <!-- CAIXA -->
@@ -1830,70 +1856,50 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 <!-- FATURAR (multi-comanda) -->
 <div class="ov" id="m-fat">
   <div class="md w">
-    <div class="mh"><div class="mt">Faturar comandas</div><button class="xb" onclick="closeModal('m-fat')">×</button></div>
+    <div class="mh"><div class="mt" id="fat-t">Receber</div><button class="xb" onclick="closeModal('m-fat')" aria-label="Fechar">×</button></div>
     <div class="mb">
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">COMANDAS DO CLIENTE (selecione as que deseja pagar)</div>
       <div id="fat-debito"></div>
-      <div id="fat-list"></div>
-      <div class="dv"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <div style="font-size:12px;color:var(--text3)">SUBTOTAL</div>
-        <div style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--y-ink)" id="fat-sub">R$ 0,00</div>
+      <span class="lbl">Comandas para receber</span>
+      <div class="opts" id="fat-list" style="margin-top:8px"></div>
+      <div class="row nsec" style="justify-content:space-between"><span class="lbl" style="margin:0">Subtotal</span><b class="money" id="fat-sub">R$ 0,00</b></div>
+      <div class="fg fg2 nsec">
+        <div class="fgr"><label for="fat-desc">Desconto (R$)</label><input type="number" id="fat-desc" placeholder="0,00" step="0.01" min="0" inputmode="decimal" oninput="calcFatTotal()"></div>
+        <div class="fgr"><label for="fat-dt">Data do pagamento</label><input type="date" id="fat-dt"></div>
       </div>
-      <div class="fg fg2" style="margin-bottom:10px;gap:8px">
-        <div class="fgr">
-          <label>Desconto (r$)</label>
-          <input type="number" id="fat-desc" placeholder="0.00" step="0.01" min="0" oninput="calcFatTotal()" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%">
-        </div>
-        <div class="fgr">
-          <label>Data do pagamento</label>
-          <input type="date" id="fat-dt" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%">
-        </div>
+      <div class="pricebox" id="fat-price">
+        <div class="li" style="border:0;padding:0"><div class="t"><b>Cobrar outro valor</b><small style="white-space:normal">É o valor que você vai cobrar agora. O que já foi pago antes não entra nessa conta.</small></div>
+          <label class="sw"><input type="checkbox" id="fat-custom-chk" onchange="toggleCustomVal();document.getElementById('fat-price').classList.toggle('on',this.checked)" aria-label="Cobrar outro valor"><span></span></label></div>
+        <div id="fat-custom-wrap" style="display:none;margin-top:12px"><div class="fgr"><label for="fat-custom-val">Valor a cobrar (R$)</label><input type="number" id="fat-custom-val" placeholder="0,00" step="0.01" min="0" inputmode="decimal" oninput="calcFatTotal()"></div>
+          <p class="faint" style="font-size:13px;margin-top:8px">Se for diferente do pacote ou dos serviços, o sistema pergunta antes de confirmar.</p></div>
       </div>
-      <!-- VALOR PERSONALIZADO -->
-      <div style="background:var(--bg3);border:1px dashed var(--gold3);border-radius:var(--r2);padding:10px 12px;margin-bottom:10px">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2);margin-bottom:6px">
-          <input type="checkbox" id="fat-custom-chk" style="accent-color:var(--gold)" onchange="toggleCustomVal()">
-          <span>Cobrar valor diferente do calculado</span>
-        </label>
-        <div id="fat-custom-wrap" style="display:none">
-          <input type="number" id="fat-custom-val" placeholder="Digite o valor a cobrar" step="0.01" min="0"
-            oninput="calcFatTotal()"
-            style="background:var(--inp);border:1px solid var(--gold3);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:14px;font-weight:700;outline:none;width:100%">
-          <div style="font-size:10px;color:var(--text3);margin-top:4px">É o valor que você vai cobrar AGORA (o que já foi pago antes não entra nessa conta). Se for diferente do pacote/serviços, o sistema pergunta antes de confirmar.</div>
+      <div id="fat-zero-info" class="note nsec" style="display:none;background:var(--ok-bg);color:var(--ok);font-weight:600"></div>
+      <div id="fat-pg-wrap" class="nsec">
+        <span class="lbl">Forma de pagamento</span>
+        <div class="pay" style="margin-top:8px">
+          <button class="pg-b" onclick="selPg(this,'pix')"><span data-ic="pix"></span>Pix</button>
+          <button class="pg-b" onclick="selPg(this,'dinheiro')"><span data-ic="cash"></span>Dinheiro</button>
+          <button class="pg-b" onclick="selPg(this,'credito')"><span data-ic="card"></span>Crédito</button>
+          <button class="pg-b" onclick="selPg(this,'debito')"><span data-ic="card"></span>Débito</button>
+          <button class="pg-b" onclick="selPg(this,'saldo')" id="pg-saldo-btn" style="display:none"><span data-ic="wallet"></span>Saldo</button>
         </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <div style="font-size:12px;color:var(--text3)">TOTAL A PAGAR</div>
-        <div style="font-family:var(--fm);font-size:22px;font-weight:700;color:var(--y-ink)" id="fat-tot">R$ 0,00</div>
-      </div>
-      <div id="fat-zero-info" style="display:none;background:var(--bg3);border:1px dashed var(--green);border-radius:var(--r2);padding:12px;margin-bottom:10px;font-size:13px;color:var(--green);font-weight:600;text-align:center">✓ Nada a cobrar — clique em Confirmar para encerrar a comanda</div>
-      <div id="fat-pg-wrap">
-        <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:6px">FORMA DE PAGAMENTO</div>
-        <div class="pg-g" style="grid-template-columns:repeat(3,1fr)">
-          <div class="pg-b" onclick="selPg(this,'pix')">PIX</div>
-          <div class="pg-b" onclick="selPg(this,'dinheiro')">Dinheiro</div>
-          <div class="pg-b" onclick="selPg(this,'credito')">Crédito</div>
-          <div class="pg-b" onclick="selPg(this,'debito')">Débito</div>
-          <div class="pg-b" onclick="selPg(this,'saldo')" id="pg-saldo-btn" style="display:none">💳 Saldo</div>
+        <div id="fat-saldo-info" style="display:none;font-size:13px;color:var(--ok);margin-top:8px"></div>
+        <div class="fg fg2 nsec" style="align-items:end">
+          <div class="fgr"><label for="pg-vl">Valor recebido (R$)</label><input type="number" id="pg-vl" placeholder="Valor que falta" step="0.01" inputmode="decimal" oninput="pgParcInfo();nvFatParcial()"></div>
+          <div class="fgr" id="pg-parc-box" style="display:none"><label for="pg-parc">Parcelas</label><select id="pg-parc" onchange="pgParcInfo()"></select><div id="pg-parc-inf" style="font-size:12px;color:var(--ink-3);margin-top:3px"></div></div>
         </div>
-        <div id="fat-saldo-info" style="display:none;font-size:11px;color:var(--green);margin-top:4px"></div>
-        <div id="fat-restante-info" style="display:none;font-size:11px;margin-top:4px;font-weight:600"></div>
-        <div class="fg fg2" style="margin-bottom:8px">
-          <div class="fgr"><label>Valor (r$)</label><input type="number" id="pg-vl" placeholder="Sugestão = valor restante" step="0.01" oninput="pgParcInfo()"></div>
-          <div class="fgr" id="pg-parc-box" style="display:none"><label>Parcelas</label><select id="pg-parc" onchange="pgParcInfo()"></select><div id="pg-parc-inf" style="font-size:10px;color:var(--text3);margin-top:3px"></div></div>
-          <div style="display:flex;align-items:flex-end"><button class="btn ol sm" style="width:100%" onclick="addPg()">+ Adicionar</button></div>
-        </div>
-        <div id="pg-list"></div>
-        <div style="margin-top:6px;font-size:11px;color:var(--text3)" id="fat-tax"></div>
+        <button class="btn ol nsec" id="fat-dividir" onclick="nvFatDividir()"><span data-ic="plus"></span>Dividir pagamento (outra forma)</button>
+        <div id="pg-list" class="nsec" style="display:grid;gap:8px"></div>
+        <div id="fat-restante-info" style="display:none;font-size:13px;margin-top:8px;font-weight:700"></div>
+        <div style="margin-top:6px;font-size:12.5px;color:var(--ink-3)" id="fat-tax"></div>
+        <p class="faint" id="fat-parcial" style="font-size:13px;margin-top:8px">Se receber menos que o total, a diferença fica pendente na ficha da cliente.</p>
       </div>
-      <div id="fat-resumo-pgto" style="display:none;margin-top:10px;padding:10px 12px;background:var(--bg3);border-radius:var(--r2)">
-        <div style="font-size:10px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:6px">✅ SERÁ LANÇADO NO CAIXA</div>
-        <div id="fat-resumo-lista" style="font-size:12px"></div>
-        <div id="fat-resumo-total" style="font-size:13px;font-weight:700;color:var(--y-ink);margin-top:6px;padding-top:6px;border-top:1px dashed var(--bc)"></div>
+      <div id="fat-resumo-pgto" class="selbox nsec" style="display:none">
+        <span class="lbl">Será lançado no caixa</span>
+        <div id="fat-resumo-lista" style="font-size:14px;margin-top:6px"></div>
+        <div id="fat-resumo-total" style="font-size:14px;font-weight:800;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)"></div>
       </div>
     </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-fat')">Cancelar</button><button class="btn gr" onclick="confirmarFat()">✓ Confirmar</button></div>
+    <div class="mf"><div class="nvag-tot"><small>Total a receber</small><b id="fat-tot" class="money">R$ 0,00</b></div><button class="btn gr" id="fat-ok" onclick="nvFatConfirmar()"><span data-ic="check"></span>Confirmar</button></div>
   </div>
 </div>
 
@@ -4583,6 +4589,7 @@ function renderComandas(){
   if(f==='atendimento') ags=ags.filter(a=>efStatus(a)==='atendimento');
   else if(f==='cancelado') ags=ags.filter(isCancelado);
   else if(f==='faltou') ags=ags.filter(isFaltou);
+  else if(f==='abertas') ags=ags.filter(a=>!isCanc(a)&&(['pendente','confirmado','atendimento','finalizado'].includes(a.status)||gAgSaldo(a)>0.01));
   else if(f) ags=ags.filter(a=>a.status===f&&!isCanc(a));
   // Pesquisa universal
   if(q) ags=ags.filter(a=>
@@ -4593,31 +4600,39 @@ function renderComandas(){
     a.hora.includes(q)
   );
   ags=ags.sort((a,b)=>(b.data||'').localeCompare(a.data||'')||b.hora.localeCompare(a.hora));
-  document.getElementById('tb-cmd').innerHTML=ags.length?ags.map(a=>{
-    const canc=isCanc(a);
-    const saldoDev=canc?0:gAgSaldo(a);
-    return`<tr class="${canc?'row-canc':''}">
-    <td><strong>${gCNm2(a)}</strong></td>
-    <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${(a.svcs||[]).map(gSNm).join(', ')||'—'}</td>
-    <td>${gPNm2(a)}</td>
-    <td style="font-family:var(--fm);font-size:12px">${fBR((a.data||'').substring(0,10))} ${a.hora}</td>
-    <td style="font-family:var(--fm);color:var(--y-ink)">
-      ${Rf(gAgtot(a))}
-      ${saldoDev>0.01?`<div style="margin-top:2px"><span class="bd rd" style="font-size:9px">⚠ Falta ${Rf(saldoDev)}</span></div>`:''}
-    </td>
-    <td><span class="bd ${SC[efStatus(a)]||'gy'}">${efLabel(a)}</span></td>
-    <td style="display:flex;gap:4px;flex-wrap:wrap">
-      ${['pendente','confirmado','atendimento','finalizado'].includes(efStatus(a))||saldoDev>0.01?`<button class="btn gr xs" onclick="abrirFat('${a.id}')">${saldoDev>0.01?'✓ Receber saldo':'✓ Faturar'}</button>`:''}
-      ${['pendente','confirmado','atendimento'].includes(efStatus(a))?`<button class="btn ol xs" style="color:#2563eb;border-color:#2563eb" onclick="finalizarAg('${a.id}')" title="Atendimento feito, pagamento depois">🧾 Finalizar</button>`:''}
-      ${a.status==='concluido'&&saldoDev<=0.01?`<button class="btn ol xs" style="color:var(--purple);border-color:var(--purple)" onclick="reabrirComanda('${a.id}')">↩ Reabrir</button>`:''}
-      ${canc?`<button class="btn gr xs" onclick="reativarAg('${a.id}')">↩ Reativar</button>`:''}
-      ${(!isCancelado(a)&&a.status!=='concluido')?`<button class="btn ol xs" style="color:var(--red);border-color:var(--red)" onclick="cancelarAg('${a.id}')">✕ Cancelar</button>`:''}
-      <button class="btn ol xs" onclick="editAg('${a.id}')">✏</button>
-      <button class="btn gh xs" onclick="verAg('${a.id}')">Ver</button>
-    </td>
-  </tr>`;
-  }).join(''):`<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:24px">Nenhuma comanda encontrada</td></tr>`;
+  // contadores dos botões de filtro (mesmos filtros de data/busca, sem o de status)
+  { let base=D.agendamentos; if(S.user?.role==='prof') base=base.filter(a=>profId(a)===S.user.profId);
+    if(dtIni||dtFim) base=base.filter(x=>{ const dt=(x.data||'').substring(0,10); return !(dtIni&&dt<dtIni)&&!(dtFim&&dt>dtFim); });
+    const nAb=base.filter(a=>!isCanc(a)&&(['pendente','confirmado','atendimento','finalizado'].includes(a.status)||gAgSaldo(a)>0.01)).length;
+    const nPg=base.filter(a=>a.status==='concluido'&&!isCanc(a)).length, nCa=base.filter(isCancelado).length;
+    document.getElementById('cmd-chips').innerHTML=[['abertas','Em aberto',nAb],['concluido','Pagas',nPg],['cancelado','Canceladas',nCa],['','Todas',base.length]].map(([v,t,n])=>`<button class="chip ${f===v?'on':''}" onclick="document.getElementById('cmd-f').value='${v}';renderComandas()">${t} <span class="cnt">${n}</span></button>`).join(''); }
+  const acoes=a=>{ const canc=isCanc(a), saldoDev=canc?0:gAgSaldo(a), st=efStatus(a); const m=[];
+    if(['pendente','confirmado','atendimento'].includes(st)) m.push(['receipt','Finalizar (pagar depois)',`finalizarAg('${a.id}')`]);
+    if(a.status==='concluido'&&saldoDev<=0.01) m.push(['repeat','Reabrir comanda',`reabrirComanda('${a.id}')`]);
+    if(canc) m.push(['repeat','Reativar',`reativarAg('${a.id}')`]);
+    m.push(['edit','Editar',`editAg('${a.id}')`]);
+    if(!isCancelado(a)&&a.status!=='concluido') m.push(['x','Cancelar comanda',`cancelarAg('${a.id}')`,'dz']);
+    const abrir=['pendente','confirmado','atendimento','finalizado'].includes(st)||saldoDev>0.01;
+    return {m, abrir, saldoDev};
+  };
+  window.__cmdMenus={};
+  const kb=(a,m)=>{ window.__cmdMenus[a.id]=m; return `<button class="ib sm ghost" onclick="cmdMenu(this,'${a.id}')" aria-label="Mais ações">${ic('dots')}</button>`; };
+  const linhas=ags.map(a=>{ const canc=isCanc(a); const {m,abrir,saldoDev}=acoes(a); return {a,canc,m,abrir,saldoDev}; });
+  document.getElementById('tb-cmd').innerHTML=linhas.length?linhas.map(({a,canc,m,abrir,saldoDev})=>`<tr class="${canc?'row-canc':''}">
+    <td><div class="row" style="gap:10px">${nvAv(gCNm2(a),'sm')}<div style="min-width:0"><b style="display:block;${canc?'text-decoration:line-through':''}">${relEsc(gCNm2(a))}</b><div class="faint" style="font-size:13px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${relEsc((a.svcs||[]).map(gSNm).join(', ')||'—')}</div></div></div></td>
+    <td>${relEsc(gPNm2(a))}</td>
+    <td style="font-variant-numeric:tabular-nums;white-space:nowrap">${fBR((a.data||'').substring(0,10)).slice(0,5)} · ${a.hora}</td>
+    <td style="text-align:right"><div class="money">${Rf(gAgtot(a))}</div>${saldoDev>0.01&&gAgPago(a)>0.009?`<div style="margin-top:4px"><span class="pill s-warn"><i></i>Falta ${Rf(saldoDev)}</span></div>`:''}</td>
+    <td>${nvPill(a)}</td>
+    <td><div class="acts">${abrir?`<button class="btn gd sm" onclick="abrirFat('${a.id}')">${saldoDev>0.01&&gAgPago(a)>0.009?'Receber saldo':'Receber'}</button>`:`<button class="btn ol sm" onclick="verAg('${a.id}')">Ver</button>`}${kb(a,m)}</div></td>
+  </tr>`).join(''):`<tr><td colspan="6">${nvEmpty('receipt','Nada por aqui','Nenhuma comanda neste filtro.')}</td></tr>`;
+  const mob=document.getElementById('cmd-mob');
+  if(mob) mob.innerHTML=linhas.length?linhas.map(({a,canc,m,abrir,saldoDev},i)=>`<div class="card pad" style="padding:16px;margin-bottom:12px;animation:rise .4s var(--ease) backwards;animation-delay:${Math.min(i,10)*30}ms">
+      <div class="row">${nvAv(gCNm2(a),'sm')}<div style="flex:1;min-width:0"><b style="display:block;${canc?'text-decoration:line-through':''}">${relEsc(gCNm2(a))}</b><small class="faint" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${relEsc((a.svcs||[]).map(gSNm).join(', ')||'—')}</small></div>${nvPill(a)}</div>
+      <div class="row" style="margin-top:12px"><div style="flex:1"><div class="money" style="font-size:18px">${Rf(gAgtot(a))}</div><small class="faint">${relEsc(String(gPNm2(a)).split(' ')[0])} · ${fBR((a.data||'').substring(0,10)).slice(0,5)} às ${a.hora}</small></div>${saldoDev>0.01&&gAgPago(a)>0.009?`<span class="pill s-warn"><i></i>Falta ${Rf(saldoDev)}</span>`:''}</div>
+      <div class="row" style="margin-top:12px">${abrir?`<button class="btn gd" style="flex:1" onclick="abrirFat('${a.id}')">Receber ${Rf(saldoDev>0.01?saldoDev:gAgtot(a))}</button>`:`<button class="btn ol" style="flex:1" onclick="verAg('${a.id}')">Ver comanda</button>`}${kb(a,m)}</div></div>`).join(''):nvEmpty('receipt','Nada por aqui','Nenhuma comanda neste filtro.');
 }
+function cmdMenu(btn,id){ const m=(window.__cmdMenus||{})[id]||[]; nvMenu(btn,m.map(x=>`<button class="${x[3]||''}" onclick="nvMenuFechar();${x[2]}">${ic(x[0])}${x[1]}</button>`).join('')); }
 
 // ============================================================
 // FATURAR (multi-comanda)
@@ -4636,14 +4651,14 @@ function abrirFat(agId){
   const list=document.getElementById('fat-list'); list.innerHTML='';
   { const fd=document.getElementById('fat-debito'); if(fd) fd.innerHTML=avisoDebitoHtml(cliId(ag), agId, 'Marque na lista abaixo para cobrar junto.'); }
   pendentes.forEach(a=>{
-    const item=document.createElement('div'); item.className='cc-item'+(a.id===agId?' sel':'');
+    const item=document.createElement('div'); item.className='cc-item chk'+(a.id===agId?' sel on':'');
     const chk=document.createElement('input'); chk.type='checkbox'; chk.checked=a.id===agId;
-    chk.onchange=()=>{ if(chk.checked){ if(!S.fatIds.includes(a.id))S.fatIds.push(a.id); item.classList.add('sel'); } else { S.fatIds=S.fatIds.filter(x=>x!==a.id); item.classList.remove('sel'); } fatDescPreencher(); calcFatTotal(); };
+    chk.onchange=()=>{ if(chk.checked){ if(!S.fatIds.includes(a.id))S.fatIds.push(a.id); item.classList.add('sel','on'); } else { S.fatIds=S.fatIds.filter(x=>x!==a.id); item.classList.remove('sel','on'); } fatDescPreencher(); calcFatTotal(); };
     item.innerHTML=''; item.appendChild(chk);
     const info=document.createElement('div'); info.style.flex='1';
     const temSaldo=gAgSaldo(a)>0.01;
-    info.innerHTML=`<div style="font-weight:600;font-size:13px">${gCNm2(a)}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">${fBR((a.data||'').substring(0,10))} ${a.hora} · ${(a.svcs||[]).map(gSNm).join(', ')||'—'}${temSaldo?' <span style="color:var(--red)">(saldo pendente)</span>':''}</div>`;
-    const val=document.createElement('div'); val.style.cssText='font-family:var(--fm);font-size:14px;font-weight:700;color:var(--y-ink);white-space:nowrap'; val.textContent=Rf(gAgSaldo(a));
+    info.innerHTML=`<b style="display:block">${relEsc((a.svcs||[]).map(gSNm).join(', ')||'—')}</b><small class="faint" style="display:block">${fBR((a.data||'').substring(0,10)).slice(0,5)} às ${a.hora} · ${relEsc(String(gPNm2(a)).split(' ')[0])}${temSaldo&&gAgPago(a)>0.009?' · <span style="color:var(--bad)">saldo pendente</span>':''}</small>`;
+    const val=document.createElement('div'); val.className='money'; val.textContent=Rf(gAgSaldo(a));
     { const pg=gAgPago(a), tt=gAgtot(a); if(pg>0.009||Math.abs(tt-gAgSaldo(a))>0.009){ const d=document.createElement('div'); d.style.cssText='font-size:11px;color:var(--text3);margin-top:3px'; d.textContent=`Total ${Rf(tt)} · já pago ${Rf(pg)} · falta ${Rf(gAgSaldo(a))}`; info.appendChild(d); } }
     item.appendChild(info); item.appendChild(val);
     item.onclick=e=>{ if(e.target!==chk){ chk.checked=!chk.checked; chk.onchange(); } };
@@ -4658,7 +4673,7 @@ function abrirFat(agId){
   const saldoBtn=document.getElementById('pg-saldo-btn');
   const saldoInfo=document.getElementById('fat-saldo-info');
   if(saldoCli>0){
-    saldoBtn.style.display=''; saldoBtn.textContent=`💳 Saldo (${Rf(saldoCli)})`;
+    saldoBtn.style.display=''; saldoBtn.innerHTML=`${ic('wallet')}Saldo ${Rf(saldoCli)}`;
     saldoInfo.style.display='block'; saldoInfo.textContent=`Saldo disponível: ${Rf(saldoCli)}`;
   } else {
     saldoBtn.style.display='none'; saldoInfo.style.display='none';
@@ -4670,8 +4685,29 @@ function abrirFat(agId){
   const chk=document.getElementById('fat-custom-chk'); if(chk)chk.checked=false;
   const wrap=document.getElementById('fat-custom-wrap'); if(wrap)wrap.style.display='none';
   const cv=document.getElementById('fat-custom-val'); if(cv)cv.value='';
+  { const c0=D.clientes.find(x=>x.id===cid); document.getElementById('fat-t').innerHTML=`<div class="row" style="gap:12px">${nvAv(c0?c0.nome:gCNm2(ag))}<div><div style="font-size:21px;font-weight:800">Receber</div><div style="font-size:13.5px;font-weight:500;color:var(--ink-3)">${relEsc(c0?c0.nome:gCNm2(ag))}</div></div></div>`; }
+  document.getElementById('fat-price').classList.remove('on'); nvFatBotoes();
   calcFatTotal(); openModal('m-fat');
 }
+
+// ---- Receber no novo visual: forma escolhida + valor; "Dividir pagamento" lança a 1ª e abre a 2ª forma ----
+function nvFatBotoes(){ const n=(S.pgtos||[]).length, b=document.getElementById('fat-dividir'); if(b) b.innerHTML=ic('plus')+(n?'Adicionar outra forma':'Dividir pagamento (outra forma)'); }
+function nvFatPendente(){ const v=parseFloat(document.getElementById('pg-vl')?.value)||0; return S.selPgTipo&&v>0; }
+function nvFatDividir(){
+  if(!S.selPgTipo){ toast('Escolha a forma de pagamento da primeira parte','w'); return; }
+  const v=parseFloat(document.getElementById('pg-vl')?.value)||0, tot=S._fatTotal||0, ja=(S.pgtos||[]).reduce((t,p)=>t+p.valor,0);
+  if(v<=0){ toast('Digite quanto foi pago nessa forma','w'); return; }
+  if(v>=tot-ja-0.009){ toast('Para dividir, digite só a parte paga nessa forma (menos que o total)','w'); return; }
+  addPg(); toast('Agora escolha a segunda forma de pagamento');
+}
+function nvFatParcial(){
+  const el=document.getElementById('fat-parcial'); if(!el) return;
+  const tot=S._fatTotal||0, ja=(S.pgtos||[]).reduce((t,p)=>t+p.valor,0), v=parseFloat(document.getElementById('pg-vl')?.value)||0;
+  const soma=ja+(S.selPgTipo?v:0);
+  el.style.color=''; el.textContent='Se receber menos que o total, a diferença fica pendente na ficha da cliente.';
+  if(soma>0.009&&soma<tot-0.009){ el.style.color='var(--warn)'; el.textContent=`Pagamento parcial: ficam ${Rf(tot-soma)} pendentes na ficha da cliente.`; }
+}
+function nvFatConfirmar(){ if(nvFatPendente()) addPg(); confirmarFat(); }
 function toggleCustomVal(){
   const chk=document.getElementById('fat-custom-chk');
   const wrap=document.getElementById('fat-custom-wrap');
@@ -4710,13 +4746,14 @@ function calcFatTotal(){
   const pgWrap=document.getElementById('fat-pg-wrap');
   const isZero = tot<0.01;
   if(zeroInfo){
-    zeroInfo.style.display = isZero?'block':'none';
+    zeroInfo.style.display = isZero?'flex':'none';
     const pagoSel=(S.fatIds||[]).map(id=>D.agendamentos.find(x=>x.id===id)).filter(Boolean).reduce((t,x)=>t+gAgPago(x),0);
     zeroInfo.innerHTML = (isZero && !usandoCustom && pagoSel>0.009)
-      ? `✓ Já está pago — ${Rf(pagoSel)} no caixa. Nada a cobrar.<div style="font-weight:400;font-size:12px;color:var(--text2);margin-top:6px">Para mudar itens ou valor: feche aqui, toque em ✏ Editar (o sistema recalcula o que falta) ou use ↩ Reabrir para estornar o pagamento.</div>`
-      : '✓ Nada a cobrar — clique em Confirmar para encerrar a comanda';
+      ? `${ic('check')}<span>Já está pago: ${Rf(pagoSel)} no caixa. Nada a cobrar.<span style="display:block;font-weight:400;font-size:13px;color:var(--ink-2);margin-top:6px">Para mudar itens ou valor: feche aqui e toque em Editar (o sistema recalcula o que falta), ou reabra a comanda para estornar o pagamento.</span></span>`
+      : `${ic('check')}<span>Nada a cobrar. Toque em Confirmar para encerrar a comanda.</span>`;
   }
   if(pgWrap) pgWrap.style.display = isZero?'none':'block';
+  try{ nvFatParcial(); }catch(e){}
 }
 // Taxas do crédito parcelado configuradas pelo salão: {2:4.5, 3:5.2, ...}
 function taxasParcelado(){ let t=(D.cfgRow&&D.cfgRow.taxas_parcelado)||{}; if(typeof t==='string'){ try{ t=JSON.parse(t); }catch(_){ t={}; } }
@@ -4756,14 +4793,14 @@ function atualizarRestanteInfo(){
   if(jaAdicionado===0){ el.style.display='none'; return; }
   el.style.display='block';
   if(restante>0.009){
-    el.style.color='var(--gold)';
+    el.style.color='var(--warn)';
     el.textContent=`Já lançado: ${Rf(jaAdicionado)} · Falta: ${Rf(restante)}`;
   } else if(restante<-0.009){
     el.style.color='var(--red)';
     el.textContent=`Já lançado: ${Rf(jaAdicionado)} · Valor A MAIS: ${Rf(Math.abs(restante))} (gorjeta/arredondamento)`;
   } else {
-    el.style.color='var(--green)';
-    el.textContent=`✓ Valor completo lançado: ${Rf(jaAdicionado)}`;
+    el.style.color='var(--ok)';
+    el.textContent=`Valor completo lançado: ${Rf(jaAdicionado)}`;
   }
 }
 function addPg(){
@@ -4783,10 +4820,12 @@ function addPg(){
   const list=document.getElementById('pg-list');
   const row=document.createElement('div'); row.className='pg-row'; row.dataset.uid=pgUid;
   const nms={pix:'PIX',dinheiro:'Dinheiro',credito:'Crédito',debito:'Débito',saldo:'💳 Saldo Cliente'};
-  row.innerHTML=`<span style="font-weight:600">${nms[S.selPgTipo]}${parcelas>1?' '+parcelas+'x':''}</span><span style="color:var(--text3)">${taxa>0?'(-'+taxa+'%) ≈ '+Rf(liq):''}</span><span style="font-family:var(--fm);color:var(--y-ink)">${Rf(val)}</span>`;
-  const rm=document.createElement('button'); rm.className='rm'; rm.textContent='✕';
-  rm.onclick=()=>{ S.pgtos=S.pgtos.filter(p=>p.uid!==pgUid); row.remove(); updTax(); atualizarRestanteInfo(); };
+  const icp={pix:'pix',dinheiro:'cash',credito:'card',debito:'card',saldo:'wallet'}[S.selPgTipo]||'wallet';
+  row.innerHTML=`<span class="av sm" style="border-radius:10px;background:var(--surface);color:var(--ink-2)">${ic(icp)}</span><div style="flex:1;min-width:0"><b style="display:block">${String(nms[S.selPgTipo]).replace(/^[^\wÀ-ÿ]+/,'')}${parcelas>1?' '+parcelas+'x':''}</b><small class="faint">${taxa>0?'taxa '+taxa+'% · líquido ≈ '+Rf(liq):'sem taxa'}</small></div><span class="money">${Rf(val)}</span>`;
+  const rm=document.createElement('button'); rm.className='ib sm ghost'; rm.innerHTML=ic('x'); rm.setAttribute('aria-label','Tirar este pagamento');
+  rm.onclick=()=>{ S.pgtos=S.pgtos.filter(p=>p.uid!==pgUid); row.remove(); updTax(); atualizarRestanteInfo(); nvFatBotoes(); };
   row.appendChild(rm); list.appendChild(row); updTax(); atualizarRestanteInfo(); document.getElementById('pg-vl').value='';
+  document.querySelectorAll('.pg-b').forEach(b=>b.classList.remove('sel')); S.selPgTipo=null; { const pb=document.getElementById('pg-parc-box'); if(pb) pb.style.display='none'; } nvFatBotoes();
 }
 function updTax(){
   const tt=S.pgtos.reduce((t,p)=>t+p.valor*(p.taxa/100),0);
@@ -4805,9 +4844,9 @@ function atualizarResumoPgto(){
   const grp={};
   S.pgtos.forEach(p=>{ grp[p.tipo]=(grp[p.tipo]||0)+p.valor; });
   lista.innerHTML=Object.entries(grp).map(([tipo,val])=>
-    `<div style="display:flex;justify-content:space-between;padding:2px 0">
-      <span>${nms[tipo]||tipo}${tipo==='saldo'?' <span style="color:var(--text3)">(não soma no caixa)</span>':''}</span>
-      <span style="font-family:var(--fm)">${Rf(val)}</span>
+    `<div style="display:flex;justify-content:space-between;padding:3px 0">
+      <span>${String(nms[tipo]||tipo).replace(/^[^\wÀ-ÿ]+/,'')}${tipo==='saldo'?' <span style="color:var(--ink-3)">(não soma no caixa)</span>':''}</span>
+      <span class="money">${Rf(val)}</span>
     </div>`
   ).join('');
   const totalCaixa=S.pgtos.filter(p=>p.tipo!=='saldo').reduce((t,p)=>t+p.valor,0);
@@ -5065,7 +5104,7 @@ async function executarFat(){
     toast('Erro ao faturar: '+e.message+' — nada foi lançado, pode tentar de novo','e');
   } finally {
     S._faturando = false;
-    if(btnConfirmar){ btnConfirmar.disabled = false; btnConfirmar.style.opacity = '1'; btnConfirmar.style.pointerEvents = 'auto'; btnConfirmar.textContent = '✓ CONFIRMAR'; }
+    if(btnConfirmar){ btnConfirmar.disabled = false; btnConfirmar.style.opacity = '1'; btnConfirmar.style.pointerEvents = 'auto'; btnConfirmar.innerHTML = ic('check')+'Confirmar'; }
   }
 }
 
