@@ -1373,6 +1373,21 @@ table.t td{vertical-align:middle}
 @media print{.relbar,.tabs,#rel-chart-lg{display:none!important}}
 #sec-relatorios .fineprint{margin-top:22px;font-size:12.5px;color:var(--ink-3)}
 @media(max-width:600px){.bars.wk .v{display:none}#rel-cli .li .t small{white-space:normal}#rel-cli .li .t b{white-space:normal}}
+/* ---- configurações ---- */
+.set{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+.setnav{padding:8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:8px}
+.setnav button{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:14px;border:0;background:none;color:var(--ink-2);font:inherit;font-weight:600;font-size:14.5px;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.setnav button:hover{background:var(--surface-2);color:var(--ink)}
+.setnav button.on{background:var(--y);color:var(--on-y)}
+.setnav button svg{width:20px;height:20px;flex:none}
+.setb{min-width:0}.cfgp{animation:rise .35s var(--ease) both}
+.cfg-ft{display:flex;justify-content:flex-end;margin-top:20px}
+.cfg-rapido{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--ink-3)}
+#sec-config .fg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sec-config .fgr label{font-size:13px;font-weight:600;color:var(--ink-2)}
+#cfg-autos .th2,#cfg-series .th2{background:none;border:0;padding:0 0 12px}
+#cfg-autos .th2-t,#cfg-series .th2-t{font-size:16px;font-weight:800;text-transform:none;letter-spacing:0;color:var(--ink)}
+@media(max-width:768px){.set{grid-template-columns:minmax(0,1fr);gap:12px}.setnav{flex-direction:row;overflow-x:auto;position:static;scrollbar-width:none;padding:6px}.setnav::-webkit-scrollbar{display:none}.setnav button{flex:none;height:40px;font-size:13.5px;padding:0 12px;white-space:nowrap}#sec-config .fg2{grid-template-columns:minmax(0,1fr)}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1626,31 +1641,26 @@ table.t td{vertical-align:middle}
 
       <!-- CONFIG -->
       <div id="sec-config" class="sec">
-        <div class="tw" id="cfg-series" style="margin-bottom:14px"></div>
-        <div class="tw" id="cfg-autos" style="margin-bottom:14px"></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px">
-          <div class="tw"><div class="th2"><span class="th2-t">Profissionais</span><div class="tb-sp"></div><button class="btn gd xs" onclick="abrirProf(null)">+ Adicionar</button></div>
-            <table><thead><tr><th>Nome</th><th>Comissão</th><th>Horário</th><th>Ações</th></tr></thead><tbody id="tb-prof"></tbody></table>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:14px">TAXAS DE CARTÃO</div>
-            <div class="fg fg2">
-              <div class="fgr"><label>Crédito (%)</label><input type="number" id="cfg-cr" step="0.1"></div>
-              <div class="fgr"><label>Débito (%)</label><input type="number" id="cfg-db" step="0.1"></div>
-            </div>
-            <div style="font-size:11px;color:var(--text3);font-weight:600;margin:4px 0 6px">CRÉDITO PARCELADO (% por nº de parcelas — vazio = não oferece)</div>
-            <div id="cfg-parc" class="campo-mini" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px"></div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--text3)">Preencher rápido: <span class="campo-mini" style="width:70px"><input type="number" step="0.01" id="cfg-parc-base" placeholder="2x %"></span> + <span class="campo-mini" style="width:70px"><input type="number" step="0.01" id="cfg-parc-inc" placeholder="+% /x"></span> por parcela até <span class="campo-mini" style="width:60px"><input type="number" id="cfg-parc-ate" value="12" min="2" max="12"></span>x <button class="btn ol xs" onclick="parcPreencher()">Aplicar</button></div>
-            <div class="dv"></div>
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:14px">HORÁRIO DE FUNCIONAMENTO</div>
+        <div class="set">
+          <nav class="card setnav" id="cfg-nav" aria-label="Seções"><button data-k="prof" onclick="cfgSec('prof')"><span data-ic="users"></span>Profissionais</button><button data-k="hor" onclick="cfgSec('hor')"><span data-ic="clock"></span>Horário</button><button data-k="tax" onclick="cfgSec('tax')"><span data-ic="card"></span>Taxas de cartão</button><button data-k="wpp" onclick="cfgSec('wpp')"><span data-ic="msg"></span>WhatsApp</button><button data-k="aut" onclick="cfgSec('aut')"><span data-ic="zap"></span>Automações</button><button data-k="cat" onclick="cfgSec('cat')"><span data-ic="tag"></span>Categorias</button></nav>
+          <div class="setb">
+            <section class="card pad cfgp" data-k="prof"><div class="ch"><h3>Profissionais</h3><button class="btn gd sm" onclick="abrirProf(null)"><span data-ic="plus"></span>Adicionar</button></div><div class="list" id="tb-prof"></div></section>
+            <section class="card pad cfgp" data-k="hor"><div class="ch"><h3>Horário de funcionamento</h3></div><p class="faint" style="font-size:13.5px;margin-bottom:14px">É o horário que aparece na agenda. O horário de cada profissional fica em Profissionais.</p>
             <div class="fg fg2">
               <div class="fgr"><label>Abertura</label><input type="time" id="cfg-ab"></div>
               <div class="fgr"><label>Fechamento</label><input type="time" id="cfg-fe"></div>
             </div>
-            <div style="margin-top:14px"><button class="btn gd sm" onclick="saveConfig()">Salvar</button></div>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:14px">📱 WHATSAPP (servidor Baileys — envio em lote)</div>
+<div class="cfg-ft"><button class="btn gd" onclick="saveConfig()"><span data-ic="check"></span>Salvar</button></div></section>
+            <section class="card pad cfgp" data-k="tax"><div class="ch"><h3>Taxas de cartão</h3></div>
+            <div class="fg fg2">
+              <div class="fgr"><label>Crédito (%)</label><input type="number" id="cfg-cr" step="0.1"></div>
+              <div class="fgr"><label>Débito (%)</label><input type="number" id="cfg-db" step="0.1"></div>
+            </div>
+            <p class="lbl" style="margin:20px 0 4px">Crédito parcelado (%)</p><p class="faint" style="font-size:13px;margin-bottom:10px">Taxa por número de parcelas. Deixe vazio as parcelas que você não oferece.</p>
+            <div id="cfg-parc" class="campo-mini" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px"></div>
+            <div class="cfg-rapido">Preencher rápido: <span class="campo-mini" style="width:70px"><input type="number" step="0.01" id="cfg-parc-base" placeholder="2x %"></span> + <span class="campo-mini" style="width:70px"><input type="number" step="0.01" id="cfg-parc-inc" placeholder="+% /x"></span> por parcela até <span class="campo-mini" style="width:60px"><input type="number" id="cfg-parc-ate" value="12" min="2" max="12"></span>x <button class="btn ol xs" onclick="parcPreencher()">Aplicar</button></div>
+<div class="cfg-ft"><button class="btn gd" onclick="saveConfig()"><span data-ic="check"></span>Salvar</button></div></section>
+            <section class="card pad cfgp" data-k="wpp"><div class="ch"><h3>WhatsApp</h3><span class="faint" style="font-size:13px">Servidor Baileys</span></div>
             <div class="fg">
               <div class="fgr"><label>URL da API</label><input id="cfg-wa-url" placeholder="http://localhost:8080" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
               <div class="fg fg2">
@@ -1659,27 +1669,24 @@ table.t td{vertical-align:middle}
               </div>
               <div style="font-size:11px;color:var(--text3);margin-top:4px">As respostas <b>Sim/Não</b> das clientes são registradas sozinhas no campo <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">wa_status</code> (o servidor escuta o WhatsApp). Instância = <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">salao</code> (qualquer nome serve).</div>
               <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-                <button class="btn sm" onclick="abrirQRWA()">📷 Abrir QR Code</button>
+                <button class="btn sm" onclick="abrirQRWA()"><span data-ic="grid"></span>Abrir QR Code</button>
               </div>
               <div class="dv"></div>
-              <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">MEU NÚMERO (para receber relatórios)</div>
+              <p class="lbl" style="margin:4px 0 10px">Meu número (para receber relatórios)</p>
               <div class="fg fg2">
                 <div class="fgr"><label>Meu WhatsApp</label><input id="cfg-wa-dono" placeholder="11999990000" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
                 <div class="fgr"><label>Horário do relatório diário</label><input type="time" id="cfg-wa-relhr" value="07:00" style="background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:8px 11px;color:var(--text);font-size:13px;outline:none;width:100%"></div>
               </div>
               <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn gd sm" onclick="saveConfigWA()">Salvar config WhatsApp</button>
-                <button class="btn gh sm" onclick="testarWA()">📡 Testar conexão</button>
-                <button class="btn gh sm" onclick="waRelatorio()">📊 Enviar relatório agora</button>
+                <button class="btn gd sm" onclick="saveConfigWA()">Salvar WhatsApp</button>
+                <button class="btn gh sm" onclick="testarWA()"><span data-ic="wifi"></span>Testar conexão</button>
+                <button class="btn gh sm" onclick="waRelatorio()"><span data-ic="send"></span>Enviar relatório agora</button>
               </div>
-            </div>
-          </div>
-        </div>
-        <!-- CATEGORIAS -->
-        <div class="tw" style="padding:16px;margin-top:14px">
-          <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:12px">🏷 CATEGORIAS DE SERVIÇOS</div>
-          <div id="cat-list" style="margin-bottom:14px;max-height:280px;overflow-y:auto;border:var(--brd);border-radius:var(--r2)"></div>
-          <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.5px;margin-bottom:8px">NOVA CATEGORIA</div>
+            </div></section>
+            <section class="cfgp" data-k="aut"><div class="card pad" id="cfg-autos"></div><div class="card pad" id="cfg-series" style="margin-top:16px"></div></section>
+            <section class="cfgp" data-k="cat"><div class="card pad"><div class="ch"><h3>Categorias de serviços</h3></div>
+          <div id="cat-list" class="list" style="margin-bottom:14px;max-height:360px;overflow-y:auto"></div>
+          <p class="lbl" style="margin:4px 0 8px">Nova categoria</p>
           <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
             <div style="width:60px">
               <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:3px">Emoji</label>
@@ -1689,12 +1696,10 @@ table.t td{vertical-align:middle}
               <label style="font-size:10px;color:var(--text3);display:block;margin-bottom:3px">Nome *</label>
               <input id="cat-nome" placeholder="Ex: Massagem, Spa..." style="width:100%;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none">
             </div>
-            <button class="btn gd sm" onclick="adicionarCat()" style="white-space:nowrap">+ Adicionar</button>
+            <button class="btn gd sm" onclick="adicionarCat()" style="white-space:nowrap"><span data-ic="plus"></span>Adicionar</button>
           </div>
-        </div>
-        <!-- CLASSIFICAÇÃO DE SERVIÇOS (opcional) -->
-        <div class="tw" style="padding:16px;margin-top:14px">
-          <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:6px">🧩 CLASSIFICAÇÃO DE SERVIÇOS <span style="font-weight:400">(opcional — usada nos pacotes por nível)</span></div>
+          </div>
+            <div class="card pad" style="margin-top:16px"><div class="ch"><h3>Classificação de serviços</h3><span class="tag">Opcional</span></div>
           <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Agrupe os serviços para montar pacotes do tipo "a cliente escolhe até 3 de um grupo + 1 de outro" com valor fixo.</div>
           <div class="fgr"><label>Tipo</label>
             <select id="cl-modelo" onchange="clModeloTrocar()">
@@ -1709,6 +1714,8 @@ table.t td{vertical-align:middle}
           <label id="cl-auto-box" style="display:flex;gap:8px;align-items:center;font-size:12px;margin-top:8px;cursor:pointer"><input type="checkbox" id="cl-auto" onchange="clRender(true)" style="accent-color:var(--gold)"> Classificar sozinho pelo valor quando o serviço não tiver grupo escolhido</label>
           <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn gd sm" onclick="salvarClassif()">Salvar classificação</button></div>
           <div id="cl-lote"></div>
+          </div></section>
+          </div>
         </div>
       </div>
     </div>
@@ -5417,12 +5424,8 @@ function renderCatConfig(){
   el.innerHTML=D.categorias.map(c=>{
     const isLast=D.categorias.length===1;
     const canDel=!isLast; // só impede deletar a última categoria
-    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--bc)">
-      <span style="font-size:18px">${c.emoji}</span>
-      <span style="flex:1;font-size:13px;font-weight:600">${c.lbl}</span>
-      <span style="font-size:10px;color:var(--text3);font-family:var(--fm)">${c.id}</span>
-      ${canDel?`<button class="btn gh xs" onclick="delCat('${c.id}')" title="Remover categoria">✕</button>`:'<span style="font-size:10px;color:var(--text3)">única</span>'}
-    </div>`;
+    return`<div class="li"><span class="av sm" style="border-radius:12px;background:var(--surface-2);font-size:17px">${c.emoji||ic('tag')}</span><div class="t"><b>${relEsc(String(c.lbl).replace(/^[^\wÀ-ÿ]+/,'').trim())}</b><small>${D.servicos.filter(x=>normCat(x.categoria)===c.id).length} serviço(s)</small></div>
+      ${canDel?`<button class="ib sm ghost" onclick="delCat('${c.id}')" title="Remover categoria" aria-label="Remover categoria">${ic('trash')}</button>`:'<span class="tag">Única</span>'}</div>`;
   }).join('');
   updateCatBars();
 }
@@ -6491,19 +6494,21 @@ function renderConfig(){
   try{ renderSeries(); renderAutos(); }catch(e){ console.error(e); }
   renderCatConfig();
   try{ clCarregar(); clRender(); }catch(e){ console.error('classif',e); }
-  document.getElementById('tb-prof').innerHTML=D.profs.length?D.profs.map(p=>`<tr>
-    <td><div style="font-weight:600">${p.nome}</div><div style="font-size:11px;color:var(--text3)">${p.email}</div></td>
-    <td>${p.comissao||p.com||0}%</td>
-    <td style="font-family:var(--fm);font-size:11px">${p.entrada||'08:00'}–${p.saida||'18:00'}</td>
-    <td style="display:flex;gap:4px"><button class="btn ol xs" onclick="abrirProf('${p.id}')">✏</button><button class="btn rd xs" onclick="delProf('${p.id}')">✕</button></td>
-  </tr>`).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">Nenhum profissional cadastrado</td></tr>';
+  window.__prfMenus={};
+  document.getElementById('tb-prof').innerHTML=D.profs.length?D.profs.map(p=>{ window.__prfMenus[p.id]=[['edit','Editar',`abrirProf('${p.id}')`],['trash','Excluir',`delProf('${p.id}')`,'dz']];
+    return `<div class="li">${nvAv(p.nome)}<div class="t"><b>${relEsc(p.nome)}</b><small>Comissão de ${p.comissao||p.com||0}% · ${p.entrada||'08:00'} às ${p.saida||'18:00'}${p.email?' · '+relEsc(p.email):''}</small></div>
+      <button class="btn ol sm desk-only" onclick="abrirProf('${p.id}')">${ic('edit')}Editar</button>
+      <button class="ib sm ghost" onclick="nvMenu(this,(window.__prfMenus['${p.id}']||[]).map(x=>'<button class=&quot;'+(x[3]||'')+'&quot; onclick=&quot;nvMenuFechar();'+x[2]+'&quot;>'+ic(x[0])+x[1]+'</button>').join(''))" aria-label="Mais ações">${ic('dots')}</button></div>`; }).join('')
+    :nvEmpty('users','Nenhum profissional cadastrado','Toque em Adicionar para cadastrar a equipe.');
+  cfgSec(S.cfgSec||'prof');
 }
 // preenche as taxas do parcelado de uma vez: 2x = base, cada parcela a mais soma "inc"
+function cfgSec(k){ S.cfgSec=k; document.querySelectorAll('#cfg-nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); document.querySelectorAll('#sec-config .cfgp').forEach(x=>x.style.display=x.dataset.k===k?'':'none'); try{ if(innerWidth<=768) document.querySelector('#cfg-nav .on')?.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} }
 function parcPreencher(){
   const b=parseFloat(document.getElementById('cfg-parc-base').value), inc=parseFloat(document.getElementById('cfg-parc-inc').value)||0, ate=Math.min(12,Math.max(2,parseInt(document.getElementById('cfg-parc-ate').value)||12));
   if(!Number.isFinite(b)){ toast('Informe a taxa do 2x','e'); return; }
   for(let n=2;n<=12;n++){ const el=document.getElementById('cfg-parc-'+n); if(el) el.value=n<=ate?(Math.round((b+inc*(n-2))*100)/100):''; }
-  toast('Taxas preenchidas — confira e toque em SALVAR');
+  toast('Taxas preenchidas. Confira e toque em Salvar');
 }
 
 async function saveConfig(){
@@ -6873,11 +6878,11 @@ function renderSeries(){
   const el=document.getElementById('cfg-series'); if(!el) return;
   if(S.user?.role!=='admin'){ el.style.display='none'; return; } el.style.display='';
   const l=D.series||[];
-  if(!l.length){ el.innerHTML=`<div style="padding:10px 14px;font-size:12px;color:var(--text3)">🔁 <b>Repetições:</b> nenhuma ainda. Abra um agendamento (Ver) e toque em <b>🔁 Repetir</b>.</div>`; return; }
-  el.innerHTML=`<div class="th2"><span class="th2-t">🔁 Agendamentos que se repetem</span></div>`+(l.length?`<table class="rt"><thead><tr><th>Cliente</th><th>Regra</th><th>Próximo</th><th>Ações</th></tr></thead><tbody>${l.map(se=>{
+  if(!l.length){ el.innerHTML=`<div style="padding:10px 14px;font-size:12px;color:var(--text3)"><b style="color:var(--ink);font-size:16px;display:block;margin-bottom:6px">Agendamentos que se repetem</b>Nenhum ainda. Abra um agendamento e, no menu ⋯, toque em <b>Repetir</b>.</div>`; return; }
+  el.innerHTML=`<div class="th2"><span class="th2-t">Agendamentos que se repetem</span></div>`+(l.length?`<table class="rt"><thead><tr><th>Cliente</th><th>Regra</th><th>Próximo</th><th>Ações</th></tr></thead><tbody>${l.map(se=>{
     const sv=(se.servicos||[]).map(id=>(D.servicos.find(x=>x.id===id)||{}).nome).filter(Boolean).join(' + ');
     const prox=(D.agendamentos.filter(a=>a.serie_id===se.id&&!isCancelado(a)&&a.status!=='concluido').map(a=>(a.data||'').substring(0,10)).sort()[0])||'';
-    return `<tr><td><strong>${relEsc(gCNm(se.cliente_id))}</strong><div style="font-size:11px;color:var(--text3)">${relEsc(sv)} · ${se.hora}</div></td><td>${serieTexto(se)}</td><td>${se.ativa?(prox?fBR(prox):'após o atual passar'):'⏸ pausada'}</td><td style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn ol xs" onclick="seriePausar('${se.id}')">${se.ativa?'⏸ Pausar':'▶ Retomar'}</button><button class="btn rd xs" onclick="serieExcluir('${se.id}')">🗑</button></td></tr>`;}).join('')}</tbody></table>`:`<div style="padding:16px;color:var(--text3);font-size:13px">Nenhuma repetição ainda. Abra um agendamento (Ver) e toque em <b>🔁 Repetir</b>.</div>`);
+    return `<tr><td><strong>${relEsc(gCNm(se.cliente_id))}</strong><div style="font-size:11px;color:var(--text3)">${relEsc(sv)} · ${se.hora}</div></td><td>${serieTexto(se)}</td><td>${se.ativa?(prox?fBR(prox):'após o atual passar'):'pausada'}</td><td style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn ol xs" onclick="seriePausar('${se.id}')">${se.ativa?'Pausar':'Retomar'}</button><button class="btn rd xs" onclick="serieExcluir('${se.id}')" aria-label="Excluir">${ic('trash')}</button></td></tr>`;}).join('')}</tbody></table>`:`<div style="padding:16px;color:var(--text3);font-size:13px">Nenhuma repetição ainda. Abra um agendamento (Ver) e toque em <b>🔁 Repetir</b>.</div>`);
   try{ el.querySelectorAll('table.rt').forEach(rtLabel); }catch(e){}
 }
 async function seriePausar(id){
@@ -6941,7 +6946,7 @@ function renderAutos(){
   const el=document.getElementById('cfg-autos'); if(!el) return;
   if(S.user?.role!=='admin'){ el.style.display='none'; return; } el.style.display='';
   const l=D.autos||[];
-  const cab=`<div class="th2"><span class="th2-t">💌 Automações de mensagem</span><div class="tb-sp"></div><button class="btn gd xs" onclick="autoAbrir(null)">+ Nova automação</button></div>`;
+  const cab=`<div class="th2"><span class="th2-t">Automações de mensagem</span><div class="tb-sp"></div><button class="btn gd sm" onclick="autoAbrir(null)">${ic('plus')}Nova automação</button></div>`;
   if(D.autosOk===false){ el.innerHTML=cab+`<div style="padding:14px;font-size:12px;color:var(--text3)">Falta rodar o arquivo <b>automacoes.sql</b> no Supabase para liberar este recurso.</div>`; return; }
   if(!l.length){ el.innerHTML=cab+`<div style="padding:14px;font-size:12px;color:var(--text3);line-height:1.6">Nenhuma automação ainda. Aqui você cria regras que mandam WhatsApp sozinhas: <b>quando</b> (ex.: último sábado do mês), <b>para quem</b> (ex.: quem fez laser e não voltou há 30 dias) e <b>qual mensagem</b>.</div>`; return; }
   el.innerHTML=cab+`<div style="padding:4px 14px 12px">`+l.map(au=>{
@@ -6951,17 +6956,17 @@ function renderAutos(){
     return `<div style="padding:12px 0;border-top:1px solid var(--bc)">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span style="font-weight:700;font-size:13px;flex:1;min-width:140px">${relEsc(au.nome)}</span>
-        <span class="bd ${au.ativa?'gr':'gy'}">${au.ativa?'🟢 Ligada':'⚪ Desligada'}</span><span class="bd bl">${fila.length} na fila</span>
+        <span class="bd ${au.ativa?'gr':'gy'}">${au.ativa?'Ligada':'Desligada'}</span><span class="bd bl">${fila.length} na fila</span>
       </div>
       <div style="font-size:12px;color:var(--text3);line-height:1.55;margin-top:4px">${relEsc(autoQuando(au))}<br>Para: ${relEsc(svc)} · sem vir há mais de ${Number(au.sumiu_dias)||30} dias · até ${Math.min(AUTO_MAX_CICLO,Number(au.max_ciclo)||AUTO_MAX_CICLO)} clientes por ciclo<br>${j.evento?(j.ativa?`<b style="color:var(--y-ink)">Em andamento</b> (evento dia ${fBR(j.evento)}) · enviadas neste ciclo: ${usadas}`:`Próximo evento: ${fBR(j.evento)}`):''}${ult?` · última mensagem: ${fBR(String(ult.enviado_em).substring(0,10))}`:''}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-        <button class="btn ${au.ativa?'ol':'gd'} xs" onclick="autoToggle('${au.id}')">${au.ativa?'⏸ Desligar':'▶ Ligar'}</button>
-        <button class="btn ol xs" onclick="autoAbrir('${au.id}')">✏ Editar</button>
-        <button class="btn ol xs" onclick="autoDuplicar('${au.id}')">⧉ Duplicar</button>
-        <button class="btn rd xs" onclick="autoExcluir('${au.id}')">🗑</button>
+        <button class="btn ${au.ativa?'ol':'gd'} xs" onclick="autoToggle('${au.id}')">${au.ativa?'Desligar':'Ligar'}</button>
+        <button class="btn ol xs" onclick="autoAbrir('${au.id}')">${ic('edit')}Editar</button>
+        <button class="btn ol xs" onclick="autoDuplicar('${au.id}')">${ic('copy')}Duplicar</button>
+        <button class="btn rd xs" onclick="autoExcluir('${au.id}')" aria-label="Excluir">${ic('trash')}</button>
       </div>
       ${fila.length?`<div style="font-size:11px;color:var(--text3);margin-top:6px">Fila: ${fila.slice(0,8).map(x=>relEsc(x.c.nome.split(' ')[0])+' ('+x.dias+'d)').join(', ')}${fila.length>8?'…':''}</div>`:''}
-    </div>`;}).join('')+`<div style="font-size:11px;color:var(--text3);line-height:1.5;border-top:1px solid var(--bc);padding-top:10px">🛡 <b>Proteção do WhatsApp:</b> no máximo ${AUTO_MAX_CICLO} clientes por automação a cada ciclo, ${AUTO_MAX_DIA} mensagens por dia somando tudo, só em horário comercial (10h–17h, sem domingo), com pausa entre uma e outra e cada cliente no máximo 1 vez a cada 25 dias. Quem responde "parar" não recebe mais.</div></div>`;
+    </div>`;}).join('')+`<div style="font-size:11px;color:var(--text3);line-height:1.5;border-top:1px solid var(--bc);padding-top:10px"><b>Proteção do WhatsApp:</b> no máximo ${AUTO_MAX_CICLO} clientes por automação a cada ciclo, ${AUTO_MAX_DIA} mensagens por dia somando tudo, só em horário comercial (10h–17h, sem domingo), com pausa entre uma e outra e cada cliente no máximo 1 vez a cada 25 dias. Quem responde "parar" não recebe mais.</div></div>`;
 }
 let _autoEd=null;
 function autoAbrir(id){
