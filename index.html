@@ -1311,6 +1311,68 @@ table.t td{vertical-align:middle}
 .pkc-nm{font-size:16.5px;font-weight:800;display:block;line-height:1.3}
 .pkc-svcs{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:12px 0 14px}
 @media(max-width:768px){#pkg-grid.pk-grid{grid-template-columns:minmax(0,1fr)}}
+/* ---- relatórios ---- */
+.relbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.relbar .rb-p,.relbar .rb-w{display:flex;align-items:center;gap:8px;min-width:0}
+.relbar .rb-w{margin-left:auto}
+.relbar .daynav{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.relbar .daynav button[disabled]{opacity:.3;pointer-events:none}
+.relbar .daynav b{min-width:150px;text-align:center;font-size:14.5px}
+.probtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;cursor:pointer;transition:all .2s var(--ease)}
+.probtn svg{width:18px;height:18px}.probtn>svg:last-child{width:16px;height:16px;color:var(--ink-3)}
+.probtn:hover{border-color:var(--ink-3)}
+.probtn.on{background:var(--y);border-color:transparent;color:var(--on-y)}.probtn.on>svg:last-child{color:var(--on-y)}
+.av.xs{width:24px;height:24px;font-size:10.5px}
+.rel-hero h2{font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:2px;max-width:760px}
+.rel-t{font-size:17px;font-weight:800;margin:24px 0 12px}.rel-t small{font-size:13px;font-weight:600}
+.rks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.rk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--sh-1);min-width:0}
+.rk-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.rk b{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rk small{font-size:12.5px;color:var(--ink-3)}.rk .meta{color:var(--ink-2);font-weight:600;margin-top:4px}
+.rks.two{grid-template-columns:repeat(2,minmax(0,1fr))}.rks.two .rk{padding:14px}.rks.two .rk b{font-size:20px}
+.rks.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rks.prv{grid-template-columns:repeat(4,minmax(0,1fr))}.rks.prv .rk{box-shadow:none;background:var(--surface-2);border-color:transparent}.rks.prv .rk b{font-size:20px}
+.dotk{width:8px;height:8px;border-radius:50%;margin-left:auto}.dotk.ok{background:var(--ok)}.dotk.warn{background:var(--warn)}.dotk.bad{background:var(--bad)}
+.dl{display:inline-flex;align-items:center;gap:3px;font-size:12px!important;font-weight:700;color:var(--ink-3)!important;margin-top:2px}
+.dl.up{color:var(--ok)!important}.dl.down{color:var(--bad)!important}
+.hb{margin-top:14px}.hb:first-of-type{margin-top:4px}
+.hb-l{font-weight:600;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb-r{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.hb .meter{background:var(--surface-2)}
+.tm-row{display:flex;gap:12px;padding:14px 8px;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit}
+.tm-row:first-of-type{border-top:0;padding-top:6px}
+.tm-go{width:100%;background:none;text-align:left;cursor:pointer;border-radius:12px;transition:background .2s}
+.tm-go:hover{background:var(--surface-2)}.tm-go .row>svg{width:18px;height:18px;color:var(--ink-3);margin-left:6px}
+.tm-tot{padding:14px 8px 2px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.pf{display:flex;align-items:center;gap:12px}.pf b{display:block;font-size:17px}.pf small{display:block;color:var(--ink-3);font-size:13px}
+.insl{padding:4px 16px}
+.insr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.insr:first-child{border-top:0}
+.insr .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--c-bg);color:var(--c)}
+.insr.warn{--c:var(--warn);--c-bg:var(--warn-bg)}.insr.bad{--c:var(--bad);--c-bg:var(--bad-bg)}.insr.ok{--c:var(--ok);--c-bg:var(--ok-bg)}
+.insr .t b{display:block;font-weight:700;font-size:14.5px;line-height:1.3}.insr .t small{display:block;color:var(--ink-2);font-size:13px;margin-top:2px;line-height:1.4}
+.bars.wk .bt{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}.bars.wk .b{gap:6px}
+.relch{display:flex;align-items:flex-end;gap:clamp(3px,1vw,12px);height:220px;padding-top:8px}
+.relch .b{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.relch .bt{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.relch .col{flex:1;max-width:30px;border-radius:8px 8px 3px 3px;background:var(--y);transform-origin:bottom;animation:grow .8s var(--ease) backwards}
+.relch .col.dv{background:var(--bad);opacity:.85}
+.relch.mt .col{border-radius:4px 4px 2px 2px}
+.relch .x{font-size:12px;color:var(--ink-3);font-weight:600;white-space:nowrap;height:16px}
+.relch .b:hover .col.on{background:var(--y-hover)}
+.rel-lg{display:flex;gap:14px;font-size:13px;color:var(--ink-2);font-weight:600}.rel-lg span{display:inline-flex;align-items:center;gap:6px}.rel-lg i{width:10px;height:10px;border-radius:3px}
+.rel-sel{height:38px;border-radius:999px;padding:0 14px;background:var(--surface-2);border:0;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;max-width:100%}
+.txm{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.txm-c{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.txm-c.mx{border-color:var(--bad)}.txm-c small{font-size:12px;color:var(--ink-3)}.txm-c b{font-size:15px}
+.menu.menu-larga{width:min(360px,calc(100vw - 16px));padding:14px}
+.relcu b{font-size:15px}.relcu .lbl{display:flex;flex-direction:column;gap:6px}.relcu input{height:42px;border-radius:12px;background:var(--surface-2);border:0;padding:0 10px;color:var(--ink);font:inherit;width:100%}
+.tscroll{overflow-x:auto}
+@media(max-width:899px){.relbar .rb-seg{width:100%;display:flex}.relbar .rb-seg button{flex:1}.relbar .rb-p{flex:1 1 100%}.relbar .daynav{flex:1;min-width:0}.relbar .daynav b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.relbar .rb-w{margin-left:0;flex:1 1 100%}.relbar .rb-w .probtn{flex:1;justify-content:flex-start}.relbar .rb-w .probtn>svg:last-child{margin-left:auto}.rks.prv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rks{grid-template-columns:repeat(2,minmax(0,1fr))}.rk b{font-size:20px}.rks.three{grid-template-columns:repeat(2,minmax(0,1fr))}.rks.three>:last-child{grid-column:span 2}.insr{grid-template-columns:36px minmax(0,1fr)}.insr .btn{grid-column:2;justify-self:start;margin-top:6px}.relch{height:180px}}
+@media print{.relbar,.tabs,#rel-chart-lg{display:none!important}}
+#sec-relatorios .fineprint{margin-top:22px;font-size:12.5px;color:var(--ink-3)}
+@media(max-width:600px){.bars.wk .v{display:none}#rel-cli .li .t small{white-space:normal}#rel-cli .li .t b{white-space:normal}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1546,48 +1608,20 @@ table.t td{vertical-align:middle}
 
       <!-- RELATÓRIOS -->
       <div id="sec-relatorios" class="sec">
-        <!-- Barra de ações -->
-        <div class="sh" style="margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <div style="font-family:var(--f2);font-size:16px;color:var(--y-ink);letter-spacing:1px">ANÁLISE DO SALÃO</div>
-          <div class="sh-sp"></div>
-          <button class="btn gh sm" onclick="exportCSV()">⬇ CSV</button>
-          <button class="btn gh sm" onclick="window.print()">🖨 Imprimir</button>
+        <div id="rel-bar"></div>
+        <div class="tabs" id="rel-tabs" role="tablist"></div>
+        <div id="rel-cal-body" style="display:none"></div>
+        <div class="relp tabp" data-t="resumo"><div id="rel-cards"></div></div>
+        <div class="relp tabp" data-t="equipe" id="rel-tops-row"><div id="rel-top-prof"></div></div>
+        <div class="relp tabp" data-t="servicos"><div id="rel-top-svc"></div></div>
+        <div class="relp tabp" data-t="cli"><div id="rel-cli-top"></div><div id="rel-cli"></div></div>
+        <div class="relp tabp" data-t="fin">
+          <div id="rel-fin"></div>
+          <div id="rel-charts-row" class="card pad" style="margin-top:16px"><div class="ch" style="flex-wrap:wrap;gap:8px"><h3 id="rel-chart-t">Entradas e despesas</h3><div class="rel-lg" id="rel-chart-lg"></div></div><div id="rel-chart"></div></div>
+          <div id="rel-taxas"></div>
+          <div class="card pad" id="rel-ano-card" style="margin-top:16px;display:none"><div class="ch"><h3>Mês a mês</h3></div><div class="tscroll"><table class="t"><thead><tr><th>Mês</th><th>Entradas</th><th>Despesas</th><th>Resultado</th><th>Atendimentos</th><th>Ticket médio</th></tr></thead><tbody id="tb-rel"></tbody></table></div></div>
         </div>
-        <!-- Calendário -->
-        <div class="rel-cal"><div id="rel-cal-body"></div></div>
-        <!-- Painel financeiro do período: previsto x realizado, despesas, pendências -->
-        <div id="rel-fin"></div>
-        <div id="rel-taxas"></div>
-        <!-- Cards KPI -->
-        <div class="cr" id="rel-cards"></div>
-        <!-- Gráfico evolução + formas de pagamento -->
-        <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px" id="rel-charts-row">
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:10px">📈 EVOLUÇÃO MENSAL (Faturamento vs Despesas)</div>
-            <div class="bw" id="rel-chart"></div>
-          </div>
-          <div class="tw" style="padding:16px">
-            <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:12px">💳 RECEITA POR PAGAMENTO</div>
-            <div id="rel-pgto"></div>
-          </div>
-        </div>
-        <!-- Top Serviços + Top Profissionais -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px" id="rel-tops-row">
-          <div class="tw">
-            <div class="th2"><span class="th2-t">🏆 Top serviços</span></div>
-            <div id="rel-top-svc"></div>
-          </div>
-          <div class="tw">
-            <div class="th2"><span class="th2-t">👤 Faturamento por profissional</span></div>
-            <div id="rel-top-prof"></div>
-          </div>
-        </div>
-        <div id="rel-cli"></div>
-        <!-- Tabela mensal -->
-        <div class="tw">
-          <div class="th2"><span class="th2-t">📅 Detalhe mensal</span></div>
-          <table><thead><tr><th>Mês</th><th>Faturamento</th><th>Despesas</th><th>Lucro</th><th>Atendimentos</th><th>Ticket médio</th></tr></thead><tbody id="tb-rel"></tbody></table>
-        </div>
+        <p class="fineprint">As metas seguem referências do mercado de salões: ocupação de 70% a 80%, retorno de 60% a 70% e faltas abaixo de 8%. A ocupação conta de segunda a sábado (e o domingo que teve atendimento), no horário de cada profissional.</p>
       </div>
 
       <!-- CONFIG -->
@@ -3181,7 +3215,7 @@ function doLogout(){
 // NAV
 // ============================================================
 const PGT={dashboard:'Início',agenda:'Agenda',clientes:'Clientes',comandas:'Comandas',caixa:'Fluxo de caixa',despesas:'Despesas',estoque:'Estoque',servicos:'Serviços',pacotes:'Pacotes',relatorios:'Relatórios',mensagens:'Mensagens',config:'Configurações'};
-const FLT_SECS=['dashboard','caixa','despesas','relatorios'];
+const FLT_SECS=['dashboard','caixa','despesas'];
 
 function goTo(sec,el){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
@@ -5798,8 +5832,9 @@ function delPkg(id){ confirm2('📦','EXCLUIR PACOTE','Esta ação não pode ser
 const REL_MESES_LONG=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const REL_MESES_SHORT=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
-function relRange(){
-  const f=S.filter; const dt=S.relDate;
+// sel = {f, dt, cu} (opcional) — sem sel usa o período escolhido na tela
+function relRange(sel){
+  const f=sel?sel.f:S.filter; const dt=sel?sel.dt:S.relDate; const cu=sel?sel.cu:S.relCustom;
   const yr=dt.getFullYear(); const mo=dt.getMonth();
   const mth=`${yr}-${String(mo+1).padStart(2,'0')}`;
   const day=dStr(dt);
@@ -5807,93 +5842,214 @@ function relRange(){
   const ws=new Date(dt); ws.setDate(dt.getDate()-dow);
   const we=new Date(dt); we.setDate(dt.getDate()+(6-dow));
   const wStart=dStr(ws); const wEnd=dStr(we);
-  function ok(dateStr){
-    const d=(dateStr||'').substring(0,10);
-    if(f==='hoje') return d===day;
-    if(f==='semana') return d>=wStart&&d<=wEnd;
-    if(f==='mes') return d.startsWith(mth);
-    return d.startsWith(yr.toString());
-  }
-  return{ok,yr:yr.toString(),mo,mth,day,wStart,wEnd};
+  let de,ate;
+  if(cu){ de=cu.de; ate=cu.ate; }
+  else if(f==='hoje'){ de=ate=day; }
+  else if(f==='semana'){ de=wStart; ate=wEnd; }
+  else if(f==='mes'){ de=mth+'-01'; ate=mth+'-'+String(new Date(yr,mo+1,0).getDate()).padStart(2,'0'); }
+  else { de=yr+'-01-01'; ate=yr+'-12-31'; }
+  function ok(dateStr){ const d=(dateStr||'').substring(0,10); return d>=de&&d<=ate; }
+  return{ok,yr:yr.toString(),mo,mth,day,wStart,wEnd,de,ate,custom:!!cu,f};
 }
-
-function renderRelCal(){
-  const f=S.filter; const dt=S.relDate;
-  const yr=dt.getFullYear(); const mo=dt.getMonth();
-  const el=document.getElementById('rel-cal-body'); if(!el)return;
-  const agDates=new Set(D.agendamentos.filter(a=>a.status==='concluido').map(a=>(a.data||'').substring(0,10)));
-
-  if(f==='ano'){
-    el.innerHTML=`<div class="rel-cal-yr">
-      <button class="rel-cal-arr" onclick="relNavYr(-1)">&#8592;</button>
-      <div class="rel-cal-yr-v">${yr}</div>
-      <button class="rel-cal-arr" onclick="relNavYr(1)">&#8594;</button>
-    </div>
-    <div class="rel-cal-period">Exibindo todo o ano de ${yr}</div>`;
-    return;
-  }
-
-  const firstDay=new Date(yr,mo,1).getDay();
-  const daysInMonth=new Date(yr,mo+1,0).getDate();
-  const daysInPrev=new Date(yr,mo,0).getDate();
-  const todayStr=TODAY; const selStr=dStr(dt);
-  const {wStart,wEnd}=relRange();
-  const dias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-
-  let html=`<div class="rel-cal-nav">
-    <button class="rel-cal-arr" onclick="relNavMo(-1)">&#8592;</button>
-    <div class="rel-cal-title">${REL_MESES_LONG[mo]} ${yr}</div>
-    <button class="rel-cal-arr" onclick="relNavMo(1)">&#8594;</button>
-  </div>
-  <div class="rel-cal-grid">
-    ${dias.map(d=>`<div class="rel-cal-dh">${d}</div>`).join('')}`;
-
-  for(let i=0;i<firstDay;i++){
-    html+=`<div class="rel-cal-d other">${daysInPrev-firstDay+1+i}</div>`;
-  }
-  for(let d2=1;d2<=daysInMonth;d2++){
-    const ds=`${yr}-${String(mo+1).padStart(2,'0')}-${String(d2).padStart(2,'0')}`;
-    let cls='rel-cal-d';
-    if(ds===todayStr) cls+=' today';
-    if(f==='hoje'&&ds===selStr) cls+=' sel';
-    else if(f==='semana'){
-      if(ds===selStr) cls+=' sel';
-      else if(ds>=wStart&&ds<=wEnd) cls+=' sel-week';
-    } else if(f==='mes') cls+=' sel-month';
-    const dot=agDates.has(ds)?'<div class="rel-cal-dot"></div>':'';
-    html+=`<div class="${cls}" onclick="relPickDay(${yr},${mo},${d2})">${d2}${dot}</div>`;
-  }
-  const total=firstDay+daysInMonth;
-  const rem=total%7===0?0:7-(total%7);
-  for(let i=1;i<=rem;i++) html+=`<div class="rel-cal-d other">${i}</div>`;
-  html+='</div>';
-
-  // Label do período selecionado
-  const {day,wStart:ws2,wEnd:we2,mth}=relRange();
-  const periodoLabel=f==='hoje'?`Hoje — ${fBR(day)}`
-    :f==='semana'?`Semana de ${fBR(ws2)} a ${fBR(we2)}`
-    :`${REL_MESES_LONG[mo]} ${yr}`;
-  html+=`<div class="rel-cal-period">${periodoLabel}</div>`;
-  el.innerHTML=html;
-}
-
-function relNavMo(d){
-  const dt=new Date(S.relDate); dt.setDate(1); dt.setMonth(dt.getMonth()+d);
-  S.relDate=dt; renderRelCal(); renderRel();
-}
-function relNavYr(d){
-  const dt=new Date(S.relDate); dt.setFullYear(dt.getFullYear()+d);
-  S.relDate=dt; renderRelCal(); renderRel();
-}
-function relPickDay(y,m,d){
-  S.relDate=new Date(y,m,d); renderRelCal(); renderRel();
-}
+// O calendário antigo deu lugar à barra de período (mantido para não quebrar chamadas antigas)
+function renderRelCal(){ const el=document.getElementById('rel-cal-body'); if(el) el.innerHTML=''; }
+function relNavMo(d){ const dt=new Date(S.relDate); dt.setDate(1); dt.setMonth(dt.getMonth()+d); S.relDate=dt; S.relCustom=null; renderRel(); }
+function relNavYr(d){ const dt=new Date(S.relDate); dt.setFullYear(dt.getFullYear()+d); S.relDate=dt; S.relCustom=null; renderRel(); }
+function relPickDay(y,m,d){ S.relDate=new Date(y,m,d); S.relCustom=null; renderRel(); }
 
 function relEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function relPeriodoLabel(){
-  const f=S.filter; const {day,wStart,wEnd,yr,mo}=relRange();
-  return f==='hoje'?fBR(day):f==='semana'?`${fBR(wStart)} a ${fBR(wEnd)}`:f==='mes'?`${REL_MESES_LONG[mo]} de ${yr}`:`Ano de ${yr}`;
+function relLab(sel){
+  const R=relRange(sel); const curto=d=>fBR(d).slice(0,5);
+  if(R.custom) return R.de===R.ate?fBR(R.de):`${curto(R.de)} a ${fBR(R.ate)}`;
+  if(R.f==='hoje'){ const o=new Date(); o.setDate(o.getDate()-1); return R.day===TODAY?'Hoje':R.day===dStr(o)?'Ontem':fBR(R.day); }
+  if(R.f==='semana') return `${curto(R.wStart)} a ${curto(R.wEnd)}`;
+  if(R.f==='mes') return `${REL_MESES_LONG[R.mo]} de ${R.yr}`;
+  return R.yr;
 }
+function relPeriodoLabel(){ return relLab(); }
+// período imediatamente anterior, do mesmo tamanho
+function relSelAnt(){
+  if(S.relCustom){ const n=diasEntre(S.relCustom.de,S.relCustom.ate)+1; const a=new Date(S.relCustom.de+'T12:00:00'); a.setDate(a.getDate()-1); const ate=dStr(a); a.setDate(a.getDate()-n+1); return {f:S.filter,dt:S.relDate,cu:{de:dStr(a),ate}}; }
+  const dt=new Date(S.relDate), f=S.filter;
+  if(f==='hoje') dt.setDate(dt.getDate()-1); else if(f==='semana') dt.setDate(dt.getDate()-7); else if(f==='mes'){ dt.setDate(1); dt.setMonth(dt.getMonth()-1); } else dt.setFullYear(dt.getFullYear()-1);
+  return {f,dt,cu:null};
+}
+function relVsTxt(){ return S.relCustom?'período anterior':({hoje:'dia anterior',semana:'semana anterior',mes:'mês anterior',ano:'ano anterior'})[S.filter]||'período anterior'; }
+function relAtualSel(){ return !S.relCustom && relRange().de<=TODAY && relRange().ate>=TODAY; }
+
+// ---- ações da barra
+function relTipo(f){
+  S.filter=f; S.relCustom=null; S.relDate=new Date();
+  document.querySelectorAll('.fb').forEach(b=>b.classList.toggle('active',(b.getAttribute('onclick')||'').includes(`'${f}'`)));
+  renderRel();
+}
+function relNav(d){
+  if(S.relCustom) return; const f=S.filter, dt=new Date(S.relDate);
+  if(f==='hoje') dt.setDate(dt.getDate()+d); else if(f==='semana') dt.setDate(dt.getDate()+7*d); else if(f==='mes'){ dt.setDate(1); dt.setMonth(dt.getMonth()+d); } else dt.setFullYear(dt.getFullYear()+d);
+  S.relDate=dt; renderRel();
+}
+function relAgora(){ S.relCustom=null; S.relDate=new Date(); renderRel(); }
+function relAba(t){ S.relTab=t; renderRel(); try{ document.getElementById('ct').scrollTop=0; }catch(e){} }
+function relPro(pid){ S.relPro=pid||''; renderRel(); }
+function relProMenu(btn){
+  const ps=(D.profs||[]).filter(p=>p.ativo!==false);
+  nvMenu(btn,`<button onclick="nvMenuFechar();relPro('')">${ic('users')}Todo o salão</button>`+ps.map(p=>`<button onclick="nvMenuFechar();relPro('${p.id}')"><span class="av xs ${nvAvCls(p.nome)}">${relEsc(ini(p.nome))}</span>${relEsc(p.nome)}</button>`).join(''));
+}
+function relBaixarMenu(btn){
+  nvMenu(btn,`<button onclick="nvMenuFechar();exportCSV()">${ic('download')}Baixar planilha (CSV)</button><button onclick="nvMenuFechar();window.print()">${ic('receipt')}Imprimir</button>`);
+}
+function relCustomAbrir(btn){
+  const R=relRange(); const de=S.relCustom?S.relCustom.de:R.de, ate=S.relCustom?S.relCustom.ate:(R.ate>TODAY?TODAY:R.ate);
+  const at=[['7','Últimos 7 dias'],['30','Últimos 30 dias'],['mes','Este mês'],['mesant','Mês passado'],['tri','Últimos 3 meses']];
+  nvMenu(btn,`<div class="relcu" onclick="event.stopPropagation()"><b>Período personalizado</b><div class="chips" style="flex-wrap:wrap;margin:10px 0 12px">${at.map(([k,l])=>`<button class="chip" style="height:34px;font-size:13px" onclick="relCustomAtalho('${k}')">${l}</button>`).join('')}</div>
+    <div class="row" style="gap:10px"><label class="lbl" style="flex:1">De<input type="date" id="rel-cu-de" value="${de}"></label><label class="lbl" style="flex:1">Até<input type="date" id="rel-cu-ate" value="${ate}"></label></div>
+    <div class="row" style="margin-top:12px;gap:8px;justify-content:flex-end"><button class="btn gh sm" onclick="nvMenuFechar()">Cancelar</button><button class="btn gd sm" onclick="relCustomAplicar()">${ic('check')}Aplicar</button></div></div>`,'menu-larga');
+}
+function relCustomAtalho(k){
+  const h=new Date(); let de=new Date(h), ate=new Date(h);
+  if(k==='7') de.setDate(h.getDate()-6);
+  else if(k==='30') de.setDate(h.getDate()-29);
+  else if(k==='mes') de=new Date(h.getFullYear(),h.getMonth(),1);
+  else if(k==='mesant'){ de=new Date(h.getFullYear(),h.getMonth()-1,1); ate=new Date(h.getFullYear(),h.getMonth(),0); }
+  else if(k==='tri') de=new Date(h.getFullYear(),h.getMonth()-2,1);
+  document.getElementById('rel-cu-de').value=dStr(de); document.getElementById('rel-cu-ate').value=dStr(ate);
+}
+function relCustomAplicar(){
+  let de=document.getElementById('rel-cu-de').value, ate=document.getElementById('rel-cu-ate').value;
+  if(!de||!ate){ toast('Escolha as duas datas','e'); return; }
+  if(de>ate){ const t=de; de=ate; ate=t; }
+  S.relCustom={de,ate}; nvMenuFechar(); renderRel();
+}
+function relIrAgenda(pid){
+  goTo('agenda',[...document.querySelectorAll('.ni')].find(x=>(x.getAttribute('onclick')||'').includes("'agenda'")));
+  if(pid) setTimeout(()=>{ try{ agSetPf(pid); }catch(e){} },60);
+}
+
+// ---- números do período
+function relOcup(pids,de,ate){
+  const ab=(D.cfg&&D.cfg.abertura)||'08:00', fe=(D.cfg&&D.cfg.fechamento)||'19:00';
+  const lim=(de<=TODAY&&ate>TODAY)?TODAY:ate;
+  const porDia={};
+  D.agendamentos.forEach(a=>{ const d=(a.data||'').substring(0,10); if(d<de||d>lim||isCanc(a)||efStatus(a)==='faltou') return; const k=profId(a)+'|'+d; porDia[k]=(porDia[k]||0)+(Number(a.duracao_total||a.durTotal)||30); });
+  const blq=new Set((D.bloqueios||[]).filter(b=>b.tipo==='dia').map(b=>(b.profissional_id||b.profId)+'|'+(b.data||'').substring(0,10)));
+  const out={}; let tD=0,tO=0;
+  pids.forEach(pid=>{
+    const p=(D.profs||[]).find(x=>String(x.id)===String(pid))||{};
+    const jan=Math.max(0,toMin(p.saida||fe)-toMin(p.entrada||ab)); let disp=0,oc=0;
+    for(let d=new Date(de+'T12:00:00'); dStr(d)<=lim; d.setDate(d.getDate()+1)){
+      const ds=dStr(d), k=pid+'|'+ds, b=porDia[k]||0;
+      if(blq.has(k)) continue; if(d.getDay()===0&&!b) continue;
+      disp+=jan; oc+=Math.min(b,jan);
+    }
+    out[pid]=disp?Math.round(oc/disp*100):0; tD+=disp; tO+=oc;
+  });
+  out._tot=tD?Math.round(tO/tD*100):0;
+  return out;
+}
+function relDados(sel,pid){
+  const R=relRange(sel), ok=R.ok;
+  const doPro=a=>!pid||String(profId(a))===String(pid);
+  const agMap={}; D.agendamentos.forEach(a=>agMap[a.id]=a);
+  const agsP=D.agendamentos.filter(a=>ok(a.data)&&doPro(a));
+  const concl=agsP.filter(a=>a.status==='concluido');
+  const ativos=agsP.filter(a=>!isCanc(a));
+  const at=concl.length;
+  const can=agsP.filter(a=>isCancelado(a)).length;
+  const falt=agsP.filter(a=>efStatus(a)==='faltou').length;
+  const cx=D.caixa.filter(x=>ok(x.data));
+  const entr=cx.filter(x=>x.tipo==='entrada'&&(!pid||(x.agendamento_id&&agMap[x.agendamento_id]&&doPro(agMap[x.agendamento_id]))));
+  const soma=(l,f)=>l.reduce((t,x)=>t+(Number(f(x))||0),0);
+  const gan=soma(entr,x=>x.valor);
+  const desp=pid?0:soma(cx.filter(x=>x.tipo==='saida'),x=>x.valor);
+  const valAt=a=>gAgPago(a)||gAgtot(a);
+  const tic=at?soma(concl,valAt)/at:0;
+  const prev=soma(ativos,gAgtot), real=soma(concl,gAgtot);
+  const fut=ativos.filter(a=>a.status!=='concluido'&&(a.data||'').substring(0,10)>=TODAY);
+  const aFazer=soma(fut,gAgtot);
+  // equipe
+  const profs=(D.profs||[]).filter(p=>(p.ativo!==false||D.agendamentos.some(a=>String(profId(a))===String(p.id)&&ok(a.data)))&&(!pid||String(p.id)===String(pid)));
+  const ocs=relOcup(profs.map(p=>p.id),R.de,R.ate);
+  const cliTodos=new Set();
+  const team=profs.map(p=>{ const l=concl.filter(a=>String(profId(a))===String(p.id)); const fat=soma(l,valAt); const pc=Number(p.comissao||p.com||0);
+    const cs=new Set(l.map(cliId)); cs.forEach(c=>cliTodos.add(c));
+    return {id:p.id,nome:p.nome,pc,fat,at:l.length,com:fat*pc/100,oc:ocs[p.id]||0,cli:cs.size}; }).sort((a,b)=>b.fat-a.fat);
+  const com=soma(team,x=>x.com);
+  // clientes: primeira visita de cada uma (em todo o histórico)
+  const prim={}, ult={};
+  D.agendamentos.forEach(a=>{ if(a.status!=='concluido'&&a.status!=='finalizado') return; const c=cliId(a); if(!c) return; const d=(a.data||'').substring(0,10);
+    if(!prim[c]||d<prim[c]) prim[c]=d; if(!ult[c]||d>ult[c].d) ult[c]={d,p:profId(a),a}; });
+  const cliPer=new Set(concl.map(cliId).filter(Boolean)); const cli=cliPer.size;
+  const novas=[...cliPer].filter(c=>prim[c]>=R.de&&prim[c]<=R.ate).length;
+  const ret=cli?Math.round((cli-novas)/cli*100):0;
+  const gone=cliStats('').filter(x=>x.sit==='sumida'&&(!pid||(ult[x.c.id]&&String(ult[x.c.id].p)===String(pid)))).sort((a,b)=>a.dias-b.dias)
+    .map(x=>({...x,svc:ult[x.c.id]?((ult[x.c.id].a.svcs||[]).map(gSNm).join(', ')):'',pid:ult[x.c.id]?ult[x.c.id].p:''}));
+  // pendências (sempre todas as datas: a dívida não some por estar fora do período)
+  const grupos={};
+  D.agendamentos.filter(a=>!isCanc(a)&&doPro(a)&&(S.user?.role!=='prof'||profId(a)===S.user.profId)).forEach(a=>{
+    const dt=(a.data||'').substring(0,10); const total=gAgtot(a); if(total<=0.009) return;
+    const pago=gAgPago(a), saldo=gAgSaldo(a); if(saldo<=0.01) return;
+    let tipo=null; if(a.status==='concluido'||pago>0) tipo='parcial'; else if(a.status==='finalizado'||dt<TODAY) tipo='naofat';
+    if(!tipo) return;
+    const cid=cliId(a); const g=grupos[cid]||(grupos[cid]={cid,nome:gCNm(cid),saldo:0,parcial:0,naofat:0,datas:[],pid:profId(a)});
+    g.saldo+=saldo; g[tipo]+=saldo; g.datas.push(dt);
+  });
+  const open=Object.values(grupos).sort((a,b)=>b.saldo-a.saldo); const openTot=soma(open,x=>x.saldo);
+  // serviços
+  const sv={};
+  agsP.forEach(a=>{ (a.svcs||[]).forEach(id=>{ const o=sv[id]||(sv[id]={id,n:0,rec:0,cli:new Set(),perd:0,tot:0}); o.tot++;
+    if(a.status==='concluido'){ o.n++; o.cli.add(cliId(a)); o.rec+=gAgtot(a)/((a.svcs||[]).length||1); } else if(isCanc(a)||efStatus(a)==='faltou') o.perd++; }); });
+  const svc=Object.values(sv).filter(o=>o.n||o.perd).map(o=>({...o,nome:gSNm(o.id),cli:o.cli.size})).sort((a,b)=>b.rec-a.rec);
+  // formas de pagamento
+  const pay={pix:0,dinheiro:0,credito:0,debito:0}; entr.forEach(x=>{ const k=x.forma_pagamento||'outro'; pay[k]=(pay[k]||0)+Number(x.valor||0); });
+  // dia da semana
+  const sem=[0,0,0,0,0,0,0]; concl.forEach(a=>{ const d=new Date((a.data||'').substring(0,10)+'T12:00:00'); if(!isNaN(d)) sem[d.getDay()]+=valAt(a); });
+  const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const week=[1,2,3,4,5,6,0].filter(i=>i!==0||sem[0]>0).map(i=>[DS[i],sem[i]]);
+  // despesas por categoria (pagas e a pagar do período)
+  const dc={}; (D.despesas||[]).filter(d=>ok(d.data)).forEach(d=>{ const c=d.categoria||d.cat||'Outros'; dc[c]=(dc[c]||0)+Number(d.valor||0); });
+  const despCat=Object.entries(dc).sort((a,b)=>b[1]-a[1]);
+  const despAPagar=soma((D.despesas||[]).filter(d=>d.status!=='pago'&&ok(d.data)),d=>d.valor);
+  return {R,lab:relLab(sel),pid,at,can,falt,gan,desp,tic,prev,real,aFazer,nFut:fut.length,nAtivos:ativos.length,team,com,oc:pid?(ocs[pid]||0):ocs._tot,
+    cli,novas,ret,gone,open,openTot,svc,pay,week,despCat,despAPagar,agsP,concl};
+}
+
+// ---- pedaços do visual
+const relDl=(a,b,pts,inv)=>{ if(b==null||!isFinite(a)||!isFinite(b)||(!pts&&!b)) return ''; const d=pts?Math.round(a-b):Math.round((a-b)/b*100);
+  if(!d) return `<small class="dl">igual ao anterior</small>`; return `<small class="dl ${(d>0)!==!!inv?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}${pts?(Math.abs(d)>1?' pontos':' ponto'):'%'}</small>`; };
+const relKp=(lab,v,sub,tone,meta,delta)=>`<div class="rk"><div class="rk-h"><span>${lab}</span>${tone?`<i class="dotk ${tone}" title="${tone==='ok'?'Dentro da meta':'Atenção'}"></i>`:''}</div><b>${v}</b>${delta||''}<small>${sub}</small>${meta?`<small class="meta">${meta}</small>`:''}</div>`;
+const relHb=(lab,v,max,right,tone)=>`<div class="hb"><div class="row"><span class="hb-l">${lab}</span><span class="sp"></span><span class="hb-r">${right}</span></div><div class="meter" style="max-width:none;height:8px;margin-top:6px"><span style="width:${max?Math.max(2,v/max*100):2}%;background:${tone||'var(--ink)'}"></span></div></div>`;
+const relVazio=(t,s)=>`<div class="faint" style="padding:18px 4px;font-size:14px"><b style="color:var(--ink-2)">${t}</b>${s?`<br>${s}`:''}</div>`;
+const relPNm=pid=>{ const p=(D.profs||[]).find(x=>String(x.id)===String(pid)); return p?p.nome:'—'; };
+function relSemana(D_,i){
+  if(!D_.week.some(w=>w[1]>0)) return '';
+  const wm=Math.max(1,...D_.week.map(w=>w[1])), best=D_.week.reduce((a,b)=>b[1]>a[1]?b:a), low=D_.week.reduce((a,b)=>b[1]<a[1]?b:a);
+  const full={Dom:'domingo',Seg:'segunda',Ter:'terça',Qua:'quarta',Qui:'quinta',Sex:'sexta','Sáb':'sábado'}; const cap=s=>s[0].toUpperCase()+s.slice(1);
+  return `<div class="card pad"><div class="ch"><h3>Movimento por dia da semana</h3></div>
+    <div class="bars wk" style="height:170px">${D_.week.map(([d,v])=>`<div class="b" title="${d}: ${Rf(v)}"><span class="v">${v?Rf(v).replace(',00',''):''}</span><div class="bt"><div class="col ${v===wm?'on':''}" style="height:${Math.max(3,v/wm*100)}%"></div></div><span class="x">${d}</span></div>`).join('')}</div>
+    <p class="faint" style="font-size:13px;margin-top:10px">${cap(full[best[0]])} é o dia mais forte${D_.pid?' de '+relEsc(relPNm(D_.pid)):''}. ${cap(full[low[0]])} tem mais espaço para encaixes e promoções.</p></div>`;
+}
+function relSvcCard(D_,C){
+  const mx=Math.max(1,...D_.svc.map(s=>s.rec)); const top=D_.svc[0], most=[...D_.svc].sort((a,b)=>b.n-a.n)[0];
+  return `<div class="card pad"><div class="ch"><h3>Serviços que mais faturam</h3></div>${D_.svc.length?D_.svc.slice(0,10).map((s,j)=>{ const c=C&&C.svc.find(x=>String(x.id)===String(s.id));
+      return relHb(`${j+1}. ${relEsc(s.nome)}`,s.rec,mx,`${Rf(s.rec)} · ${s.n}x${c?' '+relDl(s.rec,c.rec):''}`,j===0?'var(--y-press)':''); }).join('')
+    :relVazio('Nenhum serviço feito nesse período.')}
+    ${top&&most&&top.id!==most.id?`<p class="faint" style="font-size:13px;margin-top:14px">${relEsc(top.nome)} traz mais dinheiro. ${relEsc(most.nome)} traz mais visitas.</p>`:''}</div>`;
+}
+function relBarra(D_){
+  const s=S, tipos=[['hoje','Dia'],['semana','Semana'],['mes','Mês'],['ano','Ano']], p=s.relPro?(D.profs||[]).find(x=>String(x.id)===String(s.relPro)):null;
+  const prof=S.user?.role==='prof';
+  const fim=!s.relCustom&&relRange().ate>=TODAY;
+  return `<div class="relbar">
+    <div class="nvseg rb-seg" role="tablist">${tipos.map(([v,l])=>`<button role="tab" class="${!s.relCustom&&S.filter===v?'on':''}" aria-selected="${!s.relCustom&&S.filter===v}" onclick="relTipo('${v}')">${l}</button>`).join('')}</div>
+    <div class="rb-p"><div class="daynav"><button class="ib sm ghost" onclick="relNav(-1)" aria-label="Período anterior" ${s.relCustom?'disabled':''}>${ic('chevL')}</button><b>${relEsc(D_.lab)}</b><button class="ib sm ghost" onclick="relNav(1)" aria-label="Próximo período" ${s.relCustom||fim?'disabled':''}>${ic('chevR')}</button></div>
+      <button class="btn ${s.relCustom?'gd':'ol'} sm" onclick="relCustomAbrir(this)" aria-label="Período personalizado">${ic('cal')}<span class="desk-only">Personalizado</span></button>
+      ${!relAtualSel()?`<button class="btn gh sm" onclick="relAgora()">Atual</button>`:''}</div>
+    <div class="rb-w">${prof?'':`<button class="probtn ${p?'on':''}" onclick="relProMenu(this)" aria-haspopup="menu">${p?`<span class="av xs ${nvAvCls(p.nome)}">${relEsc(ini(p.nome))}</span>`:ic('users')}<span>${p?relEsc(p.nome):'Todo o salão'}</span>${ic('chevD')}</button>
+      ${p?`<button class="ib sm ghost" onclick="relPro('')" aria-label="Ver todo o salão">${ic('x')}</button>`:''}`}
+      <button class="ib sm" onclick="relBaixarMenu(this)" aria-label="Baixar ou imprimir">${ic('download')}</button></div>
+  </div>`;
+}
+
 // Painel financeiro: previsto x realizado, recebido, despesas e clientes com pagamento pendente
 
 // ============================================================
@@ -5933,47 +6089,182 @@ function cliStats(svcId){
     return {c,n,total,ticket:n?total/n:0,ultima,dias,ritmo,futura:o.futura,faltas:o.faltas,canc:o.canc,sit,lbl,cls};
   });
 }
+// 💳 Quanto paguei de TAXA de cartão — fonte: saídas do caixa cuja descrição começa com "Taxa"
+// (lançadas sozinhas ao faturar no cartão, ou à mão em Despesas com a palavra "Taxa" no início).
+function ehTaxa(x){ return x.tipo==='saida' && /^taxa/i.test((x.descricao||'').trim()); }
+function tipoTaxa(x){ const d=(x.descricao||'').toLowerCase(); if(x.forma_pagamento==='debito'||/d[ée]bito/.test(d)) return 'debito'; return 'credito'; }
+// Taxas mês a mês, resumido: um cartãozinho por mês que teve taxa (valor + % sobre o que entrou no cartão)
+function cardsTaxasMes(porMes){
+  const l=porMes.filter(x=>x.t>0.009);
+  if(!l.length) return relVazio('Nenhuma taxa lançada neste ano.');
+  const max=Math.max(...l.map(x=>x.t));
+  return `<div class="txm">${l.map(x=>{
+    const pc=x.r>0.009?(x.t/x.r*100).toFixed(2).replace('.',',')+'%':'';
+    return `<div class="txm-c ${x.t===max?'mx':''}"><small>${x.m}${x.t===max?' · maior':''}</small><b class="money">${Rf(x.t)}</b><small>${pc?pc+' do cartão':''}</small></div>`; }).join('')}</div>`;
+}
+
+function renderRelTaxas(){
+  const el=document.getElementById('rel-taxas'); if(!el) return;
+  if(S.relPro){ el.innerHTML=''; return; }
+  const {ok,yr}=relRange();
+  const per=S.relCustom?'no período':S.filter==='hoje'?'no dia':S.filter==='semana'?'na semana':S.filter==='mes'?'no mês':'no ano';
+  const tx=D.caixa.filter(x=>ehTaxa(x)&&ok(x.data));
+  const cartao=D.caixa.filter(x=>x.tipo==='entrada'&&(x.forma_pagamento==='credito'||x.forma_pagamento==='debito')&&ok(x.data));
+  const soma=l=>l.reduce((t,x)=>t+Number(x.valor||0),0);
+  const tCr=soma(tx.filter(x=>tipoTaxa(x)==='credito')), tDb=soma(tx.filter(x=>tipoTaxa(x)==='debito')), tTot=tCr+tDb;
+  const rCr=soma(cartao.filter(x=>x.forma_pagamento==='credito')), rDb=soma(cartao.filter(x=>x.forma_pagamento==='debito')), rTot=rCr+rDb;
+  const pc=(t,r)=>r>0.009?(t/r*100).toFixed(2).replace('.',',')+'%':'—';
+  const porMes=REL_MESES_SHORT.map((m,i)=>{ const k=`${yr}-${String(i+1).padStart(2,'0')}`;
+    const t=soma(D.caixa.filter(x=>ehTaxa(x)&&(x.data||'').startsWith(k)));
+    const r=soma(D.caixa.filter(x=>x.tipo==='entrada'&&(x.forma_pagamento==='credito'||x.forma_pagamento==='debito')&&(x.data||'').startsWith(k)));
+    return {m,t,r}; });
+  const totAno=porMes.reduce((t,x)=>t+x.t,0);
+  el.innerHTML=`<div class="card pad" style="margin-top:16px">
+    <div class="ch"><h3>Taxas de cartão</h3><span class="pill s-bad"><i></i>${Rf(tTot)} ${per}</span></div>
+    <div class="rks three">
+      ${relKp('Crédito',Rf(tCr),`${pc(tCr,rCr)} de ${Rf(rCr)} recebidos`)}
+      ${relKp('Débito',Rf(tDb),`${pc(tDb,rDb)} de ${Rf(rDb)} recebidos`)}
+      ${relKp('Total '+per,Rf(tTot),`${tx.length} ${tx.length===1?'lançamento':'lançamentos'} · ${pc(tTot,rTot)} do cartão`)}
+    </div>
+    <p class="lbl" style="margin:18px 0 8px">Mês a mês em ${yr} · total ${Rf(totAno)}</p>
+    ${cardsTaxasMes(porMes)}
+    <div class="note" style="margin-top:14px">${ic('info')}<span>Conta as saídas do caixa que começam com "Taxa" (lançadas sozinhas ao receber no cartão). Se lançar uma taxa à mão em Despesas, comece a descrição com "Taxa".</span></div>
+  </div>`;
+}
+
+function renderRel(){
+  if(!S.relTab) S.relTab='resumo';
+  if(S.user?.role==='prof'&&S.user.profId) S.relPro=S.user.profId;
+  const pid=S.relPro||'';
+  const D_=relDados(null,pid), C=relDados(relSelAnt(),pid);
+  const P=pid?(D.profs||[]).find(x=>String(x.id)===String(pid)):null, nm=P?P.nome:'', dela=P?' de '+relEsc(P.nome):'';
+  const vs=relVsTxt();
+  document.getElementById('rel-bar').innerHTML=relBarra(D_);
+  const tabs=[['resumo','Resumo'],['equipe','Equipe'],['servicos','Serviços'],['cli','Clientes'],['fin','Financeiro']];
+  document.getElementById('rel-tabs').innerHTML=tabs.map(([k,l])=>`<button class="${S.relTab===k?'on':''}" onclick="relAba('${k}')">${l}</button>`).join('');
+  document.querySelectorAll('#sec-relatorios .relp').forEach(el=>el.style.display=el.dataset.t===S.relTab?'':'none');
+  try{ renderRelCal(); }catch(e){}
+  const semDados=!D_.at&&!D_.gan;
+  const vazio=nvEmpty('cal','Sem atendimentos nesse período',P?`${relEsc(P.nome)} não teve atendimentos nesse período. Escolha outro período ou outra pessoa da equipe.`:'Escolha outro período para ver os números.');
+  const t=S.relTab;
+
+  if(t==='resumo'){
+    let h='';
+    if(semDados) h=`<div class="card">${vazio}</div>`;
+    else{
+      const lucro=D_.gan-D_.desp, ins=[];
+      if(C.gan){ const g=Math.round((D_.gan-C.gan)/C.gan*100);
+        if(g<=-5) ins.push(['bad','dn',`Faturamento caiu ${-g}% em relação ao ${vs}`,'Veja em Serviços o que vendeu menos.',"relAba('servicos')",'Ver serviços']);
+        else if(g>=5) ins.push(['ok','up',`Faturamento cresceu ${g}% em relação ao ${vs}`,'Vale manter o que funcionou neste período.']); }
+      const low=[...D_.team].filter(x=>x.oc||x.at).sort((a,b)=>a.oc-b.oc)[0];
+      if(low){ if(low.oc<70) ins.push(['warn','cal',`Agenda ${P?'':'de '+relEsc(low.nome)+' '}com ${low.oc}% de ocupação`,'O normal é de 70% a 80%. Divulgue os horários livres no WhatsApp.',`relIrAgenda('${low.id}')`,'Ver horários livres']);
+        else if(P) ins.push(['ok','cal',`Agenda bem ocupada: ${low.oc}%`,'Dentro da meta de 70% a 80%.']); }
+      if(D_.gone.length) ins.push(['warn','users',`${D_.gone.length} ${D_.gone.length>1?'clientes não voltam':'cliente não volta'} há mais de ${SUMIDA_DIAS} dias`,`O retorno${dela} está em ${D_.ret}%. O bom fica entre 60% e 70%.`,"relAba('cli')",'Ver quem são']);
+      if(D_.openTot>0.01) ins.push(['bad','wallet',`${Rf(D_.openTot)} em aberto com ${D_.open.length} ${D_.open.length>1?'clientes':'cliente'}`,'Cobre logo para o valor não ficar esquecido na ficha.',"relAba('cli')",'Ver quem deve']);
+      const nAg=D_.at+D_.falt; const fp=nAg?Math.round(D_.falt/nAg*100):0;
+      ins.push(fp<8?['ok','check',`Faltas sob controle: ${fp}%`,'Abaixo da meta de 8%.']:['warn','alert',`Faltas em ${fp}%`,'Acima da meta de 8%. Ligue o lembrete do WhatsApp em Configurações.']);
+      const pct=D_.prev?Math.min(100,Math.round(D_.real/D_.prev*100)):0;
+      h=`<section class="card pad rel-hero">
+        <h2>${P?`${relEsc(P.nome)} faturou ${Rf(D_.gan)} em ${D_.at} ${D_.at===1?'atendimento':'atendimentos'}`:`${relAtualSel()?'Você faturou':'O salão faturou'} ${Rf(D_.gan)} e ficou com ${Rf(lucro)} depois das despesas`}</h2>
+        ${D_.prev&&D_.real<D_.prev-0.01?`<div class="meter" style="max-width:none;height:10px;margin-top:14px"><span style="width:${pct}%;background:var(--y)"></span></div><p class="muted" style="margin-top:8px;font-size:14px">${pct}% do previsto (${Rf(D_.prev)}). Faltam ${Rf(D_.prev-D_.real)} em horários já marcados.</p>`
+          :P?`<p class="muted" style="margin-top:8px;font-size:14px">Comissão${dela}: ${Rf(D_.com)} (${P.comissao||P.com||0}%). Fica para o salão: ${Rf(D_.gan-D_.com)}.${C.gan?` No ${vs}: ${Rf(C.gan)}.`:''}</p>`
+          :C.gan?`<p class="muted" style="margin-top:8px;font-size:14px">No ${vs}: ${Rf(C.gan)}.</p>`:''}
+      </section>
+      <div class="nvg rel-g">
+        <div class="s7"><h3 class="rel-t">Onde ${P?relEsc(P.nome):'o salão'} pode melhorar</h3>
+          <div class="card insl">${ins.map(([tone,icn,tt,tx,act,bl])=>`<div class="insr ${tone}"><span class="ic">${ic(icn)}</span><div class="t"><b>${tt}</b><small>${tx}</small></div>${act?`<button class="btn ol sm" onclick="${act}">${bl}</button>`:''}</div>`).join('')}</div></div>
+        <div class="s5"><h3 class="rel-t">Indicadores <small class="faint">vs ${vs}</small></h3>
+          <div class="rks two">
+            ${relKp('Ticket médio',Rf(D_.tic),'Por atendimento','','',relDl(D_.tic,C.tic))}
+            ${relKp('Atendimentos',String(D_.at),`${D_.can} ${D_.can===1?'cancelado':'cancelados'}`,'','',relDl(D_.at,C.at))}
+            ${relKp('Ocupação',D_.oc+'%','Meta: 70% a 80%',D_.oc>=70?'ok':'warn','',relDl(D_.oc,C.oc,true))}
+            ${relKp('Retorno',D_.ret+'%','Já tinham vindo antes',D_.ret>=60?'ok':'warn','',relDl(D_.ret,C.ret,true))}
+            ${relKp('Novas clientes',String(D_.novas),`${D_.cli?Math.round(D_.novas/D_.cli*100):0}% das atendidas`,'','',relDl(D_.novas,C.novas))}
+            ${relKp(P?'Comissão':'Lucro',Rf(P?D_.com:D_.gan-D_.desp),P?`${P.comissao||P.com||0}% do que faturou`:'Entradas menos despesas','','',P?relDl(D_.com,C.com):relDl(D_.gan-D_.desp,C.gan-C.desp))}
+          </div></div>
+      </div>`;
+    }
+    document.getElementById('rel-cards').innerHTML=h;
+  }
+
+  if(t==='equipe'){
+    let h='';
+    if(semDados) h=`<div class="card">${vazio}</div>`;
+    else if(!P){
+      h=`<div class="nvg"><div class="card pad s7"><div class="ch"><h3>Resultado por profissional</h3><small class="faint">Toque para ver o detalhe</small></div>
+        ${D_.team.map(x=>{ const c=C.team.find(y=>String(y.id)===String(x.id)); return `<button class="tm-row tm-go" onclick="relPro('${x.id}')">${nvAv(x.nome,'sm')}<div style="flex:1;min-width:0;text-align:left"><div class="row"><b>${relEsc(x.nome)}</b><span class="sp"></span><b class="money">${Rf(x.fat)}</b>${ic('chevR')}</div>
+          <div class="row wrap" style="gap:2px 12px;margin-top:3px;font-size:13px;color:var(--ink-3)"><span>${x.at} ${x.at===1?'atendimento':'atendimentos'}</span><span>Comissão ${Rf(x.com)}</span>${c?relDl(x.fat,c.fat):''}</div>
+          <div class="row" style="margin-top:8px;gap:10px"><div class="meter" style="flex:1;max-width:none;height:6px;margin:0"><span style="width:${x.oc}%;background:${x.oc>=70?'var(--ok)':'var(--warn)'}"></span></div><small style="font-weight:700;min-width:84px;text-align:right;color:${x.oc>=70?'var(--ok)':'var(--warn)'}">${x.oc}% ocupada</small></div></div></button>`; }).join('')}
+        <div class="row tm-tot"><span>Comissões do período</span><span class="sp"></span><b class="money">${Rf(D_.com)}</b></div></div>
+        <div class="s5">${S.relCustom||S.filter!=='hoje'?relSemana(D_):''}</div></div>`;
+    } else {
+      const x=D_.team[0]||{fat:0,at:0,com:0,oc:0,cli:0,pc:0}, c=C.team[0];
+      h=`<div class="card pad pf">${nvAv(P.nome)}<div style="flex:1;min-width:0"><b>${relEsc(P.nome)}</b><small>${x.pc}% de comissão · ${x.cli} ${x.cli===1?'cliente':'clientes'} no período</small></div>
+          <button class="btn ol sm" onclick="relIrAgenda('${P.id}')">${ic('cal')}<span class="desk-only">Agenda</span></button></div>
+        <div class="rks" style="margin-top:12px">
+          ${relKp('Faturou',Rf(x.fat),`${x.at} ${x.at===1?'atendimento':'atendimentos'}`,'','',c&&relDl(x.fat,c.fat))}
+          ${relKp('Comissão',Rf(x.com),`${x.pc}% do que faturou`,'','',c&&relDl(x.com,c.com))}
+          ${relKp('Ocupação',x.oc+'%','Meta: 70% a 80%',x.oc>=70?'ok':'warn','',c&&relDl(x.oc,c.oc,true))}
+          ${relKp('Retorno',D_.ret+'%','Meta: 60% a 70%',D_.ret>=60?'ok':'warn','',relDl(D_.ret,C.ret,true))}
+        </div>
+        <div class="nvg" style="margin-top:16px"><div class="s7">${relSvcCard(D_,C)}</div><div class="s5">${S.relCustom||S.filter!=='hoje'?relSemana(D_):''}</div></div>`;
+    }
+    document.getElementById('rel-top-prof').innerHTML=h;
+  }
+
+  if(t==='servicos'){
+    const nS=D_.svc.reduce((a,s)=>a+s.n,0), nC=C.svc.reduce((a,s)=>a+s.n,0);
+    let quem='';
+    if(!P){ const by={}; D_.concl.forEach(a=>(a.svcs||[]).forEach(id=>{ (by[id]=by[id]||new Set()).add(String(profId(a))); }));
+      const l=D_.svc.filter(s=>by[s.id]&&by[s.id].size).slice(0,10);
+      if(l.length) quem=`<div class="card pad" style="margin-top:12px"><div class="ch"><h3>Quem faz cada serviço</h3></div><div class="list">${l.map(s=>`<div class="li" style="padding:10px 0"><div class="t"><b style="font-size:14px">${relEsc(s.nome)}</b></div><span class="row" style="gap:4px">${[...by[s.id]].map(id=>`<span class="av xs ${nvAvCls(relPNm(id))}" title="${relEsc(relPNm(id))}">${relEsc(ini(relPNm(id)))}</span>`).join('')}</span></div>`).join('')}</div></div>`; }
+    const det=D_.svc.length?`<div class="card pad" style="margin-top:16px"><div class="ch"><h3>Detalhe dos serviços</h3></div><div class="list">${D_.svc.map(s=>`<div class="li"><div class="t"><b>${relEsc(s.nome)}</b><small>${s.n} ${s.n===1?'atendimento':'atendimentos'} · ${s.cli} ${s.cli===1?'cliente':'clientes'}${s.perd?` · ${s.perd} ${s.perd===1?'falta ou cancelamento':'faltas ou cancelamentos'} (${Math.round(s.perd/s.tot*100)}%)`:''}</small></div><span class="money">${Rf(s.rec)}</span></div>`).join('')}</div></div>`:'';
+    document.getElementById('rel-top-svc').innerHTML=semDados?`<div class="card">${vazio}</div>`:`<div class="nvg"><div class="s7">${relSvcCard(D_,C)}</div>
+      <div class="s5"><div class="rks two">${relKp('Serviços feitos',String(nS),relEsc(D_.lab),'','',relDl(nS,nC))}${relKp('Ticket médio',Rf(D_.tic),'Por atendimento','','',relDl(D_.tic,C.tic))}</div>${quem}</div></div>${det}`;
+  }
+
+  if(t==='cli'){
+    const conv=x=>x.c.whatsapp?`<button class="btn ol sm" onclick="chamarCliente('${x.c.id}')">${ic('msg')}<span class="desk-only">Convidar</span></button>`:'';
+    const cobrar=g=>{ const c=D.clientes.find(y=>String(y.id)===String(g.cid)); return c?`<button class="btn ol sm" onclick="verCli('${c.id}')">${ic('user')}<span class="desk-only">Ver ficha</span></button>`:''; };
+    document.getElementById('rel-cli-top').innerHTML=`
+      <div class="rks three">${relKp('Clientes atendidas',String(D_.cli),relEsc(D_.lab),'','',relDl(D_.cli,C.cli))}${relKp('Novas',String(D_.novas),`${D_.cli?Math.round(D_.novas/D_.cli*100):0}% do total`,'','Normal: 20% a 30%',relDl(D_.novas,C.novas))}${relKp('Voltaram',D_.ret+'%','Já tinham vindo antes',D_.ret>=60?'ok':'warn','Meta: 60% a 70%',relDl(D_.ret,C.ret,true))}</div>
+      <div class="nvg" style="margin-top:16px">
+        <div class="card pad s7"><div class="ch"><h3>Sumidas há mais de ${SUMIDA_DIAS} dias</h3>${D_.gone.length?`<span class="pill s-warn"><i></i>${D_.gone.length}</span>`:''}</div>
+          ${D_.gone.length?`<div class="list">${D_.gone.slice(0,30).map(x=>`<div class="li">${nvAv(x.c.nome,'sm')}<div class="t"><b>${relEsc(x.c.nome)}</b><small>Última vez em ${fBR(x.ultima).slice(0,5)} (${x.dias} dias)${x.svc?' · '+relEsc(x.svc):''}${!P&&x.pid?' · '+relEsc(relPNm(x.pid)):''}</small></div>${conv(x)}</div>`).join('')}</div>${D_.gone.length>30?`<p class="faint" style="font-size:13px;margin-top:10px">Mostrando 30 de ${D_.gone.length}. A lista completa está logo abaixo, em Situação das clientes.</p>`:''}`
+            :relVazio('Nenhuma cliente sumida.',`As clientes${dela} estão voltando.`)}</div>
+        <div class="card pad s5"><div class="ch"><h3>Pagamentos em aberto</h3>${D_.openTot>0.01?`<span class="pill s-warn"><i></i>${Rf(D_.openTot)}</span>`:''}</div>
+          ${D_.open.length?`<div class="list">${D_.open.map(g=>`<div class="li">${nvAv(g.nome,'sm')}<div class="t"><b>${relEsc(g.nome)}</b><small>${Rf(g.saldo)} · ${[...new Set(g.datas)].sort().slice(0,3).map(d=>fBR(d).slice(0,5)).join(', ')}${g.datas.length>3?' +'+(g.datas.length-3):''}${g.parcial>0.01?' · faltou pagar':''}${g.naofat>0.01?' · não faturada':''}</small></div>${cobrar(g)}</div>`).join('')}</div><p class="faint" style="font-size:13px;margin-top:10px">Mostra as dívidas de todas as datas.</p>`
+            :relVazio('Nenhum pagamento em aberto.')}</div>
+      </div>`;
+    try{ renderRelCli(); }catch(e){ console.error('renderRelCli',e); }
+  }
+
+  if(t==='fin'){
+    try{ renderRelFin(D_,C,P); }catch(e){ console.error('renderRelFin',e); }
+    try{ renderRelTaxas(); }catch(e){ console.error('renderRelTaxas',e); }
+    relGrafico(D_);
+    relTabelaAno(D_);
+  }
+}
+
+// Situação de cada cliente (lista completa, com filtro por situação e por serviço)
 function relCliSvc(v){ S.relSvc=v||''; renderRelCli(); }
 function relCliSit(v){ S.relSit=v||''; renderRelCli(); }
+const REL_SIT={fiel:['Fiel','s-ok'],ativa:['Ativa','s-info'],nova:['Nova','s-live'],agendada:['Agendada','s-info'],risco:['Em risco','s-warn'],sumida:['Sumida','s-bad'],sem:['—','s-neu']};
 function renderRelCli(){
   const box=document.getElementById('rel-cli'); if(!box) return;
-  const {ok}=relRange();
   const svcId=S.relSvc||''; const fSit=S.relSit||'';
   const stats=cliStats(svcId).filter(x=>x.n>0);
-  const cnt=k=>stats.filter(x=>x.sit===k).length;
-  const lim=SUMIDA_DIAS;
-  // serviços no período
-  const sv={};
-  D.agendamentos.filter(a=>ok(a.data)).forEach(a=>{
-    (a.svcs||[]).forEach(id=>{
-      const o=sv[id]||(sv[id]={n:0,rec:0,cli:new Set(),perd:0,tot:0});
-      o.tot++;
-      if(a.status==='concluido'){ o.n++; o.cli.add(cliId(a)); const k=(a.svcs||[]).length||1; o.rec+=gAgtot(a)/k; }
-      else if(isCancelado(a)||isFaltou(a)) o.perd++;
-    });
-  });
-  const svcRows=Object.entries(sv).map(([id,o])=>({nome:(D.servicos.find(x=>x.id===id)||{}).nome||'—',...o,cli:o.cli.size})).sort((a,b)=>b.rec-a.rec);
+  const cnt=k=>stats.filter(x=>!k||x.sit===k).length;
   let lista=stats.slice();
   if(fSit) lista=lista.filter(x=>x.sit===fSit);
-  lista.sort((a,b)=>fSit==='sumida'||fSit==='risco'?(a.dias-b.dias)*-1:b.total-a.total);
-  const optSvc='<option value="">Todos os serviços</option>'+D.servicos.map(x=>`<option value="${x.id}" ${x.id===svcId?'selected':''}>${relEsc(x.nome)}</option>`).join('');
-  const sits=[['','Todas'],['fiel','💛 Fiéis'],['ativa','🟢 Ativas'],['nova','🆕 Novas'],['agendada','📅 Agendadas'],['risco','🟠 Em risco'],['sumida','🔴 Sumidas']];
-  const optSit=sits.map(([v,l])=>`<option value="${v}" ${v===fSit?'selected':''}>${l}</option>`).join('');
-  const pill=(k,l)=>`<div class="sc" style="cursor:pointer" onclick="relCliSit('${k}')"><div class="sc-l">${l}</div><div class="sc-v">${cnt(k)}</div></div>`;
-  box.innerHTML=`
-    <div class="sh" style="margin:6px 0 10px;flex-wrap:wrap;gap:8px"><div style="font-family:var(--f2);font-size:15px;color:var(--y-ink);letter-spacing:1px">👥 CLIENTES E SERVIÇOS</div><div class="sh-sp"></div>
-      <select onchange="relCliSvc(this.value)" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:7px 9px;color:var(--text);font-size:12px">${optSvc}</select></div>
-    <div class="cr">${pill('fiel','FIÉIS')}${pill('ativa','ATIVAS')}${pill('nova','NOVAS')}${pill('risco','EM RISCO')}${pill('sumida','SUMIDAS (+'+lim+' dias)')}</div>
-    <div class="tw" style="margin-bottom:14px"><div class="th2"><span class="th2-t">🧴 Serviços no período</span></div>
-      <table class="rt"><thead><tr><th>Serviço</th><th>Atendim.</th><th>Receita</th><th>Clientes</th><th>Faltas/cancel.</th></tr></thead><tbody>
-      ${svcRows.length?svcRows.map(r=>`<tr><td><strong>${relEsc(r.nome)}</strong></td><td>${r.n}</td><td style="color:var(--y-ink);font-weight:700">${Rf(r.rec)}</td><td>${r.cli}</td><td>${r.perd}${r.tot?` <span style="color:var(--text3);font-size:11px">(${Math.round(r.perd/r.tot*100)}%)</span>`:''}</td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:18px">Sem dados no período</td></tr>'}
-      </tbody></table></div>
-    <div class="tw"><div class="th2"><span class="th2-t">⭐ Avaliação das clientes ${svcId?'— '+relEsc((D.servicos.find(x=>x.id===svcId)||{}).nome||''):''}</span><div class="tb-sp"></div>
-      <select onchange="relCliSit(this.value)" style="background:var(--card);border:var(--brd);border-radius:var(--r2);padding:6px 8px;color:var(--text);font-size:12px">${optSit}</select></div>
-      <table class="rt"><thead><tr><th>Cliente</th><th>Situação</th><th>Visitas</th><th>Gastou</th><th>Última visita</th><th>Ritmo</th><th>Ações</th></tr></thead><tbody>
-      ${lista.length?lista.slice(0,200).map(x=>`<tr><td><strong>${relEsc(x.c.nome)}</strong></td><td><span class="bd ${x.cls}">${x.lbl}</span></td><td>${x.n}</td><td style="color:var(--y-ink);font-weight:700">${Rf(x.total)}</td><td>${x.ultima?fBR(x.ultima):'—'} <span style="color:var(--text3);font-size:11px">(${x.dias}d)</span></td><td>${x.ritmo?'a cada '+x.ritmo+' dias':'—'}</td><td>${x.c.whatsapp?`<button class="btn gd xs" onclick="chamarCliente('${x.c.id}')">💬 Chamar</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:18px">Nenhuma cliente nesta situação</td></tr>'}
-      </tbody></table></div>`;
-  try{ box.querySelectorAll('table.rt').forEach(rtLabel); }catch(e){}
+  lista.sort((a,b)=>fSit==='sumida'||fSit==='risco'?(b.dias-a.dias):b.total-a.total);
+  const sits=[['','Todas'],['fiel','Fiéis'],['ativa','Ativas'],['nova','Novas'],['agendada','Agendadas'],['risco','Em risco'],['sumida','Sumidas']];
+  const optSvc='<option value="">Todos os serviços</option>'+D.servicos.map(x=>`<option value="${x.id}" ${String(x.id)===String(svcId)?'selected':''}>${relEsc(x.nome)}</option>`).join('');
+  box.innerHTML=`<div class="card pad" style="margin-top:16px"><div class="ch" style="flex-wrap:wrap;gap:10px"><h3>Situação das clientes</h3><select class="rel-sel" onchange="relCliSvc(this.value)" aria-label="Filtrar por serviço">${optSvc}</select></div>
+    <div class="chips" style="margin-bottom:6px">${sits.map(([v,l])=>`<button class="chip ${v===fSit?'on':''}" onclick="relCliSit('${v}')">${l} <span class="cnt">${cnt(v)}</span></button>`).join('')}</div>
+    ${lista.length?`<div class="list">${lista.slice(0,200).map(x=>{ const [sl,sc]=REL_SIT[x.sit]||REL_SIT.sem; return `<div class="li">${nvAv(x.c.nome,'sm')}<div class="t"><b>${relEsc(x.c.nome)}</b><small>${x.n} ${x.n===1?'visita':'visitas'} · gastou ${Rf(x.total)} · última em ${x.ultima?fBR(x.ultima).slice(0,5):'—'} (${x.dias} dias)${x.ritmo?' · vem a cada '+x.ritmo+' dias':''}</small></div><span class="pill ${sc}"><i></i>${sl}</span>${x.c.whatsapp?`<button class="ib sm" onclick="chamarCliente('${x.c.id}')" aria-label="Chamar no WhatsApp" title="Chamar no WhatsApp">${ic('msg')}</button>`:''}</div>`; }).join('')}</div>${lista.length>200?`<p class="faint" style="font-size:13px;margin-top:10px">Mostrando 200 de ${lista.length}.</p>`:''}`
+      :relVazio('Nenhuma cliente nesta situação.')}</div>`;
 }
 // Abre a conversa com a cliente já com o convite para voltar
 function chamarCliente(cid){
@@ -5986,336 +6277,88 @@ function reativarTexto(c){
   return t.replace(/\{nome\}/g,(c.nome||'').split(' ')[0]).replace(/\{salao\}/g,S.salaoNome||'salão');
 }
 
-function renderRelFin(){
+// Financeiro: entradas x despesas, como pagam, despesas por categoria, comissões, previsto x realizado
+function renderRelFin(D_,C,P){
   const el=document.getElementById('rel-fin'); if(!el) return;
-  const {ok}=relRange();
-  const pagoDe=a=>gAgPago(a);
-  const ags=D.agendamentos.filter(a=>!isCanc(a)&&ok(a.data));
-  const previsto=ags.reduce((t,a)=>t+gAgtot(a),0);
-  const concl=ags.filter(a=>a.status==='concluido');
-  const faturado=concl.reduce((t,a)=>t+gAgtot(a),0);
-  const futuras=ags.filter(a=>a.status!=='concluido'&&(a.data||'').substring(0,10)>=TODAY);
-  const aAgendar=futuras.reduce((t,a)=>t+gAgtot(a),0);
-  const cxP=D.caixa.filter(x=>ok(x.data));
-  const recebido=cxP.filter(x=>x.tipo==='entrada').reduce((t,x)=>t+Number(x.valor),0);
-  const despPagas=cxP.filter(x=>x.tipo==='saida').reduce((t,x)=>t+Number(x.valor),0);
-  const despAPagar=D.despesas.filter(d=>d.status!=='pago'&&ok(d.data));
-  const totAPagar=despAPagar.reduce((t,d)=>t+Number(d.valor),0);
-  const resultado=recebido-despPagas;
-  const pct=previsto>0?Math.min(100,faturado/previsto*100):0;
-
-  // Pendências por cliente
-  const grupos={};
-  let totPend=0, nPend=0;
-  // Quem deve aparece SEMPRE (hoje, semana, mês ou ano): a dívida não some por estar fora do período
-  D.agendamentos.filter(a=>!isCanc(a)&&(S.user?.role!=='prof'||profId(a)===S.user.profId)).forEach(a=>{
-    const dt=(a.data||'').substring(0,10);
-    const total=gAgtot(a); if(total<=0.009) return;
-    const pago=pagoDe(a);
-    const saldo=gAgSaldo(a); if(saldo<=0.01) return;
-    let tipo=null;
-    if(a.status==='concluido'||pago>0) tipo='parcial';          // foi faturada e faltou valor
-    else if(a.status==='finalizado'||dt<TODAY) tipo='naofat';   // finalizada (ou dia já passou) e ainda não cobrada                           // dia já passou e ainda não foi cobrada
-    if(!tipo) return;                                          // comanda futura não é pendência
-    const cid=cliId(a); const nome=gCNm(cid);
-    const g=grupos[cid]||(grupos[cid]={nome,saldo:0,parcial:0,naofat:0,datas:[]});
-    g.saldo+=saldo; g[tipo]+=saldo; g.datas.push(dt);
-    totPend+=saldo; nPend++;
-  });
-  const lista=Object.values(grupos).sort((a,b)=>b.saldo-a.saldo);
-  const totPendParcial=lista.reduce((t,g)=>t+g.parcial,0);
-  const totPendNaoFat=lista.reduce((t,g)=>t+g.naofat,0);
-
-  // Pendência geral (todas as datas), só para referência
-  let totGeral=0;
-  D.agendamentos.forEach(a=>{
-    if(isCanc(a)) return;
-    const saldo=gAgSaldo(a); if(saldo<=0.01||gAgtot(a)<=0.009) return;
-    const dt=(a.data||'').substring(0,10);
-    if(a.status==='concluido'||a.status==='finalizado'||pagoDe(a)>0||dt<TODAY) totGeral+=saldo;
-  });
-
-  // Despesas do período (pagas no caixa + a pagar)
-  const linhasDesp=[
-    ...cxP.filter(x=>x.tipo==='saida').map(x=>({data:(x.data||'').substring(0,10),desc:x.descricao||'Despesa',valor:Number(x.valor),pago:true})),
-    ...despAPagar.map(d=>({data:(d.data||'').substring(0,10),desc:d.descricao||'Despesa',valor:Number(d.valor),pago:false}))
-  ].sort((a,b)=>b.data.localeCompare(a.data));
-
-  const dm=d=>{const[y,m,dd]=d.split('-');return dd+'/'+m;};
-  el.innerHTML=`
-  <div class="fin-head">
-    <div>
-      <div class="fin-ttl">Resumo financeiro</div>
-      <div class="fin-sub">${relEsc(relPeriodoLabel())}</div>
-    </div>
-  </div>
-
-  <div class="fin-grid">
-    <div class="fin-card">
-      <div class="fin-l">Previsto</div>
-      <div class="fin-v">${Rf(previsto)}</div>
-      <div class="fin-s">${ags.length} comanda(s) no período</div>
-    </div>
-    <div class="fin-card ok">
-      <div class="fin-l">Realizado (faturado)</div>
-      <div class="fin-v">${Rf(faturado)}</div>
-      <div class="fin-s">${concl.length} atendimento(s) concluído(s)</div>
-    </div>
-    <div class="fin-card ${aAgendar>0?'info':''}">
-      <div class="fin-l">Ainda por realizar</div>
-      <div class="fin-v">${Rf(aAgendar)}</div>
-      <div class="fin-s">${futuras.length} agendada(s) daqui pra frente</div>
-    </div>
-    <div class="fin-card ok">
-      <div class="fin-l">Recebido no caixa</div>
-      <div class="fin-v">${Rf(recebido)}</div>
-      <div class="fin-s">entradas do período</div>
-    </div>
-    <div class="fin-card bad">
-      <div class="fin-l">Despesas pagas</div>
-      <div class="fin-v">${Rf(despPagas)}</div>
-      <div class="fin-s">${totAPagar>0?'+ '+Rf(totAPagar)+' a pagar':'nada a pagar'}</div>
-    </div>
-    <div class="fin-card ${totPend>0.01?'warn':''}">
-      <div class="fin-l">Pendente de clientes</div>
-      <div class="fin-v">${Rf(totPend)}</div>
-      <div class="fin-s">${lista.length} cliente(s)</div>
-    </div>
-  </div>
-
-  <div class="fin-prog">
-    <div class="fin-prog-top"><span>Realizado do previsto</span><b>${pct.toFixed(0)}%</b></div>
-    <div class="fin-bar"><i style="width:${pct.toFixed(1)}%"></i></div>
-    <div class="fin-res ${resultado>=0?'pos':'neg'}">Resultado do período (recebido − despesas): <b>${Rf(resultado)}</b></div>
-  </div>
-
-  <div class="fin-cols">
-    <div class="tw fin-box">
-      <div class="th2"><span class="th2-t">Clientes com pagamento pendente</span><div class="tb-sp"></div><span class="bd ${totPend>0.01?'rd':'gr'}">${Rf(totPend)}</span></div>
-      ${lista.length?lista.map(g=>`
-        <div class="fin-row">
-          <div class="fin-row-main">
-            <div class="fin-row-n">${relEsc(g.nome)}</div>
-            <div class="fin-row-d">${[...new Set(g.datas)].sort().slice(0,4).map(dm).join(', ')}${g.datas.length>4?' +'+(g.datas.length-4):''}
-              ${g.parcial>0.01?'<span class="bd gd">faltou pagar</span>':''}${g.naofat>0.01?'<span class="bd gy">não faturada</span>':''}</div>
-          </div>
-          <div class="fin-row-v neg">${Rf(g.saldo)}</div>
-        </div>`).join(''):'<div class="fin-empty">🎉 Nenhum cliente devendo</div>'}
-      ${(totPendParcial>0.01&&totPendNaoFat>0.01)?`<div class="fin-note">Faltou pagar: ${Rf(totPendParcial)} · Não faturadas: ${Rf(totPendNaoFat)}</div>`:''}
-      <div class="fin-note">Pendência total de todas as datas: <b>${Rf(totGeral)}</b></div>
-    </div>
-
-    <div class="tw fin-box">
-      <div class="th2"><span class="th2-t">Despesas do período</span><div class="tb-sp"></div><span class="bd rd">${Rf(despPagas+totAPagar)}</span></div>
-      ${linhasDesp.length?linhasDesp.slice(0,40).map(d=>`
-        <div class="fin-row">
-          <div class="fin-row-main">
-            <div class="fin-row-n">${relEsc(d.desc)}</div>
-            <div class="fin-row-d">${d.data?dm(d.data):'—'} <span class="bd ${d.pago?'gr':'gd'}">${d.pago?'paga':'a pagar'}</span></div>
-          </div>
-          <div class="fin-row-v">${Rf(d.valor)}</div>
-        </div>`).join(''):'<div class="fin-empty">Sem despesas neste período</div>'}
-      ${linhasDesp.length>40?`<div class="fin-note">Mostrando as 40 mais recentes de ${linhasDesp.length}</div>`:''}
-    </div>
-  </div>`;
-}
-
-// 💳 Quanto paguei de TAXA de cartão — fonte: saídas do caixa cuja descrição começa com "Taxa"
-// (lançadas sozinhas ao faturar no cartão, ou à mão em Despesas com a palavra "Taxa" no início).
-function ehTaxa(x){ return x.tipo==='saida' && /^taxa/i.test((x.descricao||'').trim()); }
-function tipoTaxa(x){ const d=(x.descricao||'').toLowerCase(); if(x.forma_pagamento==='debito'||/d[ée]bito/.test(d)) return 'debito'; return 'credito'; }
-// Taxas mês a mês, resumido: um cartãozinho por mês que teve taxa (valor + % sobre o que entrou no cartão)
-function cardsTaxasMes(porMes){
-  const l=porMes.filter(x=>x.t>0.009);
-  if(!l.length) return '<div style="font-size:12px;color:var(--text3);padding:6px 0">Nenhuma taxa lançada neste ano.</div>';
-  const max=Math.max(...l.map(x=>x.t));
-  return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px">${l.map(x=>{
-    const pc=x.r>0.009?(x.t/x.r*100).toFixed(2).replace('.',',')+'%':'';
-    return `<div style="border:var(--brd);border-radius:var(--r2);padding:8px 10px;${x.t===max?'border-color:var(--red);':''}">
-      <div style="font-size:11px;color:var(--text3)">${x.m}${x.t===max?' · maior':''}</div>
-      <div style="font-family:var(--fm);font-weight:700;font-size:15px;color:var(--text)">${Rf(x.t)}</div>
-      <div style="font-size:11px;color:var(--text3)">${pc?pc+' do cartão':''}</div></div>`; }).join('')}</div>`;
-}
-
-function renderRelTaxas(){
-  const el=document.getElementById('rel-taxas'); if(!el) return;
-  const {ok,yr}=relRange();
-  const per=S.filter==='hoje'?'hoje':S.filter==='semana'?'na semana':S.filter==='mes'?'no mês':'no ano';
-  const tx=D.caixa.filter(x=>ehTaxa(x)&&ok(x.data));
-  const cartao=D.caixa.filter(x=>x.tipo==='entrada'&&(x.forma_pagamento==='credito'||x.forma_pagamento==='debito')&&ok(x.data));
-  const soma=l=>l.reduce((t,x)=>t+Number(x.valor||0),0);
-  const tCr=soma(tx.filter(x=>tipoTaxa(x)==='credito')), tDb=soma(tx.filter(x=>tipoTaxa(x)==='debito')), tTot=tCr+tDb;
-  const rCr=soma(cartao.filter(x=>x.forma_pagamento==='credito')), rDb=soma(cartao.filter(x=>x.forma_pagamento==='debito')), rTot=rCr+rDb;
-  const pc=(t,r)=>r>0.009?(t/r*100).toFixed(2).replace('.',',')+'%':'—';
-  // mês a mês do ano selecionado
-  const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  const porMes=meses.map((m,i)=>{ const k=`${yr}-${String(i+1).padStart(2,'0')}`;
-    const t=soma(D.caixa.filter(x=>ehTaxa(x)&&(x.data||'').startsWith(k)));
-    const r=soma(D.caixa.filter(x=>x.tipo==='entrada'&&(x.forma_pagamento==='credito'||x.forma_pagamento==='debito')&&(x.data||'').startsWith(k)));
-    return {m,t,r}; });
-  const totAno=porMes.reduce((t,x)=>t+x.t,0), maxM=Math.max(...porMes.map(x=>x.t),0.01);
-  el.innerHTML=`<div class="tw fin-box" style="margin-top:14px">
-    <div class="th2"><span class="th2-t">💳 Taxas de cartão</span><div class="tb-sp"></div><span class="bd rd">${Rf(tTot)} ${per}</span></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:10px 0">
-      <div class="sc"><div class="sc-l">Crédito</div><div class="sc-v rd">${Rf(tCr)}</div><div class="sc-s">${pc(tCr,rCr)} de ${Rf(rCr)} recebidos</div></div>
-      <div class="sc"><div class="sc-l">Débito</div><div class="sc-v rd">${Rf(tDb)}</div><div class="sc-s">${pc(tDb,rDb)} de ${Rf(rDb)} recebidos</div></div>
-      <div class="sc"><div class="sc-l">Total ${per.toUpperCase()}</div><div class="sc-v rd">${Rf(tTot)}</div><div class="sc-s">${tx.length} lançamento(s) · ${pc(tTot,rTot)} do cartão</div></div>
-    </div>
-    <div style="padding:0 16px 14px"><div style="font-size:11px;color:var(--text3);letter-spacing:.6px;font-weight:600;margin:4px 0 8px">MÊS A MÊS — ${yr} · total ${Rf(totAno)}</div>
-    ${cardsTaxasMes(porMes)}</div>
-    <div class="fin-note">Conta as saídas do caixa que começam com "Taxa" (lançadas sozinhas ao faturar no cartão). Se lançar uma taxa à mão em Despesas, comece a descrição com "Taxa".</div>
-  </div>`;
-}
-
-function renderRel(){
-  renderRelCal();
-  try{ renderRelFin(); }catch(e){ console.error('renderRelFin',e); }
-  try{ renderRelCli(); }catch(e){ console.error('renderRelCli',e); }
-  try{ renderRelTaxas(); }catch(e){ console.error('renderRelTaxas',e); }
-  const {ok,yr,mo,mth,day,wStart,wEnd}=relRange();
-  const f=S.filter;
-  // ✅ FONTE ÚNICA: caixa (valores reais)
-  const cxOk=D.caixa.filter(x=>ok(x.data));
-  const fat=cxOk.filter(x=>x.tipo==='entrada').reduce((t,x)=>t+Number(x.valor),0);
-  const desp=cxOk.filter(x=>x.tipo==='saida').reduce((t,x)=>t+Number(x.valor),0);
-  const agsF=D.agendamentos.filter(a=>a.status==='concluido'&&ok(a.data));
-  const nAt=agsF.length;
-  const ticket=nAt?agsF.reduce((t,a)=>t+(gAgPago(a)||gAgtot(a)),0)/nAt:0;
-
-  const periodoSuffix=f==='hoje'?'HOJE':f==='semana'?'SEMANA':f==='mes'?'MÊS':'ANO';
-  document.getElementById('rel-cards').innerHTML=`
-    <div class="sc"><div class="sc-l">Faturamento ${periodoSuffix}</div><div class="sc-v gd">${Rf(fat)}</div></div>
-    <div class="sc cR"><div class="sc-l">Despesas ${periodoSuffix}</div><div class="sc-v rd">${Rf(desp)}</div></div>
-    <div class="sc cG"><div class="sc-l">Lucro ${periodoSuffix}</div><div class="sc-v ${fat-desp>=0?'gr':'rd'}">${Rf(fat-desp)}</div></div>
-    <div class="sc"><div class="sc-l">Margem</div><div class="sc-v">${fat?((1-desp/fat)*100).toFixed(1):0}%</div></div>
-    <div class="sc"><div class="sc-l">Atendimentos</div><div class="sc-v">${nAt}</div></div>
-    <div class="sc cB"><div class="sc-l">Ticket médio</div><div class="sc-v gd">${Rf(ticket)}</div></div>`;
-
-  // Gráfico: Ano→barras mensais | Mês→barras diárias | Semana→barras diárias (7) | Hoje→barras por hora
-  const ch=document.getElementById('rel-chart'); ch.innerHTML='';
-  let chartTitle=''; let bars=[];
-  if(f==='ano'){
-    chartTitle='📈 EVOLUÇÃO MENSAL (Faturamento vs Despesas)';
-    bars=REL_MESES_SHORT.map((lbl,i)=>{
-      const pfx=`${yr}-${String(i+1).padStart(2,'0')}`;
-      const fv=D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
-      const dv=D.caixa.filter(x=>x.tipo==='saida'&&(x.data||'').startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
-      return{lbl,fv,dv};
-    });
-  } else if(f==='mes'){
-    chartTitle='📈 FATURAMENTO DIÁRIO — '+REL_MESES_LONG[mo];
-    const daysInM=new Date(Number(yr),mo+1,0).getDate();
-    bars=Array.from({length:daysInM},(_,i)=>{
-      const pfx=`${mth}-${String(i+1).padStart(2,'0')}`;
-      const fv=D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').substring(0,10)===pfx).reduce((t,x)=>t+Number(x.valor),0);
-      const dv=D.caixa.filter(x=>x.tipo==='saida'&&(x.data||'').substring(0,10)===pfx).reduce((t,x)=>t+Number(x.valor),0);
-      return{lbl:String(i+1),fv,dv};
-    });
-  } else if(f==='semana'){
-    chartTitle='📈 FATURAMENTO DA SEMANA';
-    const wDias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-    bars=Array.from({length:7},(_,i)=>{
-      const ws=new Date(S.relDate); ws.setDate(ws.getDate()-ws.getDay()+i);
-      const ds=dStr(ws);
-      const fv=D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').substring(0,10)===ds).reduce((t,x)=>t+Number(x.valor),0);
-      const dv=D.caixa.filter(x=>x.tipo==='saida'&&(x.data||'').substring(0,10)===ds).reduce((t,x)=>t+Number(x.valor),0);
-      return{lbl:wDias[i],fv,dv};
-    });
+  if(!D_){ D_=relDados(null,S.relPro||''); C=relDados(relSelAnt(),S.relPro||''); }
+  const dela=P?' de '+relEsc(P.nome):'';
+  const PN={pix:['Pix','var(--ok)'],dinheiro:['Dinheiro','var(--info)'],credito:['Crédito','var(--y-press)'],debito:['Débito','var(--live)'],saldo:['Saldo/crédito','var(--ink-3)']};
+  const pays=Object.entries(D_.pay).filter(([k,v])=>v>0.009).sort((a,b)=>b[1]-a[1]); const totP=pays.reduce((t,x)=>t+x[1],0);
+  const payCard=`<div class="card pad"><div class="ch"><h3>Como as clientes${dela} pagam</h3></div>${pays.length?pays.map(([k,v])=>relHb((PN[k]||[k])[0],v,pays[0][1],`${Math.round(v/totP*100)}% · ${Rf(v)}`,(PN[k]||[])[1])).join(''):relVazio('Nada recebido nesse período.')}</div>`;
+  let top;
+  if(!P){
+    const lu=D_.gan-D_.desp, lc=C.gan-C.desp;
+    top=`<div class="rks three">${relKp('Entradas',Rf(D_.gan),'Recebido no caixa','','',relDl(D_.gan,C.gan))}${relKp('Despesas',Rf(D_.desp),D_.despAPagar>0.01?`+ ${Rf(D_.despAPagar)} a pagar`:'Contas pagas do salão','','',relDl(D_.desp,C.desp,false,true))}${relKp('Resultado',Rf(lu),'Entradas menos despesas',lu>=0?'ok':'bad','',relDl(lu,lc))}</div>
+    <div class="nvg" style="margin-top:16px">
+      <div class="s4" id="rel-pgto">${payCard}</div>
+      <div class="card pad s4"><div class="ch"><h3>Despesas</h3></div>${D_.despCat.length?D_.despCat.slice(0,8).map(([n,v])=>relHb(relEsc(n),v,D_.despCat[0][1],Rf(v))).join(''):relVazio('Sem despesas nesse período.')}</div>
+      <div class="card pad s4"><div class="ch"><h3>Comissões da equipe</h3><b class="money">${Rf(D_.com)}</b></div>${D_.team.filter(x=>x.com>0.009).length?D_.team.filter(x=>x.com>0.009).map(x=>relHb(relEsc(x.nome),x.com,Math.max(...D_.team.map(y=>y.com)),Rf(x.com),'var(--y-press)')).join(''):relVazio('Sem comissões nesse período.')}<button class="btn gh sm" style="margin-top:12px" onclick="relAba('equipe')">Ver por profissional</button></div>
+    </div>`;
   } else {
-    chartTitle='📈 FATURAMENTO DE HOJE';
-    const horas=['08','09','10','11','12','13','14','15','16','17','18','19'];
-    bars=horas.map(h=>{
-      const fv=D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').substring(0,10)===day&&(x.created_at||x.data||'').includes(h+':')).reduce((t,x)=>t+Number(x.valor),0);
-      return{lbl:h+'h',fv,dv:0};
-    });
+    const x=D_.team[0]||{fat:0,at:0,com:0,pc:0}, c=C.team[0], fica=x.fat-x.com;
+    top=`<div class="rks three">${relKp('Faturou',Rf(x.fat),`${x.at} ${x.at===1?'atendimento':'atendimentos'}`,'','',c&&relDl(x.fat,c.fat))}${relKp(`Comissão (${x.pc}%)`,Rf(x.com),`Valor a pagar para ${relEsc(P.nome)}`,'','',c&&relDl(x.com,c.com))}${relKp('Fica para o salão',Rf(fica),'Antes das despesas','','',c&&relDl(fica,c.fat-c.com))}</div>
+    <div class="nvg" style="margin-top:16px"><div class="s6" id="rel-pgto">${payCard}</div>
+      <div class="card pad s6"><div class="ch"><h3>Comissão${dela}</h3></div><div class="list">
+        <div class="li" style="padding:10px 0"><div class="t"><b style="font-size:14px">Atendimentos pagos</b></div><span class="money">${Rf(x.fat)}</span></div>
+        <div class="li" style="padding:10px 0"><div class="t"><b style="font-size:14px">Percentual</b></div><span class="money">${x.pc}%</span></div>
+        <div class="li" style="padding:10px 0"><div class="t"><b style="font-size:14px">A pagar</b></div><b class="money pos">${Rf(x.com)}</b></div></div>
+        <p class="faint" style="font-size:13px;margin-top:10px">As despesas do salão aparecem em Todo o salão.</p></div></div>`;
   }
-
-  document.querySelector('#rel-charts-row .tw div:first-child').innerHTML=`<span style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600">${chartTitle}</span>`;
-  const maxV=Math.max(...bars.map(b=>Math.max(b.fv,b.dv)),1);
-  bars.forEach(({lbl,fv,dv})=>{
-    const g=document.createElement('div'); g.className='bi';
-    const wrap=document.createElement('div'); wrap.style.cssText='display:flex;gap:2px;align-items:flex-end;height:100%;width:100%';
-    const bf=document.createElement('div'); bf.style.cssText=`background:var(--gold);height:${(fv/maxV*100).toFixed(1)}%;flex:1;border-radius:2px 2px 0 0`;
-    if(dv>0){const bd=document.createElement('div'); bd.style.cssText=`background:var(--red);height:${(dv/maxV*100).toFixed(1)}%;flex:1;border-radius:2px 2px 0 0`; wrap.appendChild(bd);}
-    wrap.appendChild(bf);
-    const lbEl=document.createElement('div'); lbEl.className='bl2'; lbEl.textContent=lbl;
-    g.appendChild(wrap); g.appendChild(lbEl); ch.appendChild(g);
-  });
-
-  // Receita por forma de pagamento
-  const pgGroups={pix:0,dinheiro:0,credito:0,debito:0};
-  D.caixa.filter(x=>x.tipo==='entrada'&&ok(x.data)).forEach(x=>{ if(pgGroups[x.forma_pagamento]!==undefined) pgGroups[x.forma_pagamento]+=Number(x.valor); });
-  const totPg=Object.values(pgGroups).reduce((a,b)=>a+b,0);
-  const pgColors={pix:'var(--green)',dinheiro:'var(--blue)',credito:'var(--gold)',debito:'var(--purple)'};
-  const pgNms={pix:'PIX',dinheiro:'Dinheiro',credito:'Crédito',debito:'Débito'};
-  document.getElementById('rel-pgto').innerHTML=totPg>0?Object.entries(pgGroups).map(([k,v])=>`
-    <div style="margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
-        <span style="color:var(--text2)">${pgNms[k]}</span>
-        <span style="font-family:var(--fm);font-weight:600">${Rf(v)}</span>
-      </div>
-      <div style="height:6px;background:var(--bg3);border-radius:3px;overflow:hidden">
-        <div style="height:100%;width:${((v/totPg)*100).toFixed(1)}%;background:${pgColors[k]};border-radius:3px;transition:width .4s"></div>
-      </div>
-    </div>`).join(''):'<div style="color:var(--text3);font-size:12px;text-align:center;padding:20px 0">Sem dados</div>';
-
-  // Top Serviços
-  const svcCnt={};
-  agsF.forEach(a=>(a.svcs||[]).forEach(s=>{ svcCnt[s]=(svcCnt[s]||0)+1; }));
-  const topSvc=Object.entries(svcCnt).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const maxSvc=topSvc[0]?.[1]||1;
-  document.getElementById('rel-top-svc').innerHTML=topSvc.length?topSvc.map(([id,cnt])=>`
-    <div class="cf" style="padding:9px 14px">
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${gSNm(id)}</div>
-        <div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:5px;overflow:hidden">
-          <div style="height:100%;width:${((cnt/maxSvc)*100).toFixed(1)}%;background:var(--gold);border-radius:2px"></div>
-        </div>
-      </div>
-      <span class="bd gd" style="margin-left:8px;flex-shrink:0">${cnt}x</span>
-    </div>`).join(''):'<div style="padding:20px;text-align:center;color:var(--text3);font-size:12px">Sem dados</div>';
-
-  // Faturamento por Profissional — via caixa (valores reais, soma todas as formas de pgto do agendamento)
-  const profFat={};
-  agsF.forEach(a=>{
-    const pid=profId(a);
-    const val=gAgPago(a)||gAgtot(a);
-    profFat[pid]=(profFat[pid]||0)+val;
-  });
-  const topProf=Object.entries(profFat).sort((a,b)=>b[1]-a[1]);
-  const maxProf=topProf[0]?.[1]||1;
-  document.getElementById("rel-top-prof").innerHTML=topProf.length?topProf.map(([pid,val])=>`
-    <div class="cf" style="padding:9px 14px">
-      <div class="c-av" style="width:30px;height:30px;font-size:11px;flex-shrink:0">${ini(gPNm(pid))}</div>
-      <div style="flex:1;min-width:0;margin-left:8px">
-        <div style="font-size:13px;font-weight:600">${gPNm(pid)}</div>
-        <div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:5px;overflow:hidden">
-          <div style="height:100%;width:${((val/maxProf)*100).toFixed(1)}%;background:var(--green);border-radius:2px"></div>
-        </div>
-      </div>
-      <span style="font-family:var(--fm);color:var(--y-ink);font-size:13px;font-weight:700;margin-left:8px;flex-shrink:0">${Rf(val)}</span>
-    </div>`).join(""):'<div style="padding:20px;text-align:center;color:var(--text3);font-size:12px">Sem dados</div>';
-
-  // Tabela mensal — usa caixa
-  const tbWrap=document.getElementById("tb-rel")?.closest(".tw");
-  if(tbWrap) tbWrap.style.display=f==="ano"?"":"none";
-  if(f==="ano"){
-    document.getElementById("tb-rel").innerHTML=REL_MESES_SHORT.map((m,i)=>{
-      const pfx=`${yr}-${String(i+1).padStart(2,"0")}`;
-      const fv=D.caixa.filter(x=>x.tipo==="entrada"&&(x.data||"").startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
-      const dv=D.caixa.filter(x=>x.tipo==="saida"&&(x.data||"").startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
-      const cnt=D.agendamentos.filter(a=>a.status==="concluido"&&(a.data||"").startsWith(pfx)).length;
-      const l=fv-dv;
-      return`<tr>
-        <td style="font-weight:600">${m}</td>
-        <td style="font-family:var(--fm);color:var(--y-ink)">${Rf(fv)}</td>
-        <td style="font-family:var(--fm);color:var(--red)">${Rf(dv)}</td>
-        <td style="font-family:var(--fm);color:${l>=0?"var(--green)":"var(--red)"}">${Rf(l)}</td>
-        <td>${cnt}</td>
-        <td style="font-family:var(--fm)">${cnt?Rf(fv/cnt):"—"}</td>
-      </tr>`;
-    }).join("");
+  const pct=D_.prev>0?Math.min(100,D_.real/D_.prev*100):0;
+  const prev=`<div class="card pad" style="margin-top:16px"><div class="ch"><h3>Previsto e realizado</h3><span class="faint" style="font-size:13px">${relEsc(D_.lab)}</span></div>
+    <div class="rks prv">
+      ${relKp('Previsto',Rf(D_.prev),`${D_.nAtivos} ${D_.nAtivos===1?'comanda':'comandas'} no período`)}
+      ${relKp('Realizado',Rf(D_.real),`${D_.at} ${D_.at===1?'concluído':'concluídos'}`)}
+      ${relKp('Ainda por realizar',Rf(D_.aFazer),`${D_.nFut} ${D_.nFut===1?'agendada':'agendadas'} daqui pra frente`)}
+      ${relKp('Pendente de clientes',Rf(D_.openTot),`${D_.open.length} ${D_.open.length===1?'cliente':'clientes'}`,D_.openTot>0.01?'warn':'')}
+    </div>
+    <div class="row" style="margin-top:14px;font-size:14px;font-weight:600"><span>Realizado do previsto</span><span class="sp"></span><b>${pct.toFixed(0)}%</b></div>
+    <div class="meter" style="max-width:none;height:10px;margin-top:6px"><span style="width:${pct.toFixed(1)}%;background:var(--y)"></span></div></div>`;
+  el.innerHTML=top+prev;
+}
+// Gráfico de entradas x despesas (dia: por hora · semana/mês: por dia · ano: por mês · personalizado: por dia ou mês)
+function relGrafico(D_){
+  const ch=document.getElementById('rel-chart'), tt=document.getElementById('rel-chart-t'); if(!ch) return;
+  const R=D_.R, f=S.filter, pid=D_.pid;
+  const agMap={}; D.agendamentos.forEach(a=>agMap[a.id]=a);
+  const okP=x=>!pid||(x.agendamento_id&&agMap[x.agendamento_id]&&String(profId(agMap[x.agendamento_id]))===String(pid));
+  const somaCx=(tipo,teste)=>D.caixa.filter(x=>x.tipo===tipo&&teste((x.data||''))&&(tipo==='saida'?!pid:okP(x))).reduce((t,x)=>t+Number(x.valor||0),0);
+  let bars=[], titulo='';
+  const nDias=diasEntre(R.de,R.ate)+1;
+  if(!R.custom&&f==='hoje'){
+    titulo='Entradas por hora';
+    bars=['08','09','10','11','12','13','14','15','16','17','18','19'].map(h=>({lbl:h+'h',fv:D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').substring(0,10)===R.day&&(x.created_at||x.data||'').includes('T'+h+':')&&okP(x)).reduce((t,x)=>t+Number(x.valor||0),0),dv:0}));
+  } else if(R.custom?nDias>62:f==='ano'){
+    titulo='Entradas e despesas por mês';
+    const ms=[]; const d=new Date(R.de.substring(0,7)+'-01T12:00:00'); while(dStr(d).substring(0,7)<=R.ate.substring(0,7)){ ms.push(dStr(d).substring(0,7)); d.setMonth(d.getMonth()+1); }
+    bars=ms.map(m=>({lbl:REL_MESES_SHORT[+m.slice(5)-1],fv:somaCx('entrada',s=>s.startsWith(m)),dv:somaCx('saida',s=>s.startsWith(m))}));
+  } else {
+    titulo='Entradas e despesas por dia';
+    const ws=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+    for(let d=new Date(R.de+'T12:00:00'); dStr(d)<=R.ate; d.setDate(d.getDate()+1)){ const ds=dStr(d);
+      bars.push({lbl:(!R.custom&&f==='semana')?ws[d.getDay()]:String(d.getDate()),fv:somaCx('entrada',s=>s.substring(0,10)===ds),dv:somaCx('saida',s=>s.substring(0,10)===ds),ds}); }
   }
+  if(tt) tt.textContent=titulo;
+  const temD=bars.some(b=>b.dv>0);
+  const lg=document.getElementById('rel-chart-lg'); if(lg) lg.innerHTML=`<span><i style="background:var(--y)"></i>Entradas</span>${temD?'<span><i style="background:var(--bad)"></i>Despesas</span>':''}`;
+  const maxV=Math.max(1,...bars.map(b=>Math.max(b.fv,b.dv)));
+  if(!bars.some(b=>b.fv||b.dv)){ ch.innerHTML=relVazio('Nada lançado no caixa nesse período.'); return; }
+  const muitos=bars.length>14;
+  ch.innerHTML=`<div class="relch ${muitos?'mt':''}">${bars.map((b,i)=>`<div class="b" title="${b.lbl}: entradas ${Rf(b.fv)}${b.dv?' · despesas '+Rf(b.dv):''}"><div class="bt"><div class="col on" style="height:${b.fv?Math.max(2,b.fv/maxV*100):0}%;animation-delay:${Math.min(i*18,500)}ms"></div>${temD?`<div class="col dv" style="height:${b.dv?Math.max(2,b.dv/maxV*100):0}%;animation-delay:${Math.min(i*18,500)}ms"></div>`:''}</div><span class="x">${!muitos||i%Math.ceil(bars.length/12)===0||i===bars.length-1?b.lbl:''}</span></div>`).join('')}</div>
+    <p class="faint" style="font-size:13px;margin-top:8px">Maior valor: ${Rf(maxV)}${pid?' · só entradas das comandas de '+relEsc(relPNm(pid)):''}</p>`;
+}
+// Tabela mês a mês (aparece no Ano)
+function relTabelaAno(D_){
+  const tb=document.getElementById('tb-rel'), wrap=document.getElementById('rel-ano-card'); if(!tb||!wrap) return;
+  const show=!S.relCustom&&S.filter==='ano'&&!D_.pid; wrap.style.display=show?'':'none'; if(!show) return;
+  const yr=D_.R.yr;
+  tb.innerHTML=REL_MESES_SHORT.map((m,i)=>{
+    const pfx=`${yr}-${String(i+1).padStart(2,'0')}`;
+    const fv=D.caixa.filter(x=>x.tipo==='entrada'&&(x.data||'').startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
+    const dv=D.caixa.filter(x=>x.tipo==='saida'&&(x.data||'').startsWith(pfx)).reduce((t,x)=>t+Number(x.valor),0);
+    const cnt=D.agendamentos.filter(a=>a.status==='concluido'&&(a.data||'').startsWith(pfx)).length; const l=fv-dv;
+    return `<tr><td><b>${m}</b></td><td class="money">${Rf(fv)}</td><td class="money">${Rf(dv)}</td><td class="money ${l>=0?'pos':'neg'}">${Rf(l)}</td><td>${cnt}</td><td class="money">${cnt?Rf(fv/cnt):'—'}</td></tr>`;
+  }).join('');
 }
 
 function exportCSV(){
