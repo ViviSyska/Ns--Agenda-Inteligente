@@ -1214,6 +1214,15 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 .conf-ic svg.i{width:26px;height:26px}.conf-ic.dz{background:var(--bad-bg);color:var(--bad)}.conf-ic.okk{background:var(--ok-bg);color:var(--ok)}
 .conf-t{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .conf-s{font-size:14px;color:var(--ink-2);white-space:pre-line;line-height:1.5}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info>div{padding:12px 14px;border-radius:16px;background:var(--surface-2)}
+.info small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.info b{display:block;font-weight:700;margin-top:2px}
+#m-ver .mh{align-items:flex-start}
+#m-ver .mf{justify-content:flex-start}
+#m-ver .mf .ver-kb{width:42px!important;min-width:42px!important;flex:none!important;padding:0!important}
+#m-ver .chip{height:36px;padding:0 13px;font-size:13.5px}
+@media(max-width:768px){#m-ver .mf .btn{flex:none;min-width:0;width:auto}#m-ver .mf .sp{flex:1}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -3588,14 +3597,14 @@ function termosAvisarNovos(lista){
 function termoAvisoAg(ag){
   if(!agTemLaser(ag) || !window.TERMO) return '';
   const ts=termosDaCli(cliId(ag)); const t=ts[0];
-  const caixa=(cor,conteudo)=>`<div style="border:1px solid ${cor};border-radius:var(--r2);padding:10px 12px;font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${conteudo}</div>`;
-  if(!t) return caixa('var(--gold)',`<div style="flex:1;min-width:180px"><b>📝 1ª vez no laser?</b> Falta a ficha e o termo. Preencha a parte 1 e o link vai para a cliente no WhatsApp.</div><button class="btn gd xs" onclick="abrirTermo1('${cliId(ag)}','${ag.id}')">Preencher parte 1</button>`);
+  const caixa=(cor,conteudo)=>`<div class="note ${cor==='var(--gold)'?'y':''}" style="align-items:center;flex-wrap:wrap">${ic('file')}${conteudo}</div>`;
+  if(!t) return caixa('var(--gold)',`<div style="flex:1;min-width:180px"><b>Primeira sessão de laser?</b> Falta a ficha e o termo. Preencha a parte 1 e o link vai para a cliente no WhatsApp.</div><button class="btn ol sm" onclick="abrirTermo1('${cliId(ag)}','${ag.id}')">Preencher parte 1</button>`);
   const [cls,txt]=TERMO_ST[t.status]||['gy',t.status];
   const acao=t.status==='aguardando_cliente'?`<button class="btn ol xs" onclick="termoEnviar('${t.id}')">Reenviar link</button>`
-    :t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button><button class="btn gh xs" onclick="abrirTermoDevolver('${t.id}')">↩ Corrigir</button>`
-    :`<button class="btn ol xs" onclick="termoPDF('${t.id}')">⬇ PDF</button><button class="btn gd xs" title="Registrar esta sessão no controle de sessões" onclick="abrirTermoSes('${t.id}','${ag.id}')">🗓 Sessões ${(t.sessoes||[]).length}</button>`;
-  const gov=t.pdf_gov_em?`<button class="btn gh xs" title="PDF que a cliente assinou no gov.br" onclick="termoBaixarGov('${t.id}')">📎 gov.br</button>`:'';
-  return caixa('var(--bc)',`<div style="flex:1;min-width:180px"><b>📝 Termo do laser:</b> <span class="bd ${cls}">${txt}</span></div>${acao}${gov}`);
+    :t.status==='aguardando_profissional'?`<button class="btn gd xs" onclick="abrirTermoAssinar('${t.id}')">Conferir e assinar</button><button class="btn gh xs" onclick="abrirTermoDevolver('${t.id}')">${ic('repeat')}Corrigir</button>`
+    :`<button class="btn ol xs" onclick="termoPDF('${t.id}')">${ic('download')}PDF</button><button class="btn ol xs" title="Registrar esta sessão no controle de sessões" onclick="abrirTermoSes('${t.id}','${ag.id}')">${ic('cal')}Sessões ${(t.sessoes||[]).length}</button>`;
+  const gov=t.pdf_gov_em?`<button class="btn gh xs" title="PDF que a cliente assinou no gov.br" onclick="termoBaixarGov('${t.id}')">${ic('link')}gov.br</button>`:'';
+  return caixa('var(--bc)',`<div style="flex:1;min-width:180px"><b>Termo do laser:</b> <span class="bd ${cls}">${txt}</span></div>${acao}${gov}`);
 }
 // seção na ficha da cliente
 function termoSecaoCli(cid){
@@ -3837,83 +3846,45 @@ function verAg(id){
   S.verAgId=id;
   const tot=gAgtot(ag);
   const ef=efStatus(ag);
-  const waInfo=ag.wa_status
-    ?`<span class="bd ${ag.wa_status==='confirmou'?'gr':ag.wa_status==='recusou'?'rd':'gy'}" style="font-size:10px;margin-top:4px">WA: ${ag.wa_status}</span>`:'';
-
-  const statusFlow=[
-    {k:'pendente',    ic:'📋', lbl:'Agendado',       cor:'#888'},
-    {k:'confirmado',  ic:'✅', lbl:'Confirmado',      cor:'var(--gold)'},
-    {k:'atendimento', ic:'🟣', lbl:'Em Atendimento',  cor:'var(--purple)'},
-    {k:'finalizado',  ic:'🧾', lbl:'Finalizado · a pagar', cor:'#2563eb'},
-    {k:'concluido',   ic:'💰', lbl:'Pago',            cor:'var(--green)'},
-    {k:'cancelado',   ic:'❌', lbl:'Cancelado',       cor:'var(--red)'},
-  ];
-
+  const waInfo=ag.wa_status?`<span class="pill ${ag.wa_status==='confirmou'?'s-ok':ag.wa_status==='recusou'?'s-miss':'s-neu'}"><i></i>WhatsApp: ${ag.wa_status==='confirmou'?'confirmou':ag.wa_status==='recusou'?'disse não':ag.wa_status==='enviado'?'enviado':relEsc(ag.wa_status)}</span>`:'';
+  const DSEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const dd=new Date((ag.data||'').substring(0,10)+'T12:00:00'); const dur=(ag.duracao_total||ag.durTotal||30);
+  const quando=`${DSEM[dd.getDay()]}, ${dd.getDate()} de ${MS[dd.getMonth()]} · ${ag.hora} a ${frMin(toMin(ag.hora)+dur)}`;
+  const statusFlow=[['pendente','Agendado'],['confirmado','Confirmado'],['atendimento','Em atendimento'],['finalizado','Pendente'],['concluido','Pago'],['cancelado','Cancelado']];
+  const sess=agSessoesTxt(ag);
+  document.querySelector('#m-ver .mt').innerHTML=`<div class="row" style="gap:12px">${nvAv(gCNm2(ag))}<div style="min-width:0"><div style="font-size:19px;font-weight:800;line-height:1.2">${relEsc(gCNm2(ag))}</div><div style="font-size:13.5px;font-weight:500;color:var(--ink-3);margin-top:2px">${quando}</div></div></div>`;
   document.getElementById('ver-body').innerHTML=`
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <div class="c-av">${ini(gCNm2(ag))}</div>
-      <div style="flex:1"><div style="font-size:15px;font-weight:600">${gCNm2(ag)}</div><div style="font-size:12px;color:var(--text3)">${gPNm2(ag)}</div></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
-        <span class="bd ${SC[ef]||'gy'}" id="ver-status-badge">${efLabel(ag)}</span>
-        ${waInfo}
-      </div>
+    <div class="row wrap" style="gap:8px;margin-bottom:14px"><span id="ver-status-badge">${nvPill(ag)}</span>${waInfo}</div>
+    <span class="lbl">Status</span>
+    <div class="chips" style="flex-wrap:wrap;margin-top:8px">${statusFlow.map(([k,l])=>`<button class="chip ${ag.status===k?'on':''}" id="ver-st-btn-${k}" onclick="mudarStatusAg('${id}','${k}',this)">${l}</button>`).join('')}</div>
+    <p class="faint" style="font-size:12.5px;margin-top:8px">Pendente = atendimento feito, pagamento depois. Pago abre o recebimento.</p>
+    <div class="info nsec">
+      <div style="grid-column:1/-1"><small>${(ag.svcs||[]).length>1?'Serviços':'Serviço'}</small><b>${relEsc((ag.svcs||[]).map(gSNm).join(', ')||'—')}</b></div>
+      <div><small>Profissional</small><b>${relEsc(gPNm2(ag))}</b></div>
+      <div><small>Duração</small><b>${nvDurTxt(dur)}</b></div>
+      ${sess.length?`<div style="grid-column:1/-1"><small>Pacote</small><b>${sess.map(relEsc).join('<br>')}</b></div>`:''}
+      <div style="grid-column:1/-1"><small>Valor previsto</small><b style="font-size:20px">${Rf(tot)}</b></div>
     </div>
-
-    <div style="background:var(--bg3);border-radius:var(--r2);padding:12px;margin-bottom:14px">
-      <div style="font-size:10px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:10px">🔄 MUDAR STATUS MANUALMENTE</div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap">
-        ${statusFlow.map(s=>{
-          const ativo=ag.status===s.k;
-          return`<button onclick="mudarStatusAg('${id}','${s.k}',this)" id="ver-st-btn-${s.k}"
-            style="display:flex;align-items:center;gap:4px;padding:7px 11px;border-radius:20px;
-              border:2px solid ${ativo?s.cor:'var(--bc)'};
-              background:${ativo?s.cor:'transparent'};
-              color:${ativo?(s.k==='pendente'?'#fff':'#fff'):'var(--text2)'};
-              font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap">
-            ${s.ic} ${s.lbl}
-          </button>`;
-        }).join('')}
-      </div>
-      <div style="font-size:10px;color:var(--text3);margin-top:7px">💡 Clique para mudar. "Finalizado · a pagar" = atendimento feito, pagamento depois. "Pago" abre o faturamento.</div>
-    </div>
-
-    <div class="dv"></div>
-    <div class="fg" style="gap:10px">
-      <div style="display:flex;justify-content:space-between"><span style="color:var(--text3);font-size:12px">DATA</span><span style="font-family:var(--fm)">${fBR((ag.data||'').substring(0,10))}</span></div>
-      <div style="display:flex;justify-content:space-between"><span style="color:var(--text3);font-size:12px">HORÁRIO</span><span style="font-family:var(--fm)">${ag.hora} – ${frMin(toMin(ag.hora)+(ag.duracao_total||ag.durTotal||30))}</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-start">
-        <span style="color:var(--text3);font-size:12px">SERVIÇOS</span>
-        <span style="text-align:right;max-width:60%">${(ag.svcs||[]).map(gSNm).join('<br>')||'—'}</span>
-      </div>
-      ${agSessoesTxt(ag).length?`<div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="color:var(--text3);font-size:12px">PACOTE</span><span style="text-align:right;max-width:60%;color:var(--y-ink);font-size:12px">${agSessoesTxt(ag).map(relEsc).join('<br>')}</span></div>`:''}
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span style="color:var(--text3);font-size:12px">VALOR PREVISTO</span>
-        <span style="font-family:var(--fm);font-size:20px;font-weight:700;color:var(--y-ink)">${Rf(tot)}</span>
-      </div>
+    <div class="nsec" style="display:grid;gap:10px">
       ${avisoDebitoHtml(cliId(ag), ag.id, 'Ao faturar, marque também a comanda anterior para cobrar junto.')}
       ${termoAvisoAg(ag)}
-      ${ag.observacoes||ag.obs?`<div style="font-size:12px;color:var(--text3);padding:8px;background:var(--bg3);border-radius:var(--r2)">📝 ${ag.observacoes||ag.obs}</div>`:''}
+      ${ag.observacoes||ag.obs?`<div class="note">${ic('file')}<span>${relEsc(ag.observacoes||ag.obs)}</span></div>`:''}
     </div>`;
-
   const foot=document.getElementById('ver-foot'); foot.innerHTML='';
-  const addB=(lbl,cls,fn)=>{ const b=document.createElement('button'); b.className=`btn ${cls}`; b.textContent=lbl; b.onclick=fn; foot.appendChild(b); };
-  addB('Fechar','gh',()=>closeModal('m-ver'));
-  addB('✏ Editar','ol',()=>{ closeModal('m-ver'); editAg(id); });
-  if(ag.status!=='concluido'&&!isCancelado(ag)){
-    if(!isFaltou(ag)) addB('💰 Faturar','gr',()=>{ closeModal('m-ver'); abrirFat(id); });
-    addB('✕ Cancelar comanda','rd',()=>{ closeModal('m-ver'); cancelarAg(id); });
-  }
-  if(ag.status==='concluido'){
-    addB('↩ Reabrir','ol',()=>{ closeModal('m-ver'); reabrirComanda(id); });
-  }
+  const menu=[];
+  const addB=(html,cls,fn)=>{ const b=document.createElement('button'); b.className=`btn ${cls}`; b.innerHTML=html; b.onclick=fn; foot.appendChild(b); return b; };
+  if(ag.status!=='concluido'&&!isCancelado(ag)) menu.push(['x','Cancelar comanda',()=>{ closeModal('m-ver'); cancelarAg(id); },'dz']);
+  if(ag.status==='concluido') menu.push(['repeat','Reabrir comanda',()=>{ closeModal('m-ver'); reabrirComanda(id); }]);
   if(S.user?.role==='admin'&&!isCancelado(ag)){
-    if(ag.serie_id) addB('🔁 Repete todo mês','ol',()=>{ closeModal('m-ver'); goTo('config',[...document.querySelectorAll('.ni')].find(x=>(x.getAttribute('onclick')||'').includes("'config'"))); });
-    else addB('🔁 Repetir','ol',()=>{ closeModal('m-ver'); serieAbrir(id); });
+    if(ag.serie_id) menu.push(['repeat','Repete todo mês (ver)',()=>{ closeModal('m-ver'); goTo('config',[...document.querySelectorAll('.ni')].find(x=>(x.getAttribute('onclick')||'').includes("'config'"))); }]);
+    else menu.push(['repeat','Repetir agendamento',()=>{ closeModal('m-ver'); serieAbrir(id); }]);
   }
-  if(isCanc(ag)){
-    addB('↩ Reativar','gr',()=>{ closeModal('m-ver'); reativarAg(id); });
-    addB('🗑 Remover','rd',()=>{ closeModal('m-ver'); removerAg(id); });
-  }
+  if(isCanc(ag)){ menu.push(['repeat','Reativar',()=>{ closeModal('m-ver'); reativarAg(id); }]); menu.push(['trash','Remover',()=>{ closeModal('m-ver'); removerAg(id); },'dz']); }
+  if(menu.length){ const mb=addB(ic('dots'),'ol ver-kb',()=>{ nvMenu(mb,menu.map((m,i)=>`<button class="${m[3]||''}" data-i="${i}">${ic(m[0])}${m[1]}</button>`).join('')); window.__nvMenu.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{ nvMenuFechar(); menu[+b.dataset.i][2](); }); }); mb.setAttribute('aria-label','Mais ações'); }
+  addB(ic('edit')+'Editar','ol',()=>{ closeModal('m-ver'); editAg(id); });
+  const sp=document.createElement('span'); sp.className='sp'; foot.appendChild(sp);
+  if(ag.status!=='concluido'&&!isCancelado(ag)&&!isFaltou(ag)) addB(ic('wallet')+'Faturar','gd',()=>{ closeModal('m-ver'); abrirFat(id); });
+  else addB('Fechar','gh',()=>closeModal('m-ver'));
   openModal('m-ver');
 }
 
@@ -3962,7 +3933,7 @@ function finalizarAg(id){ _aplicarStatusManual(id,'finalizado',null); }
 
 function _aplicarStatusManual(id, novoStatus, btnEl){
   const ag=D.agendamentos.find(a=>a.id===id); if(!ag)return;
-  const labels={pendente:'Agendado',confirmado:'Confirmado',atendimento:'Em Atendimento',finalizado:'Finalizado · a pagar',concluido:'Pago',cancelado:'Cancelado'};
+  const labels={pendente:'Agendado',confirmado:'Confirmado',atendimento:'Em atendimento',finalizado:'Pendente (a pagar)',concluido:'Pago',cancelado:'Cancelado'};
   const cores={pendente:'#888',confirmado:'var(--gold)',atendimento:'var(--purple)',finalizado:'#2563eb',concluido:'var(--green)',cancelado:'var(--red)'};
 
   // ① Cache local imediato — reflete na hora
@@ -3974,20 +3945,13 @@ function _aplicarStatusManual(id, novoStatus, btnEl){
   if(novoStatus==='confirmado' && ag.wa_status && ag.wa_status!=='confirmou'){ ag.wa_status='confirmou'; updManual.wa_status='confirmou'; }
 
   // ② Atualiza visual dos botões no modal
-  document.querySelectorAll('[id^="ver-st-btn-"]').forEach(b=>{
-    b.style.borderColor='var(--bc)'; b.style.background='transparent'; b.style.color='var(--text2)';
-  });
-  if(btnEl){
-    btnEl.style.borderColor=cores[novoStatus]||'var(--gold)';
-    btnEl.style.background=cores[novoStatus]||'var(--gold)';
-    btnEl.style.color='#fff';
-  }
+  document.querySelectorAll('[id^="ver-st-btn-"]').forEach(b=>b.classList.toggle('on',b.id==='ver-st-btn-'+novoStatus));
   const badge=document.getElementById('ver-status-badge');
-  if(badge){ badge.textContent=efLabel(ag); badge.className='bd '+(SC[novoStatus]||'gy'); }
+  if(badge){ badge.innerHTML=nvPill(ag); }
 
   // ③ Re-renderiza agenda/comandas instantaneamente
   renderAgenda(); renderComandas();
-  toast(`Status → ${labels[novoStatus]||novoStatus}`, novoStatus==='cancelado'?'w':'ok');
+  toast(`Status: ${labels[novoStatus]||novoStatus}`, novoStatus==='cancelado'?'w':'ok');
 
   // ④ Persiste no banco em background
   const antes=statusAntesManual;
