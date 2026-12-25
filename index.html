@@ -714,8 +714,6 @@ thead th{position:sticky;top:0;z-index:1;background:var(--bg3)}
   /* busca grande e legível */
   .si,#svc-search,#cmd-search,#cli-s{width:100% !important;max-width:none !important;flex:1 1 100% !important;min-height:46px;padding:12px 14px !important;font-size:16px !important;border-radius:12px}
   .sh{flex-wrap:wrap}
-  #svc-cat-bar{flex:1 1 100%;flex-wrap:wrap !important;gap:6px !important;padding:6px !important}
-  #svc-cat-bar .cat-fb{min-height:38px;padding:8px 12px;flex-shrink:0}
 
   /* filtros de Comandas em grade */
   .flt-row{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important}
@@ -885,7 +883,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 /* ---- filtros / segmentos ---- */
 .cat-fb,.iv-b{height:36px;padding:0 14px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--ink-2)}
 .cat-fb.active,.iv-b.active{background:var(--y);color:var(--on-y);font-weight:700}
-.iv-g,#svc-cat-bar,#pkg-cat-bar{background:var(--surface-2)!important;border:0!important;border-radius:999px!important;padding:4px!important}
+.iv-g,#pkg-cat-bar{background:var(--surface-2)!important;border:0!important;border-radius:999px!important;padding:4px!important}
 .seg{border:0;border-radius:999px;background:var(--surface-2);padding:3px;gap:2px}
 .seg button{border:0!important;border-radius:999px;padding:6px 12px;font-weight:600;color:var(--ink-2)}
 .seg button.on{background:var(--y);color:var(--on-y)}
@@ -1307,6 +1305,12 @@ table.t td{vertical-align:middle}
 .msg-sendb.ld{opacity:.55}
 .msg-sendb{background:var(--y)!important;border-color:var(--y)!important;color:var(--on-y)!important;flex:none}
 @media(max-width:768px){.msg-wrap{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 196px)}}
+/* ---- serviços e pacotes ---- */
+#pkg-grid.pk-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pkc{display:flex;flex-direction:column;padding:20px}
+.pkc-nm{font-size:16.5px;font-weight:800;display:block;line-height:1.3}
+.pkc-svcs{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:12px 0 14px}
+@media(max-width:768px){#pkg-grid.pk-grid{grid-template-columns:minmax(0,1fr)}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1497,25 +1501,20 @@ table.t td{vertical-align:middle}
       <!-- SERVIÇOS -->
       <div id="sec-servicos" class="sec">
         <button class="btn gd sec-add" onclick="abrirSvc(null)"><span data-ic="plus"></span>Novo serviço</button>
-        <div class="sh" style="margin-bottom:12px">
-          <input id="svc-search" class="si" placeholder="Buscar serviço..." oninput="renderSvc()" style="flex:1;max-width:320px">
-          <div id="svc-cat-bar" style="display:flex;gap:4px;background:var(--bg3);border-radius:var(--r2);padding:3px;border:var(--brd);flex-wrap:wrap">
-            <button class="cat-fb active" data-cat="" onclick="filterSvcCat('',this)">Todos</button>
-          </div>
+        <div class="row wrap" style="margin-bottom:14px;gap:10px 12px">
+          <input id="svc-search" class="si" placeholder="Buscar serviço" oninput="renderSvc()" style="flex:1;max-width:420px">
+          <span id="svc-count" class="faint" style="font-size:13px"></span>
         </div>
-        <div id="svc-empty" class="empty" style="display:none"><div class="empty-ic">✂️</div><div class="empty-t">Nenhum serviço cadastrado</div><div class="empty-s">Clique em "+ Serviço" para adicionar</div></div>
-        <div class="tw" id="svc-tw">
-          <div class="th2"><span class="th2-t">Serviços</span><div class="tb-sp" style="flex:1"></div><span id="svc-count" style="font-size:11px;color:var(--text3)"></span></div>
-          <table><thead><tr><th>Serviço</th><th>Categoria</th><th>Profissional</th><th>Duração</th><th>Valor</th><th>Comissão</th><th>Ações</th></tr></thead><tbody id="tb-svc"></tbody></table>
-          <div id="svc-cards"></div>
-        </div>
+        <div id="svc-cat-bar" class="chips" style="margin-bottom:16px"></div>
+        <div id="svc-empty" style="display:none"></div>
+        <div id="svc-tw"><div id="tb-svc"></div><div id="svc-cards"></div></div>
       </div>
 
       <!-- PACOTES -->
       <div id="sec-pacotes" class="sec">
         <button class="btn gd sec-add" onclick="abrirPkg(null)"><span data-ic="plus"></span>Novo pacote</button>
-        <div class="srch-row" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="search" id="pkg-q" placeholder="Pesquisar pacote ou serviço..." oninput="renderPkg()" style="flex:1;background:var(--inp);border:1px solid var(--bc);border-radius:var(--r2);padding:10px 12px;color:var(--text);font-size:14px;outline:none"><span id="pkg-count" style="font-size:12px;color:var(--text3);white-space:nowrap"></span></div>
-        <div id="pkg-empty" class="empty" style="display:none"><div class="empty-ic">📦</div><div class="empty-t">Nenhum pacote criado</div><div class="empty-s">Crie pacotes com desconto para seus clientes</div></div>
+        <div class="row wrap" style="margin-bottom:14px;gap:10px 12px"><input type="search" class="si" id="pkg-q" placeholder="Buscar pacote ou serviço" oninput="renderPkg()" style="flex:1;max-width:420px"><span id="pkg-count" class="faint" style="font-size:13px;white-space:nowrap"></span></div>
+        <div id="pkg-empty" style="display:none"></div>
         <div class="pk-grid" id="pkg-grid"></div>
       </div>
 
@@ -5396,8 +5395,9 @@ function renderCatConfig(){
 function updateCatBars(){
   // Barra de filtros de serviços
   const bar=document.getElementById('svc-cat-bar'); if(bar){
-    bar.innerHTML=`<button class="cat-fb ${SVC_FILTER_CAT===''?'active':''}" data-cat="" onclick="filterSvcCat('',this)">Todos</button>`
-      +D.categorias.map(c=>`<button class="cat-fb ${SVC_FILTER_CAT===c.id?'active':''}" data-cat="${c.id}" onclick="filterSvcCat('${c.id}',this)">${c.emoji} ${c.lbl}</button>`).join('');
+    const nC=id=>D.servicos.filter(s=>!id||normCat(s.categoria)===id).length;
+    bar.innerHTML=`<button class="chip ${SVC_FILTER_CAT===''?'on':''}" data-cat="" onclick="filterSvcCat('',this)">Todos <span class="cnt">${nC('')}</span></button>`
+      +D.categorias.filter(c=>nC(c.id)).map(c=>`<button class="chip ${SVC_FILTER_CAT===c.id?'on':''}" data-cat="${c.id}" onclick="filterSvcCat('${c.id}',this)">${relEsc(String(c.lbl).replace(/^[^\wÀ-ÿ]+/,'').trim())} <span class="cnt">${nC(c.id)}</span></button>`).join('');
   }
   // Barra de filtros de pacotes
   const pbar=document.getElementById('pkg-cat-bar'); if(pbar){
@@ -5431,52 +5431,29 @@ function delCat(id){
   toast('Categoria removida','w');
 }
 let SVC_FILTER_CAT='';
-function filterSvcCat(c,btn){ SVC_FILTER_CAT=c; document.querySelectorAll('.cat-fb').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderSvc(); }
+function filterSvcCat(c,btn){ SVC_FILTER_CAT=c; renderSvc(); }
 function renderSvc(){
   updateCatBars(); // garante botões de categoria sempre atualizados
   const q=(document.getElementById('svc-search')?.value||'').toLowerCase().trim();
   let lst=D.servicos.slice();
   if(SVC_FILTER_CAT) lst=lst.filter(s=>normCat(s.categoria)===SVC_FILTER_CAT);
   if(q) lst=lst.filter(s=>s.nome.toLowerCase().includes(q));
-  document.getElementById('svc-empty').style.display=D.servicos.length?'none':'block';
+  const emp=document.getElementById('svc-empty'); emp.style.display=D.servicos.length?'none':'block';
+  emp.innerHTML=nvEmpty('scissors','Nenhum serviço cadastrado','Toque em Novo serviço para adicionar o primeiro.');
   document.getElementById('svc-tw').style.display=D.servicos.length?'block':'none';
   document.getElementById('svc-count').textContent=`${lst.length} de ${D.servicos.length}`;
-  const isMob=window.innerWidth<=768;
-  // --- TABELA (desktop) ---
-  document.getElementById('tb-svc').innerHTML=lst.map(s=>{ const cm=CAT_META[normCat(s.categoria)]; return `<tr>
-    <td><strong>${s.nome}</strong>${siglaDe(s.id)?` <span class="bd gy" title="${relEsc(classif().nome)}: ${relEsc(grupoNm(classeDe(s.id),1))}">${relEsc(siglaDe(s.id))}</span>`:''}</td>
-    <td><span class="bd" style="background:${cm.bg};color:${cm.cor}">${cm.lbl}</span></td>
-    <td>${s.profissional_id?gPNm(s.profissional_id):'Qualquer'}</td>
-    <td>${s.duracao_min||s.dur||0} min</td>
-    <td style="font-family:var(--fm);color:var(--y-ink)">${Rf(s.valor)}</td>
-    <td>${s.comissao||s.com||0}%</td>
-    <td style="display:flex;gap:4px"><button class="btn ol xs" onclick="abrirSvc('${s.id}')">✏</button><button class="btn rd xs" onclick="delSvc('${s.id}')">✕</button></td>
-  </tr>`; }).join('') || `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text3)">Nenhum serviço encontrado</td></tr>`;
-  // --- CARDS (mobile) ---
-  const cardsEl=document.getElementById('svc-cards');
-  if(isMob){
-    cardsEl.innerHTML=lst.length ? lst.map(s=>{ const cm=CAT_META[normCat(s.categoria)]; return `
-      <div class="svc-card">
-        <div class="svc-card-top">
-          <span class="svc-card-nm">${s.nome}</span>
-          <span class="bd" style="background:${cm.bg};color:${cm.cor};font-size:10px">${cm.lbl}</span>
-        </div>
-        <div class="svc-card-row">
-          <span><span class="svc-card-lbl">Duração</span> ${s.duracao_min||s.dur||0} min</span>
-          <span style="font-family:var(--fm);color:var(--y-ink);font-weight:700;font-size:15px">${Rf(s.valor)}</span>
-        </div>
-        <div class="svc-card-row">
-          <span><span class="svc-card-lbl">Comissão</span> ${s.comissao||s.com||0}%</span>
-          <span><span class="svc-card-lbl">Profissional</span> ${s.profissional_id?gPNm(s.profissional_id):'Qualquer'}</span>
-        </div>
-        <div class="svc-card-actions">
-          <button class="btn ol sm" style="flex:1;justify-content:center" onclick="abrirSvc('${s.id}')">✏ Editar</button>
-          <button class="btn rd sm" onclick="delSvc('${s.id}')">✕</button>
-        </div>
-      </div>`; }).join('') : `<div class="empty"><div class="empty-ic">✂️</div><div class="empty-t">Nenhum serviço encontrado</div></div>`;
-  } else {
-    cardsEl.innerHTML='';
-  }
+  window.__svcMenus={};
+  const grupos={}; lst.forEach(sv=>{ const k=normCat(sv.categoria); (grupos[k]=grupos[k]||[]).push(sv); });
+  const ordem=D.categorias.map(c=>c.id).filter(k=>grupos[k]).concat(Object.keys(grupos).filter(k=>!D.categorias.some(c=>c.id===k)));
+  document.getElementById('tb-svc').innerHTML=lst.length?ordem.map((k,gi)=>{ const cm=CAT_META[k]; const l=grupos[k].sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));
+    return `<div class="card pad" style="margin-bottom:14px"><div class="ch"><h3 class="row" style="gap:10px"><span class="av sm c${gi%5+1}" style="border-radius:12px">${ic('scissors')}</span>${relEsc(String(cm.lbl||'Outros').replace(/^[^\wÀ-ÿ]+/,'').trim()||'Outros')}</h3><span class="tag">${l.length}</span></div><div class="list">${l.map(sv=>{
+      window.__svcMenus[sv.id]=[['edit','Editar serviço',`abrirSvc('${sv.id}')`],['trash','Excluir',`delSvc('${sv.id}')`,'dz']];
+      const sg=siglaDe(sv.id);
+      return `<div class="li"><div class="t"><b>${relEsc(sv.nome)}${sg?` <span class="tag" style="height:22px;padding:0 8px;font-size:11.5px;margin-left:4px" title="${relEsc(classif().nome)}: ${relEsc(grupoNm(classeDe(sv.id),1))}">${relEsc(sg)}</span>`:''}</b><small>${nvDurTxt(sv.duracao_min||sv.dur||0)} · ${sv.profissional_id?relEsc(gPNm(sv.profissional_id)):'Qualquer profissional'} · comissão ${sv.comissao||sv.com||0}%</small></div>
+        <span class="money">${Rf(sv.valor)}</span>
+        <button class="ib sm ghost" onclick="nvMenu(this,(window.__svcMenus['${sv.id}']||[]).map(x=>'<button class=&quot;'+(x[3]||'')+'&quot; onclick=&quot;nvMenuFechar();'+x[2]+'&quot;>'+ic(x[0])+x[1]+'</button>').join(''))" aria-label="Mais ações">${ic('dots')}</button></div>`; }).join('')}</div></div>`; }).join('')
+    :nvEmpty('search','Nenhum serviço encontrado','Tente outro nome ou categoria.');
+  document.getElementById('svc-cards').innerHTML='';
 }
 function svcTmPreencher(v){
   const C=classif(); const box=document.getElementById('svc-tm-box'); if(!box) return;
@@ -5743,11 +5720,19 @@ function renderPkg(){
   const lst=D.pacotes.filter(p=>!q||p.nome.toLowerCase().includes(q)||(p.svcs||[]).some(id=>gSNm(id).toLowerCase().includes(q)));
   document.getElementById('pkg-empty').style.display=D.pacotes.length?'none':'block';
   const cnt=document.getElementById('pkg-count'); if(cnt) cnt.textContent=q?`${lst.length} de ${D.pacotes.length}`:`${D.pacotes.length} pacote(s)`;
-  document.getElementById('pkg-grid').innerHTML=lst.length?lst.map(p=>{
+  { const e=document.getElementById('pkg-empty'); e.innerHTML=nvEmpty('gift','Nenhum pacote criado','Crie pacotes com desconto para as suas clientes.'); }
+  window.__pkgMenus={};
+  document.getElementById('pkg-grid').innerHTML=lst.length?lst.map((p,i)=>{
     const an=pkgAnalise((p.svcs||[]).map(String),Number(p.valor)||0,pkgRegra(p)); const orig=an?an.pior:0; const desc=orig>0?((1-p.valor/orig)*100).toFixed(0):0;
-    const u=pkgUso(p.id);
-    return`<div class="pk-card"><div class="pk-nm">${relEsc(p.nome)}</div>${regraAtiva(pkgRegra(p))?`<div style="font-size:11px;color:var(--y-ink);font-weight:700;margin:-2px 0 4px">NÍVEL · valor fixo · ${regraTxt(pkgRegra(p))}${desc>PKG_DESC_MAX?' · <span style="color:var(--red)">desconto '+desc+'%</span>':''}</div>`:''}<div style="font-size:12px;color:var(--text2);margin-bottom:8px;line-height:1.5">${(p.svcs||[]).map(gSNm).join(' + ')||'—'}</div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:12px;color:var(--text3);text-decoration:line-through">${Rf(orig)}</span><span style="font-family:var(--fm);font-size:19px;font-weight:700">${Rf(p.valor)}</span>${desc>0?`<span class="bd gr">-${desc}%</span>`:''}</div><div style="font-size:11px;color:var(--text3);margin-bottom:10px">${p.sessoes||1} sessão(ões) · 👥 ${u.clientes.length} cliente(s)</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn gd xs" onclick="verUsoPkg('${p.id}')">👥 Quem usa</button><button class="btn ol xs" onclick="abrirPkg('${p.id}')">✏ Editar</button><button class="btn ol xs" onclick="duplicarPkg('${p.id}')">⧉ Duplicar</button><button class="btn rd xs" onclick="delPkg('${p.id}')">✕</button></div></div>`;
-  }).join(''):'<div class="fin-empty" style="grid-column:1/-1">Nenhum pacote encontrado.</div>';
+    const u=pkgUso(p.id), ss=p.sessoes||1, niv=regraAtiva(pkgRegra(p));
+    window.__pkgMenus[p.id]=[['copy','Duplicar',`duplicarPkg('${p.id}')`],['trash','Excluir',`delPkg('${p.id}')`,'dz']];
+    return `<div class="card pkc hov"><div class="row" style="align-items:flex-start;gap:12px"><span class="av c${i%5+1}" style="width:44px;height:44px;border-radius:14px">${ic('gift')}</span><div style="flex:1;min-width:0"><b class="pkc-nm">${relEsc(p.nome)}</b>${niv?`<div class="row wrap" style="gap:6px;margin-top:6px"><span class="tag">Nível · ${relEsc(regraTxt(pkgRegra(p)))}</span>${desc>PKG_DESC_MAX?`<span class="pill s-bad"><i></i>Desconto ${desc}%</span>`:''}</div>`:''}</div>
+        <button class="ib sm ghost" onclick="nvMenu(this,(window.__pkgMenus['${p.id}']||[]).map(x=>'<button class=&quot;'+(x[3]||'')+'&quot; onclick=&quot;nvMenuFechar();'+x[2]+'&quot;>'+ic(x[0])+x[1]+'</button>').join(''))" aria-label="Mais ações">${ic('dots')}</button></div>
+      <p class="pkc-svcs">${(p.svcs||[]).map(id=>relEsc(gSNm(id))).join(' + ')||'—'}</p>
+      <div class="row" style="gap:10px;align-items:baseline;margin-top:auto">${orig>p.valor?`<s class="faint" style="font-size:13.5px">${Rf(orig)}</s>`:''}<span class="money" style="font-size:22px">${Rf(p.valor)}</span>${desc>0?`<span class="pill s-ok">−${desc}%</span>`:''}</div>
+      <div class="faint" style="font-size:13px;margin-top:4px">${ss} ${ss==1?'sessão':'sessões'} · ${u.clientes.length} ${u.clientes.length===1?'cliente usando':'clientes usando'}</div>
+      <div class="row" style="gap:8px;margin-top:14px"><button class="btn ol sm" style="flex:1" onclick="verUsoPkg('${p.id}')">${ic('users')}Quem usa</button><button class="btn ol sm" style="flex:1" onclick="abrirPkg('${p.id}')">${ic('edit')}Editar</button></div></div>`;
+  }).join(''):'<div style="grid-column:1/-1">'+nvEmpty('search','Nenhum pacote encontrado','Tente outro nome ou serviço.')+'</div>';
 }
 async function salvarPkg(){
   const nm=document.getElementById('pkg-nm').value.trim();
