@@ -956,6 +956,42 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 #ct select,.md select{appearance:none;-webkit-appearance:none;background-color:var(--surface-2);border:1.5px solid transparent;border-radius:var(--r);min-height:42px;padding:8px 38px 8px 14px;color:var(--ink);font-weight:500;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6B73' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;outline:none}
 #ct input[type=date],#ct input[type=time],#ct input[type=number]:not(.fgr input){background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--r);min-height:42px;padding:8px 12px;color:var(--ink);outline:none}
 #ct select:focus,.md select:focus,#ct input[type=date]:focus{border-color:var(--y-press);box-shadow:0 0 0 4px var(--y-soft)}
+
+/* ---- entrada (login) — sem rolar ---- */
+#ls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;justify-content:stretch;background:var(--surface);overflow:auto}
+.lg-art{position:relative;overflow:hidden;background:var(--y);color:var(--on-y);padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:100%}
+.lg-top{display:flex;align-items:center;gap:12px}.lg-top b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.lg-th{background:rgba(255,255,255,.55);border-color:transparent;color:var(--on-y)}
+.lg-art svg.ill{flex:1 1 auto;min-height:0;width:100%;max-width:460px;max-height:calc(100dvh - 340px);align-self:center}
+.lg-art .fl{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.lg-copy h2{font-size:clamp(26px,2.8vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.08;max-width:480px}
+.lg-copy p{font-size:15.5px;max-width:420px;margin-top:10px;opacity:.85}
+.lg-form{display:flex;align-items:center;justify-content:center;padding:32px 24px;background:var(--surface)}
+.lg-box{width:100%;max-width:380px;animation:rise .5s var(--ease)}
+.lg-box h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.lg-box .muted{color:var(--ink-2);margin:4px 0 22px}
+.lg-in{display:flex;align-items:center;gap:10px;height:50px;padding:0 6px 0 14px;border-radius:var(--r);background:var(--surface-2);border:1.5px solid transparent;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.lg-in:focus-within{border-color:var(--y-press);background:var(--surface);box-shadow:0 0 0 4px var(--y-soft)}
+.lg-in>span[data-ic]{color:var(--ink-3);display:grid}
+.lg-in input{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;height:100%;padding:0!important;font-size:16px;outline:none}
+.lg-in .pw-eye{position:static;transform:none;width:38px;height:38px;border-radius:999px;display:grid;place-items:center;opacity:1;color:var(--ink-3);padding:0}
+.lg-in .pw-eye.on{color:var(--ink)}
+.lgl{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none}.lgl:hover{color:var(--ink)}
+.lg-go{margin-top:20px;height:52px;font-size:16px}
+.lg-new{text-align:center;margin:18px 0 0;font-size:14px;color:var(--ink-2)}
+.lg-new a{font-weight:700;color:var(--ink);text-decoration:none}
+.lg-sessao-em{font-weight:700;font-size:16px;word-break:break-all;padding:14px;border-radius:var(--r);background:var(--surface-2)}
+@media(max-width:899px){
+  #ls{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:var(--y)}
+  .lg-art{min-height:0;padding:calc(14px + env(safe-area-inset-top)) 20px 40px;gap:10px}
+  .lg-art svg.ill,.lg-copy p{display:none}
+  .lg-copy h2{font-size:19px;max-width:320px}
+  .lg-form{align-items:flex-start;padding:22px 20px 20px;border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:2}
+  .lg-box{max-width:420px;margin:0 auto}
+  .lg-box h1{font-size:26px}.lg-box .muted{margin:2px 0 16px;font-size:14px}
+  .lg-go{margin-top:16px}
+}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -963,31 +999,41 @@ input::placeholder,textarea::placeholder{color:var(--ink-3)}
 
 <!-- LOGIN -->
 <div id="ls">
-  <div class="lc">
-    <div style="text-align:center;margin-bottom:26px">
-      <div style="font-family:var(--f2);font-size:34px;color:var(--y-ink);letter-spacing:2px">NS AGENDA</div>
-      <div style="font-size:10px;color:var(--text3);letter-spacing:3px;margin-top:2px">INTELIGENTE · GESTÃO DE SALÃO</div>
-    </div>
-    <div id="l-sessao" style="display:none;text-align:center">
-      <div style="font-size:12px;color:var(--text3);margin-bottom:6px">Você está conectada como</div>
-      <div id="l-sessao-em" style="font-weight:700;font-size:15px;word-break:break-all;margin-bottom:18px"></div>
-      <button class="btn gd" style="width:100%;justify-content:center;padding:11px" onclick="sessaoEntrar()">Entrar</button>
-      <div style="margin-top:14px;font-size:12px"><a href="#" onclick="sessaoOutraConta();return false" style="color:var(--text3)">Entrar com outra conta</a></div>
+  <section class="lg-art">
+    <div class="lg-top"><span id="lg-mark"></span><b>NS Agenda</b><span style="flex:1"></span><button class="th-btn lg-th" onclick="toggleTheme();document.getElementById('lg-th').innerHTML=ic(theme==='light'?'sun':'moon')" id="lg-th" aria-label="Trocar tema claro ou escuro"></button></div>
+    <svg class="ill" viewBox="0 0 520 380" role="img" aria-label="Agenda do dia com horários confirmados">
+      <circle cx="470" cy="320" r="70" fill="rgba(255,255,255,.35)"/><circle cx="46" cy="70" r="26" fill="rgba(255,255,255,.4)"/>
+      <rect x="84" y="74" width="330" height="270" rx="30" fill="#E6C200"/><rect x="70" y="60" width="330" height="270" rx="30" fill="#fff"/>
+      <text x="100" y="106" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="20" font-weight="800" fill="#1A1A1A">Agenda de hoje</text>
+      <rect x="96" y="130" width="278" height="38" rx="14" fill="#E8F6EC"/><circle cx="116" cy="149" r="5" fill="#11703A"/><text x="130" y="154" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">09:00</text><rect x="186" y="145" width="150" height="9" rx="4.5" fill="rgba(26,26,26,.14)"/>
+      <rect x="96" y="178" width="278" height="38" rx="14" fill="#E3EDFD"/><circle cx="116" cy="197" r="5" fill="#1F5FD0"/><text x="130" y="202" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">10:30</text><rect x="186" y="193" width="110" height="9" rx="4.5" fill="rgba(26,26,26,.14)"/>
+      <rect x="96" y="226" width="278" height="38" rx="14" fill="#EFE7FD"/><circle cx="116" cy="245" r="5" fill="#6D28D9"/><text x="130" y="250" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">13:00</text><rect x="186" y="241" width="170" height="9" rx="4.5" fill="rgba(26,26,26,.14)"/>
+      <rect x="96" y="274" width="278" height="38" rx="14" fill="#F1F1EC"/><circle cx="116" cy="293" r="5" fill="#475569"/><text x="130" y="298" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">15:00</text><rect x="186" y="289" width="90" height="9" rx="4.5" fill="rgba(26,26,26,.14)"/>
+      <g transform="translate(344 22)"><g class="fl"><rect x="6" y="8" width="160" height="66" rx="22" fill="rgba(26,26,26,.18)"/><rect width="160" height="66" rx="22" fill="#1A1A1A"/><circle cx="33" cy="33" r="15" fill="#FFD700"/><path d="m26 33 5 5 9-10" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="58" y="31" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="14" font-weight="800" fill="#fff">Confirmado</text><text x="58" y="49" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="12" fill="#B4B4BC">pelo WhatsApp</text></g></g>
+    </svg>
+    <div class="lg-copy"><h2>Agenda, comandas e caixa do salão no mesmo lugar</h2><p>Confirmação automática pelo WhatsApp, recebimento em poucos toques e relatórios fáceis de ler.</p></div>
+  </section>
+  <section class="lg-form"><div class="lg-box">
+    <div id="l-sessao" style="display:none">
+      <h1>Bem-vinda de volta</h1>
+      <p class="muted">Você está conectada como</p>
+      <div id="l-sessao-em" class="lg-sessao-em"></div>
+      <button class="btn gd lg-go" style="width:100%" onclick="sessaoEntrar()">Entrar</button>
+      <p class="lg-new"><a href="#" onclick="sessaoOutraConta();return false">Entrar com outra conta</a></p>
     </div>
     <div id="l-form">
-    <div class="fg" style="gap:12px">
-      <div class="fgr"><label>E-mail</label><input type="email" id="l-em" autocomplete="username" placeholder="seu@email.com" oninput="loginDesbloqueioSeTrocou()" onkeydown="if(event.key==='Enter')loginEnviar()"></div>
-      <div class="fgr"><label>Senha</label><div class="pw-w"><input type="password" id="l-pw" autocomplete="current-password" placeholder="Sua senha" onkeydown="if(event.key==='Enter')loginEnviar()"><button type="button" class="pw-eye" onclick="verSenha('l-pw',this)" aria-label="Mostrar senha" title="Mostrar senha">👁</button></div></div>
+      <h1 id="l-tit">Entrar</h1>
+      <p class="muted" id="l-sub">Use o e-mail do salão ou da profissional.</p>
+      <div class="fg" style="gap:14px">
+        <div class="fgr"><label for="l-em">E-mail</label><div class="lg-in"><span data-ic="mail"></span><input type="email" id="l-em" autocomplete="username" placeholder="seu@email.com" oninput="loginDesbloqueioSeTrocou()" onkeydown="if(event.key==='Enter')loginEnviar()"></div></div>
+        <div class="fgr"><div style="display:flex;justify-content:space-between;align-items:center"><label for="l-pw">Senha</label><a href="#" id="l-esq" class="lgl" onclick="loginEsqueci();return false">Esqueci a senha</a></div>
+          <div class="lg-in pw-w"><span data-ic="lock"></span><input type="password" id="l-pw" autocomplete="current-password" placeholder="Sua senha" onkeydown="if(event.key==='Enter')loginEnviar()"><button type="button" class="pw-eye" onclick="verSenha('l-pw',this)" aria-label="Mostrar senha" title="Mostrar senha" data-ic="eye"></button></div></div>
+      </div>
+      <div id="l-msg" role="alert" style="display:none;margin-top:12px;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:14px;background:var(--bad-bg);color:var(--bad)"></div>
+      <button class="btn gd lg-go" id="l-btn" style="width:100%" onclick="loginEnviar()">Entrar</button>
+      <p class="lg-new"><span id="l-modo-p">Salão novo por aqui?</span> <a href="#" id="l-modo" onclick="loginModo();return false">Criar conta do meu salão</a></p>
     </div>
-    <div id="l-msg" role="alert" style="display:none;margin-top:12px;font-size:12px;line-height:1.45;padding:9px 11px;border-radius:8px;background:rgba(224,80,80,.12);color:#e05050"></div>
-    <div style="height:1px;background:var(--bc);margin:18px 0"></div>
-    <button class="btn gd" id="l-btn" style="width:100%;justify-content:center;padding:11px" onclick="loginEnviar()">Entrar</button>
-    <div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-top:14px">
-      <a href="#" id="l-esq" onclick="loginEsqueci();return false" style="color:var(--text3)">Esqueci a senha</a>
-      <a href="#" id="l-modo" onclick="loginModo();return false" style="color:var(--y-ink);font-weight:700">Criar conta do meu salão</a>
-    </div>
-    </div>
-  </div>
+  </div></section>
 </div>
 
 <div id="inat-av" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9995;background:var(--card);border:var(--brd);border-radius:12px;padding:12px 14px;box-shadow:var(--sh);max-width:92vw;font-size:13px;text-align:center">
@@ -2109,7 +2155,7 @@ const ICO = {
   hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 4 16.5L3 12.8a1.5 1.5 0 0 1 2.7-1.2L8 15"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||''}</svg>`;
-const NS_LOGO=(s=40)=>`<svg class="lg-mark" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#FFD700"/><text x="20" y="25.5" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="15" fill="#1A1A1A" letter-spacing="-.5">NS</text><circle cx="31" cy="10" r="3" fill="#1A1A1A"/></svg>`;
+const NS_LOGO=(s=40,bg='#FFD700')=>`<svg class="lg-mark" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="${bg}"/><text x="20" y="25.5" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="15" fill="#1A1A1A" letter-spacing="-.5">NS</text><circle cx="31" cy="10" r="3" fill="#1A1A1A"/></svg>`;
 function icPreencher(raiz){ (raiz||document).querySelectorAll('[data-ic]').forEach(e=>{ if(!e.dataset.icOk){ e.innerHTML=ic(e.dataset.ic)+(e.dataset.icT?e.dataset.icT:''); e.dataset.icOk=1; } }); }
 
 // ============================================================
@@ -2360,7 +2406,7 @@ function toggleTheme(){
 }
 // novo visual: ícones e logo da casca
 icPreencher(); thIcone();
-try{ document.getElementById('sb-mark').innerHTML=NS_LOGO(40); document.getElementById('tb-mark').innerHTML=NS_LOGO(34); const b=document.getElementById('tb-act'); if(b&&!b.querySelector('svg')) b.innerHTML=ic('plus')+b.textContent; }catch(e){}
+try{ document.getElementById('lg-mark').innerHTML=NS_LOGO(40,'#FFFFFF'); document.getElementById('lg-th').innerHTML=ic('sun'); document.getElementById('sb-mark').innerHTML=NS_LOGO(40); document.getElementById('tb-mark').innerHTML=NS_LOGO(34); const b=document.getElementById('tb-act'); if(b&&!b.querySelector('svg')) b.innerHTML=ic('plus')+b.textContent; }catch(e){}
 
 // ============================================================
 // SUPABASE — CARREGAR DADOS
@@ -2478,8 +2524,11 @@ async function reloadSection(sec){
 let SALOES=[]; let LOGIN_CRIAR=false;
 function loginModo(){
   LOGIN_CRIAR=!LOGIN_CRIAR;
-  document.getElementById('l-btn').textContent=LOGIN_CRIAR?'CRIAR CONTA':'ENTRAR';
-  document.getElementById('l-modo').textContent=LOGIN_CRIAR?'Já tenho conta':'Criar conta do meu salão';
+  document.getElementById('l-btn').textContent=LOGIN_CRIAR?'Criar conta':'Entrar';
+  document.getElementById('l-modo').textContent=LOGIN_CRIAR?'Entrar':'Criar conta do meu salão';
+  document.getElementById('l-modo-p').textContent=LOGIN_CRIAR?'Já tem conta?':'Salão novo por aqui?';
+  document.getElementById('l-tit').textContent=LOGIN_CRIAR?'Criar conta do salão':'Entrar';
+  document.getElementById('l-sub').textContent=LOGIN_CRIAR?'Use seu e-mail e crie uma senha. Leva menos de 1 minuto.':'Use o e-mail do salão ou da profissional.';
   document.getElementById('l-esq').style.display=LOGIN_CRIAR?'none':'';
   document.getElementById('l-pw').placeholder=LOGIN_CRIAR?'Crie uma senha (mín. 8)':'Sua senha';
 }
