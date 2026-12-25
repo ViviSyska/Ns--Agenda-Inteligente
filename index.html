@@ -1823,7 +1823,7 @@ table.t td{vertical-align:middle}
         <div class="fgr"><label>Nome *</label><input id="svc-nm" placeholder="Ex: Corte feminino"></div>
         <div class="fgr"><label>Categoria *</label>
           <select id="svc-ct">
-            <option value="GERAL">🏷 Geral</option>
+            <option value="GERAL">Geral</option>
           </select>
         </div>
         <div class="fgr" id="svc-tm-box"><label id="svc-tm-lbl">Classificação</label><select id="svc-tm"></select></div>
@@ -1897,8 +1897,8 @@ table.t td{vertical-align:middle}
           <div class="fg fg2" style="margin:0">
             <div class="fgr"><label>Repetir</label><select id="dp-rep" onchange="dpRepInfo()">
               <option value="">Não repetir (só esta)</option>
-              <option value="rec">🔁 Recorrente — mesmo valor todo mês</option>
-              <option value="parc">🧾 Parcelada — dividir em parcelas mensais</option>
+              <option value="rec">Recorrente: mesmo valor todo mês</option>
+              <option value="parc">Parcelada: dividir em parcelas mensais</option>
             </select></div>
             <div class="fgr" id="dp-n-box" style="display:none"><label id="dp-n-lbl">Quantos meses</label><input type="number" id="dp-n" min="2" max="60" value="12" oninput="dpRepInfo()"></div>
           </div>
@@ -2003,7 +2003,7 @@ table.t td{vertical-align:middle}
           <div style="font-size:10px;color:var(--text3);letter-spacing:.7px;font-weight:600">SALDO DISPONÍVEL</div>
           <div style="font-family:var(--fm);font-size:24px;font-weight:700;margin-top:2px" id="cred-saldo">R$ 0,00</div>
         </div>
-        <div style="font-size:28px">💳</div>
+        <span class="av" style="background:var(--y-soft);color:var(--y-ink)" data-ic="card"></span>
       </div>
       <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.7px;margin-bottom:6px">ADICIONAR / DESCONTAR CRÉDITO</div>
       <div class="fg fg2" style="margin-bottom:8px">
@@ -2061,7 +2061,7 @@ table.t td{vertical-align:middle}
         <div id="estc-tot" style="font-size:13px;color:var(--text2)"></div>
       </div>
     </div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-estc')">Cancelar</button><button class="btn gr" onclick="estConfirmarCompra()">✓ Confirmar compra</button></div>
+    <div class="mf"><button class="btn gh" onclick="closeModal('m-estc')">Cancelar</button><button class="btn gr" onclick="estConfirmarCompra()"><span data-ic="check"></span>Confirmar compra</button></div>
   </div>
 </div>
 <div class="ov" id="m-block">
@@ -2085,14 +2085,14 @@ table.t td{vertical-align:middle}
         <div class="fgr"><label>Motivo</label><input id="bl-mo" placeholder="Ex: Almoço, consulta..."></div>
       </div>
     </div>
-    <div class="mf"><button class="btn gr" id="bl-del" style="display:none;margin-right:auto" onclick="excluirBlk()">🔓 Desbloquear</button><button class="btn gh" onclick="closeModal('m-block')">Cancelar</button><button class="btn rd" id="bl-ok" onclick="salvarBlk()">Bloquear</button></div>
+    <div class="mf"><button class="btn gr" id="bl-del" style="display:none;margin-right:auto" onclick="excluirBlk()"><span data-ic="lock"></span>Desbloquear</button><button class="btn gh" onclick="closeModal('m-block')">Cancelar</button><button class="btn rd" id="bl-ok" onclick="salvarBlk()">Bloquear</button></div>
   </div>
 </div>
 
 <!-- DETALHE CLIENTE -->
 <div class="ov" id="m-cpk" style="z-index:950">
   <div class="md w">
-    <div class="mh"><div class="mt" id="cpk-t">📦 Pacote da cliente</div><button class="xb" onclick="closeModal('m-cpk')">×</button></div>
+    <div class="mh"><div class="mt" id="cpk-t">Pacote da cliente</div><button class="xb" onclick="closeModal('m-cpk')">×</button></div>
     <div class="mb">
       <div class="fgr"><label>Pacote / nível</label><select id="cpk-pk" onchange="CPK.sel=new Set();renderCpk()"></select></div>
       <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin:12px 0 6px">ÁREAS DESTA CLIENTE</div>
@@ -2105,7 +2105,7 @@ table.t td{vertical-align:middle}
 </div>
 <div class="ov" id="m-termo1" style="z-index:950">
   <div class="md w">
-    <div class="mh"><div class="mt">📝 Ficha e termo — parte 1 (profissional)</div><button class="xb" onclick="closeModal('m-termo1')">×</button></div>
+    <div class="mh"><div class="mt">Ficha e termo: parte 1 (profissional)</div><button class="xb" onclick="closeModal('m-termo1')">×</button></div>
     <div class="mb">
       <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Cliente: <b id="t1-cli"></b>. Depois de salvar, o link vai para ela no WhatsApp para preencher a ficha de saúde (parte 2), ler o termo (parte 3) e assinar.</div>
       <div class="fgr"><label>Agendamento</label><select id="t1-ag" onchange="termo1TrocarAg()"></select></div>
@@ -2127,14 +2127,14 @@ table.t td{vertical-align:middle}
 </div>
 <div class="ov" id="m-termo-ass" style="z-index:950">
   <div class="md w">
-    <div class="mh"><div class="mt">✍️ Conferir e assinar</div><button class="xb" onclick="closeModal('m-termo-ass')">×</button></div>
+    <div class="mh"><div class="mt"><span data-ic="sign"></span>Conferir e assinar</div><button class="xb" onclick="closeModal('m-termo-ass')">×</button></div>
     <div class="mb" id="ta-body"></div>
-    <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-ass')">Depois</button><button class="btn ol" onclick="closeModal('m-termo-ass');abrirTermoDevolver(TA.id)">↩ Devolver p/ corrigir</button><button class="btn gd" onclick="salvarTermoAssinar()">Assinar e baixar PDF</button></div>
+    <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-ass')">Depois</button><button class="btn ol" onclick="closeModal('m-termo-ass');abrirTermoDevolver(TA.id)"><span data-ic="repeat"></span>Devolver para corrigir</button><button class="btn gd" onclick="salvarTermoAssinar()">Assinar e baixar PDF</button></div>
   </div>
 </div>
 <div class="ov" id="m-termo-dev" style="z-index:950">
   <div class="md">
-    <div class="mh"><div class="mt">↩ Devolver ficha para corrigir</div><button class="xb" onclick="closeModal('m-termo-dev')">×</button></div>
+    <div class="mh"><div class="mt"><span data-ic="repeat"></span>Devolver ficha para corrigir</div><button class="xb" onclick="closeModal('m-termo-dev')">×</button></div>
     <div class="mb">
       <div style="font-size:12px;color:var(--text2);margin-bottom:10px">A cliente recebe o link de novo com <b>tudo o que ela já respondeu preenchido</b>, corrige o que precisar e <b>assina de novo</b>. A assinatura anterior (dela e a sua, se já tinha) deixa de valer.</div>
       <div class="fgr"><label>O QUE PRECISA CORRIGIR (vai na mensagem)</label><textarea id="td-motivo" rows="3" placeholder="Ex.: o nome e o CPF devem ser os da sua filha; responsável preenche os dados dela"></textarea></div>
@@ -2145,10 +2145,10 @@ table.t td{vertical-align:middle}
 </div>
 <div class="ov" id="m-termo-ses" style="z-index:950">
   <div class="md w">
-    <div class="mh"><div class="mt" id="ts-t">🗓 Controle de sessões</div><button class="xb" onclick="closeModal('m-termo-ses')">×</button></div>
+    <div class="mh"><div class="mt" id="ts-t">Controle de sessões</div><button class="xb" onclick="closeModal('m-termo-ses')">×</button></div>
     <div class="mb">
       <div style="font-size:12px;color:var(--text2);margin-bottom:10px">O termo assinado <b>não muda</b>. As sessões ficam num documento separado (“Controle de sessões”), ligado ao termo pelo código dele.</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ol xs" onclick="termoSesPuxar()">↧ Puxar da agenda</button><button class="btn gh xs" onclick="termoSesAdd()">＋ Sessão</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ol xs" onclick="termoSesPuxar()"><span data-ic="download"></span>Puxar da agenda</button><button class="btn gh xs" onclick="termoSesAdd()">＋ Sessão</button></div>
       <div id="ts-rows"></div>
     </div>
     <div class="mf"><button class="btn gh" onclick="closeModal('m-termo-ses')">Cancelar</button><button class="btn ol" onclick="salvarTermoSes(true)">Salvar e baixar PDF</button><button class="btn gd" onclick="salvarTermoSes(false)">Salvar</button></div>
@@ -2188,15 +2188,15 @@ table.t td{vertical-align:middle}
 </div>
 <div class="ov" id="m-conta">
   <div class="md">
-    <div class="mh"><div class="mt">Minha conta</div><button class="mx" onclick="closeModal('m-conta')">✕</button></div>
+    <div class="mh"><div class="mt">Minha conta</div><button class="mx" onclick="closeModal('m-conta')" aria-label="Fechar" data-ic="x"></button></div>
     <div class="mb">
       <div style="font-size:12px;color:var(--text3)">Entrou como</div>
       <div id="ct-email" style="font-weight:700;margin-bottom:4px"></div>
       <div id="ct-salao" style="font-size:12px;color:var(--text3);margin-bottom:14px"></div>
       <div id="ct-troca" style="margin-bottom:14px"></div>
       <div id="ct-seg" style="margin-bottom:14px;display:none"></div>
-      <div class="fgr"><label>Nova senha</label><div class="pw-w"><input type="password" id="ct-pw" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><button type="button" class="pw-eye" onclick="verSenha('ct-pw',this)" aria-label="Mostrar senha" title="Mostrar senha">👁</button></div></div>
-      <div class="fgr" style="margin-top:8px"><label>Repita a nova senha</label><div class="pw-w"><input type="password" id="ct-pw2" autocomplete="new-password"><button type="button" class="pw-eye" onclick="verSenha('ct-pw2',this)" aria-label="Mostrar senha" title="Mostrar senha">👁</button></div></div>
+      <div class="fgr"><label>Nova senha</label><div class="pw-w"><input type="password" id="ct-pw" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><button type="button" class="pw-eye" onclick="verSenha('ct-pw',this)" aria-label="Mostrar senha" title="Mostrar senha" data-ic="eye"></button></div></div>
+      <div class="fgr" style="margin-top:8px"><label>Repita a nova senha</label><div class="pw-w"><input type="password" id="ct-pw2" autocomplete="new-password"><button type="button" class="pw-eye" onclick="verSenha('ct-pw2',this)" aria-label="Mostrar senha" title="Mostrar senha" data-ic="eye"></button></div></div>
     </div>
     <div class="mf"><button class="btn rd" onclick="closeModal('m-conta');openModal('m-logout')">Sair</button><button class="btn gd" onclick="trocarSenha()">Salvar senha</button></div>
   </div>
@@ -2204,7 +2204,7 @@ table.t td{vertical-align:middle}
 
 <div class="ov" id="m-novamsg">
   <div class="md">
-    <div class="mh"><div class="mt">Nova conversa</div><button class="mx" onclick="closeModal('m-novamsg')">✕</button></div>
+    <div class="mh"><div class="mt">Nova conversa</div><button class="mx" onclick="closeModal('m-novamsg')" aria-label="Fechar" data-ic="x"></button></div>
     <div class="mb">
       <div class="fgr"><label>Buscar cliente</label><input id="nm-q" placeholder="Nome ou telefone" oninput="msgNovaLista()"></div>
       <div id="nm-lista" style="margin-top:10px;max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
@@ -2214,7 +2214,7 @@ table.t td{vertical-align:middle}
 
 <div class="ov" id="m-serie">
   <div class="md">
-    <div class="mh"><div class="mt">🔁 Repetir agendamento</div><button class="mx" onclick="closeModal('m-serie')">✕</button></div>
+    <div class="mh"><div class="mt">Repetir agendamento</div><button class="mx" onclick="closeModal('m-serie')" aria-label="Fechar" data-ic="x"></button></div>
     <div class="mb">
       <div id="sr-info" style="font-size:13px;margin-bottom:12px"></div>
       <div class="fg fg2">
@@ -2231,7 +2231,7 @@ table.t td{vertical-align:middle}
 
 <div class="ov" id="m-auto">
   <div class="md" style="max-width:560px">
-    <div class="mh"><div class="mt" id="au-t">Nova automação</div><button class="mx" onclick="closeModal('m-auto')">✕</button></div>
+    <div class="mh"><div class="mt" id="au-t">Nova automação</div><button class="mx" onclick="closeModal('m-auto')" aria-label="Fechar" data-ic="x"></button></div>
     <div class="mb">
       <div class="fgr"><label>Nome</label><input id="au-nome" placeholder="Ex.: Laser: chamar quem não voltou"></div>
       <div style="font-size:11px;color:var(--y-ink);letter-spacing:.7px;font-weight:700;margin:16px 0 8px">1 · QUANDO</div>
@@ -2259,7 +2259,7 @@ table.t td{vertical-align:middle}
 
 <div class="ov" id="m-codigo">
   <div class="md" style="max-width:420px">
-    <div class="mh"><div class="mt">🔐 Código de segurança</div></div>
+    <div class="mh"><div class="mt">Código de segurança</div></div>
     <div class="mb">
       <div id="cd-msg" style="font-size:13px;line-height:1.5;margin-bottom:12px"></div>
       <div class="fgr"><label>Código de 6 dígitos</label><input id="cd-in" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" style="font-size:24px;letter-spacing:8px;text-align:center" onkeydown="if(event.key==='Enter')codigoConfirmar()"></div>
@@ -2274,7 +2274,7 @@ table.t td{vertical-align:middle}
 
 <div class="ov" id="m-pkguso">
   <div class="md" style="max-width:560px">
-    <div class="mh"><div class="mt" id="pu-t">Quem usa</div><button class="mx" onclick="closeModal('m-pkguso')">✕</button></div>
+    <div class="mh"><div class="mt" id="pu-t">Quem usa</div><button class="mx" onclick="closeModal('m-pkguso')" aria-label="Fechar" data-ic="x"></button></div>
     <div class="mb" id="pu-body"></div>
   </div>
 </div>
@@ -2296,7 +2296,7 @@ table.t td{vertical-align:middle}
 <div class="ov" id="m-conf" style="z-index:980">
   <div class="md conf-md">
     <div class="mb" style="text-align:center;padding:28px 20px">
-      <div class="conf-ic" id="conf-ic">⚠️</div>
+      <div class="conf-ic" id="conf-ic" data-ic="alert"></div>
       <div class="conf-t" id="conf-t">Confirmar</div>
       <div class="conf-s" id="conf-s">Esta ação não pode ser desfeita.</div>
     </div>
@@ -2310,16 +2310,16 @@ table.t td{vertical-align:middle}
 <!-- REPLICAR DIA -->
 <div class="ov" id="m-replicar">
   <div class="md w">
-    <div class="mh"><div class="mt">📋 Replicar dia</div><button class="xb" onclick="closeModal('m-replicar')">×</button></div>
+    <div class="mh"><div class="mt">Replicar dia</div><button class="xb" onclick="closeModal('m-replicar')">×</button></div>
     <div class="mb">
       <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Copia os agendamentos de um dia para outro mantendo pacotes e serviços.</div>
       <div class="fg fg2" style="margin-bottom:14px">
         <div class="fgr">
-          <label>📅 ORIGEM (copiar de)</label>
+          <label>Origem (copiar de)</label>
           <input type="date" id="rep-origem" style="background:var(--inp);border:var(--brd);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none;width:100%" onchange="carregarAgReplicar()">
         </div>
         <div class="fgr">
-          <label>📅 DESTINO (copiar para)</label>
+          <label>Destino (copiar para)</label>
           <input type="date" id="rep-destino" style="background:var(--inp);border:var(--brd);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none;width:100%">
         </div>
       </div>
@@ -2337,7 +2337,7 @@ table.t td{vertical-align:middle}
     </div>
     <div class="mf">
       <button class="btn gh" onclick="closeModal('m-replicar')">Cancelar</button>
-      <button class="btn gd" onclick="confirmarReplicar()">📋 Replicar selecionados</button>
+      <button class="btn gd" onclick="confirmarReplicar()"><span data-ic="copy"></span>Replicar selecionados</button>
     </div>
   </div>
 </div>
@@ -2345,7 +2345,7 @@ table.t td{vertical-align:middle}
 <!-- WHATSAPP DO DIA -->
 <div class="ov" id="m-wa">
   <div class="md w">
-    <div class="mh"><div class="mt">📱 WHatsApp do dia</div><button class="xb" onclick="closeModal('m-wa')">×</button></div>
+    <div class="mh"><div class="mt">WhatsApp do dia</div><button class="xb" onclick="closeModal('m-wa')">×</button></div>
     <div class="mb">
       <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:4px">DATA</div>
       <div style="font-family:var(--fm);font-size:14px;color:var(--y-ink);margin-bottom:14px" id="wa-data-lbl">—</div>
@@ -2358,10 +2358,10 @@ table.t td{vertical-align:middle}
     </div>
     <div class="mf" style="flex-wrap:wrap;gap:8px">
       <button class="btn gh" onclick="closeModal('m-wa')">Fechar</button>
-      <button class="btn gh sm" onclick="waSelecionarTodos(true)">☑ Todos</button>
-      <button class="btn gh sm" onclick="waSelecionarTodos(false)">☐ Nenhum</button>
-      <button class="btn sm" style="background:#25d366;color:#fff;border:none;flex:1;min-width:160px" onclick="abrirSelecionadosWA()">📤 Enviar Lembretes (Todos Selecionados)</button>
-      <button class="btn gh sm" onclick="waRelatorio()">📊 Relatório</button>
+      <button class="btn gh sm" onclick="waSelecionarTodos(true)">Todos</button>
+      <button class="btn gh sm" onclick="waSelecionarTodos(false)">Nenhum</button>
+      <button class="btn sm" style="background:#25d366;color:#fff;border:none;flex:1;min-width:160px" onclick="abrirSelecionadosWA()"><span data-ic="send"></span>Enviar lembretes para as selecionadas</button>
+      <button class="btn gh sm" onclick="waRelatorio()"><span data-ic="chart"></span>Relatório</button>
     </div>
   </div>
 </div>
@@ -7816,7 +7816,7 @@ function aplicarPacoteDaCliente(cid){
   S.agPkgs=l.map(x=>x.pacote_id); S.agSvcs=[];
   l.forEach(x=>(x.svcs||[]).forEach(sid=>{ if(!S.agSvcs.includes(sid)) S.agSvcs.push(sid); }));
   renderAgSvcChips(); renderAgPkgChips(); try{ filtrarAcPkg(); }catch(_){} calcSeq();
-  toast('📦 Pacote da cliente aplicado: '+l.map(cpkTxt).join(' · '));
+  toast('Pacote da cliente aplicado: '+l.map(cpkTxt).join(' · '));
 }
 // ── janela para definir/editar o pacote da cliente (pela ficha da cliente) ──
 let CPK={cid:null,idx:-1,sel:new Set()};
