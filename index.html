@@ -1419,6 +1419,13 @@ table.t td{vertical-align:middle}
 .tos{cursor:pointer;transition:opacity .2s,transform .2s}.tos.out{opacity:0;transform:translateY(8px) scale(.97)}
 /* extensões do navegador (ex.: Temp Mail, gerenciadores de senha) colocam um ícone de fundo no campo: mostra só um, à direita */
 input:not([type=checkbox]):not([type=radio]):not([type=range]){background-repeat:no-repeat!important;background-position:right 12px center!important}
+.pgx{flex-wrap:nowrap}
+.pg-v{display:flex;align-items:center;gap:4px;background:var(--surface);border-radius:12px;padding:0 10px;height:44px;flex:none;width:122px;border:1.5px solid transparent}
+.pg-v:focus-within{border-color:var(--y)}
+.pg-v span{font-size:13px;color:var(--ink-3);font-weight:600;white-space:nowrap;flex:none}
+.pg-v input{border:0!important;background:transparent!important;width:100%;min-width:0;padding:0!important;height:auto!important;font:inherit;font-weight:800;font-size:16px;color:var(--ink);text-align:right;outline:none;box-shadow:none!important}
+.pg-parc{margin-top:4px;height:32px;border-radius:10px;border:0;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:0 6px;max-width:100%}
+@media(max-width:360px){.pg-v{width:104px}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -1994,11 +2001,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]){background-repeat
           <button class="pg-b" onclick="selPg(this,'saldo')" id="pg-saldo-btn" style="display:none"><span data-ic="wallet"></span>Saldo</button>
         </div>
         <div id="fat-saldo-info" style="display:none;font-size:13px;color:var(--ok);margin-top:8px"></div>
-        <div class="fg fg2 nsec" style="align-items:end">
+        <p class="faint" id="pg-dica" style="font-size:13px;margin-top:10px">Toque na forma de pagamento. Para dividir, toque em outra forma e digite quanto foi pago em cada uma.</p>
+        <div class="fg fg2 nsec" style="align-items:end;display:none">
           <div class="fgr"><label for="pg-vl">Valor recebido (R$)</label><input type="number" id="pg-vl" placeholder="Valor que falta" step="0.01" inputmode="decimal" oninput="pgParcInfo();nvFatParcial()"></div>
           <div class="fgr" id="pg-parc-box" style="display:none"><label for="pg-parc">Parcelas</label><select id="pg-parc" onchange="pgParcInfo()"></select><div id="pg-parc-inf" style="font-size:12px;color:var(--ink-3);margin-top:3px"></div></div>
         </div>
-        <button class="btn ol nsec" id="fat-dividir" onclick="nvFatDividir()"><span data-ic="plus"></span>Dividir pagamento (outra forma)</button>
+        <button class="btn ol nsec" id="fat-dividir" style="display:none" onclick="nvFatDividir()"><span data-ic="plus"></span>Dividir pagamento (outra forma)</button>
         <div id="pg-list" class="nsec" style="display:grid;gap:8px"></div>
         <div id="fat-restante-info" style="display:none;font-size:13px;margin-top:8px;font-weight:700"></div>
         <div style="margin-top:6px;font-size:12.5px;color:var(--ink-3)" id="fat-tax"></div>
@@ -4878,22 +4886,27 @@ function abrirFat(agId){
 
 // ---- Receber no novo visual: forma escolhida + valor; "Dividir pagamento" lança a 1ª e abre a 2ª forma ----
 function nvFatBotoes(){ const n=(S.pgtos||[]).length, b=document.getElementById('fat-dividir'); if(b) b.innerHTML=ic('plus')+(n?'Adicionar outra forma':'Dividir pagamento (outra forma)'); }
-function nvFatPendente(){ const v=parseFloat(document.getElementById('pg-vl')?.value)||0; return S.selPgTipo&&v>0; }
+function nvFatPendente(){ return false; }
 function nvFatDividir(){
   if(!S.selPgTipo){ toast('Escolha a forma de pagamento da primeira parte','w'); return; }
   const v=parseFloat(document.getElementById('pg-vl')?.value)||0, tot=S._fatTotal||0, ja=(S.pgtos||[]).reduce((t,p)=>t+p.valor,0);
   if(v<=0){ toast('Digite quanto foi pago nessa forma','w'); return; }
-  if(v>=tot-ja-0.009){ toast('Para dividir, digite só a parte paga nessa forma (menos que o total)','w'); return; }
-  addPg(); toast('Agora escolha a segunda forma de pagamento');
+  const falta=tot-ja;
+  if(v>falta+0.009){ toast(`O valor passa do que falta (${Rf(falta)}). Ajuste o valor`,'w'); return; }
+  if(v>=falta-0.009){
+    if((S.pgtos||[]).length){ addPg(); toast('Pronto, valor completo. Toque em Confirmar'); return; }
+    toast('Esse é o valor todo. Para dividir, digite só a parte paga nessa forma','w'); return;
+  }
+  addPg(); toast(`Lançado. Agora escolha a próxima forma (faltam ${Rf(falta-v)})`);
 }
 function nvFatParcial(){
   const el=document.getElementById('fat-parcial'); if(!el) return;
   const tot=S._fatTotal||0, ja=(S.pgtos||[]).reduce((t,p)=>t+p.valor,0), v=parseFloat(document.getElementById('pg-vl')?.value)||0;
-  const soma=ja+(S.selPgTipo?v:0);
-  el.style.color=''; el.textContent='Se receber menos que o total, a diferença fica pendente na ficha da cliente.';
-  if(soma>0.009&&soma<tot-0.009){ el.style.color='var(--warn)'; el.textContent=`Pagamento parcial: ficam ${Rf(tot-soma)} pendentes na ficha da cliente.`; }
+  const soma=ja;
+  el.style.color=''; el.textContent=''; el.style.display='none';
+  if(soma>0.009&&soma<tot-0.009){ el.style.display=''; el.style.color='var(--warn)'; el.textContent=`Pagamento parcial: ficam ${Rf(tot-soma)} pendentes na ficha da cliente.`; }
 }
-function nvFatConfirmar(){ if(nvFatPendente()) addPg(); confirmarFat(); }
+function nvFatConfirmar(){ S.pgtos=(S.pgtos||[]).filter(p=>p.valor>0.009); S.pgtos.forEach(pgCalc); confirmarFat(); }
 function toggleCustomVal(){
   const chk=document.getElementById('fat-custom-chk');
   const wrap=document.getElementById('fat-custom-wrap');
@@ -4940,33 +4953,63 @@ function calcFatTotal(){
   }
   if(pgWrap) pgWrap.style.display = isZero?'none':'block';
   try{ nvFatParcial(); }catch(e){}
+  try{ pgSyncAuto(); }catch(e){}
 }
 // Taxas do crédito parcelado configuradas pelo salão: {2:4.5, 3:5.2, ...}
 function taxasParcelado(){ let t=(D.cfgRow&&D.cfgRow.taxas_parcelado)||{}; if(typeof t==='string'){ try{ t=JSON.parse(t); }catch(_){ t={}; } }
   const o={}; Object.entries(t||{}).forEach(([k,v])=>{ const n=parseInt(k), x=parseFloat(v); if(n>=2&&n<=24&&Number.isFinite(x)) o[n]=x; }); return o; }
 function taxaDoPg(tipo,parcelas){ if(tipo==='debito') return D.cfg.taxaDeb; if(tipo!=='credito') return 0; const n=parseInt(parcelas)||1; if(n<=1) return D.cfg.taxaCred; const t=taxasParcelado(); return t[n]!=null?t[n]:D.cfg.taxaCred; }
 
+// Formas de pagamento: tocar numa forma já lança ela com o valor que falta; para dividir,
+// toca em outra forma e digita o valor — a primeira se ajusta sozinha.
+const PG_NM={pix:'Pix',dinheiro:'Dinheiro',credito:'Crédito',debito:'Débito',saldo:'Saldo da cliente'};
+const PG_IC={pix:'pix',dinheiro:'cash',credito:'card',debito:'card',saldo:'wallet'};
+const pgR2=v=>Math.round((Number(v)||0)*100)/100;
+function pgCalc(p){ p.taxa=taxaDoPg(p.tipo,p.parcelas); p.liq=p.valor*(1-p.taxa/100); }
+function pgTot(){ return S._fatTotal||S.fatIds.reduce((t,id)=>{ const a=D.agendamentos.find(x=>x.id===id); return t+(a?gAgSaldo(a):0); },0); }
 function selPg(el,tipo){
-  document.querySelectorAll('.pg-b').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); S.selPgTipo=tipo;
-  // Total real considerando desconto e valor personalizado (mesma lógica do card TOTAL A PAGAR)
-  const totReal = S._fatTotal || S.fatIds.reduce((t,id)=>{ const a=D.agendamentos.find(x=>x.id===id); return t+(a?gAgtot(a):0); },0);
-  // Já foi lançado em pagamentos anteriores nesta mesma comanda
-  const jaAdicionado = S.pgtos.reduce((t,p)=>t+p.valor,0);
-  const restante = Math.max(0, totReal - jaAdicionado);
-  if(tipo==='saldo'){
-    const saldo=gCliCredito(S._fatCliId||'');
-    document.getElementById('pg-vl').value=Math.min(saldo,restante||totReal).toFixed(2);
-  } else {
-    // Sugere o RESTANTE (não o total cheio) — evita lançar valor duplicado ao dividir pagamento
-    document.getElementById('pg-vl').value=(restante>0?restante:totReal).toFixed(2);
-  }
-  // crédito: escolhe as parcelas (cada uma com a taxa configurada)
-  const pb=document.getElementById('pg-parc-box');
-  if(pb){ if(tipo==='credito'){ const t=taxasParcelado(); const ns=Object.keys(t).map(Number).sort((a,b)=>a-b);
-      document.getElementById('pg-parc').innerHTML=`<option value="1">1x à vista (${D.cfg.taxaCred}%)</option>`+ns.map(n=>`<option value="${n}">${n}x (${t[n]}%)</option>`).join('');
-      pb.style.display=''; pgParcInfo(); } else pb.style.display='none'; }
-  atualizarRestanteInfo();
+  S.selPgTipo=null;
+  const ex=S.pgtos.find(p=>p.tipo===tipo&&tipo!=='credito');
+  if(ex){ pgRender(); const i=document.querySelector(`#pg-list [data-uid="${ex.uid}"] input`); if(i){ i.focus(); i.select(); } return; }
+  const tot=pgTot(), ja=S.pgtos.reduce((t,p)=>t+p.valor,0);
+  let v=pgR2(Math.max(0,tot-ja));
+  if(tipo==='saldo') v=pgR2(Math.min(v,gCliCredito(S._fatCliId||'')));
+  const p={uid:'pg_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),tipo,valor:v,parcelas:1,auto:!S.pgtos.length};
+  pgCalc(p); S.pgtos.push(p); pgRender();
+  if(S.pgtos.length>1){ const i=document.querySelector(`#pg-list [data-uid="${p.uid}"] input`); if(i){ i.focus(); i.select(); } }
 }
+function pgRender(){
+  const list=document.getElementById('pg-list'); if(!list) return;
+  const t=taxasParcelado(), ns=Object.keys(t).map(Number).sort((a,b)=>a-b);
+  list.innerHTML=S.pgtos.map(p=>`<div class="pg-row pgx" data-uid="${p.uid}"><span class="av sm" style="border-radius:10px;background:var(--surface);color:var(--ink-2)">${ic(PG_IC[p.tipo]||'wallet')}</span>
+    <div style="flex:1;min-width:0"><b style="display:block">${PG_NM[p.tipo]||p.tipo}</b>${p.tipo==='credito'?`<select class="pg-parc" onchange="pgSetParc('${p.uid}',this.value)" aria-label="Parcelas"><option value="1">1x à vista (${D.cfg.taxaCred}%)</option>${ns.map(n=>`<option value="${n}" ${n===p.parcelas?'selected':''}>${n}x (${t[n]}%)</option>`).join('')}</select>`:''}<small class="pg-inf faint" style="display:block;font-size:12px"></small></div>
+    <label class="pg-v"><span>R$</span><input type="text" inputmode="decimal" value="${p.valor?p.valor.toFixed(2).replace('.',','):''}" placeholder="0,00" oninput="pgSetValor('${p.uid}',this.value)" aria-label="Valor em ${PG_NM[p.tipo]||p.tipo}"></label>
+    <button class="ib sm ghost" onclick="pgTirar('${p.uid}')" aria-label="Tirar ${PG_NM[p.tipo]||''}">${ic('x')}</button></div>`).join('');
+  pgDepois();
+}
+function pgDepois(){
+  S.pgtos.forEach(p=>{ pgCalc(p); const r=document.querySelector(`#pg-list [data-uid="${p.uid}"]`); if(!r) return;
+    const inf=r.querySelector('.pg-inf'); if(inf) inf.textContent=p.tipo==='credito'&&p.parcelas>1?`${p.parcelas}x de ${Rf(p.valor/p.parcelas)} · taxa ${Rf(p.valor*p.taxa/100)}`:p.taxa>0?`taxa ${p.taxa}% · ${Rf(p.valor*p.taxa/100)}`:'sem taxa';
+    const i=r.querySelector('input'); if(i&&document.activeElement!==i){ const nv=p.valor?p.valor.toFixed(2).replace('.',','):''; if(i.value!==nv) i.value=nv; } });
+  document.querySelectorAll('.pg-b').forEach(b=>{ const m=(b.getAttribute('onclick')||'').match(/'(\w+)'\)/); b.classList.toggle('sel',!!(m&&S.pgtos.some(p=>p.tipo===m[1]))); });
+  const dica=document.getElementById('pg-dica'); if(dica) dica.textContent=S.pgtos.length?'Para dividir, toque em outra forma e digite o valor dela. A outra se ajusta sozinha.':'Toque na forma de pagamento. Para dividir, toque em outra forma e digite quanto foi pago em cada uma.';
+  updTax(); atualizarRestanteInfo(); try{ nvFatParcial(); }catch(e){} try{ nvFatBotoes(); }catch(e){}
+}
+function pgSetValor(uid,v){
+  const p=S.pgtos.find(x=>x.uid===uid); if(!p) return;
+  p.valor=Math.max(0,pgR2(String(v).replace(/\./g,'').replace(',','.')||0)); if(!/,/.test(String(v))&&/^\d+\.\d{1,2}$/.test(String(v))) p.valor=pgR2(v); p.auto=false;
+  if(p.tipo==='saldo'){ const sd=gCliCredito(S._fatCliId||''); if(p.valor>sd){ p.valor=pgR2(sd); toast(`Saldo da cliente: ${Rf(sd)}`,'w'); } }
+  const outros=S.pgtos.filter(x=>x.uid!==uid), autos=outros.filter(x=>x.auto);
+  if(autos.length===1){ const fixo=outros.filter(x=>!x.auto).reduce((t,x)=>t+x.valor,0); autos[0].valor=pgR2(Math.max(0,pgTot()-p.valor-fixo)); }
+  pgDepois();
+}
+function pgSetParc(uid,n){ const p=S.pgtos.find(x=>x.uid===uid); if(!p) return; p.parcelas=parseInt(n)||1; pgDepois(); }
+function pgTirar(uid){
+  S.pgtos=S.pgtos.filter(p=>p.uid!==uid);
+  if(S.pgtos.length===1){ S.pgtos[0].auto=true; S.pgtos[0].valor=pgR2(S.pgtos[0].tipo==='saldo'?Math.min(pgTot(),gCliCredito(S._fatCliId||'')):pgTot()); }
+  pgRender();
+}
+function pgSyncAuto(){ if(!S.pgtos||!S.pgtos.length) return; const autos=S.pgtos.filter(x=>x.auto); if(autos.length!==1) return; const fixo=S.pgtos.filter(x=>!x.auto).reduce((t,x)=>t+x.valor,0); autos[0].valor=pgR2(Math.max(0,pgTot()-fixo)); pgDepois(); }
 function pgParcInfo(){ const n=parseInt(document.getElementById('pg-parc')?.value)||1; const v=parseFloat(document.getElementById('pg-vl')?.value)||0; const tx=taxaDoPg('credito',n);
   const el=document.getElementById('pg-parc-inf'); if(el) el.textContent=v>0?`${n}x de ${Rf(v/n)} · taxa ${tx}% = ${Rf(v*tx/100)}`:`taxa ${tx}%`; }
 // Mostra quanto já foi lançado e quanto falta — atualiza a cada seleção/adição
@@ -5271,7 +5314,7 @@ async function executarFat(){
     hideLoad(); closeModal('m-fat');
     const taxTotal=S.pgtos.filter(p=>p.tipo==='credito'||p.tipo==='debito').reduce((t,p)=>t+p.valor*(p.taxa/100),0);
     if(pagouTudo){
-      toast(`${linhas.length} comanda(s) faturada(s) · ${Rf(totalFinal)}${taxTotal>0?' · Taxa '+Rf(taxTotal):''}`);
+      toast(`${linhas.length>1?linhas.length+' comandas recebidas':'Comanda recebida'} · ${Rf(totalFinal)}${taxTotal>0?' · taxa '+Rf(taxTotal):''}`);
     } else {
       toast(`⚠️ Pagamento PARCIAL registrado: ${Rf(totalPago)} de ${Rf(totalFinal)} · Falta ${Rf(saldoDevedorTotal)}`,'w');
     }
