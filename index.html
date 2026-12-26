@@ -1417,6 +1417,8 @@ table.t td{vertical-align:middle}
 @media(max-width:420px){.kpi .val{font-size:clamp(17px,5.6vw,21px)!important}.relbar .daynav b{font-size:13.5px}}
 @media(max-width:768px){#m-wa .mf{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center}#m-wa .mf .btn.gh{display:none}#m-wa .mf .btn{flex:1;width:auto!important}#m-wa .mf .sp{display:none}}
 .tos{cursor:pointer;transition:opacity .2s,transform .2s}.tos.out{opacity:0;transform:translateY(8px) scale(.97)}
+/* extensões do navegador (ex.: Temp Mail, gerenciadores de senha) colocam um ícone de fundo no campo: mostra só um, à direita */
+input:not([type=checkbox]):not([type=radio]):not([type=range]){background-repeat:no-repeat!important;background-position:right 12px center!important}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
