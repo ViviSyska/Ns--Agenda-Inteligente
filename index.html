@@ -1413,6 +1413,9 @@ table.t td{vertical-align:middle}
 .slot2.pas{opacity:.45;cursor:default;border-style:solid;border-color:transparent;background:var(--surface-2)}
 .tl.tlg .hr{padding-top:10px}
 .nvseg.nvseg-sm button{height:30px;padding:0 10px;font-size:12.5px}
+@media(max-width:420px){.wa-row .wa-acts{width:100%;padding-left:60px;margin-left:0}}
+@media(max-width:420px){.kpi .val{font-size:clamp(17px,5.6vw,21px)!important}.relbar .daynav b{font-size:13.5px}}
+@media(max-width:768px){#m-wa .mf{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center}#m-wa .mf .btn.gh{display:none}#m-wa .mf .btn{flex:1;width:auto!important}#m-wa .mf .sp{display:none}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -2381,21 +2384,20 @@ table.t td{vertical-align:middle}
   <div class="md w">
     <div class="mh"><div class="mt">WhatsApp do dia</div><button class="xb" onclick="closeModal('m-wa')">×</button></div>
     <div class="mb">
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:4px">DATA</div>
+      <div class="lbl" style="margin-bottom:4px">Data</div>
       <div style="font-family:var(--fm);font-size:14px;color:var(--y-ink);margin-bottom:14px" id="wa-data-lbl">—</div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">MENSAGEM PADRÃO (editável)</div>
+      <div class="lbl" style="margin-bottom:8px">Mensagem (você pode editar)</div>
       <textarea id="wa-msg" rows="4" style="width:100%;background:var(--inp);border:var(--brd);border-radius:var(--r2);padding:9px 11px;color:var(--text);font-size:13px;outline:none;resize:vertical;font-family:var(--f)">Olá {nome}! 😊 Lembrando que você tem horário marcado para *{diaSemana}, {data}* às *{hora}* para *{servico}*. Confirma sua presença? Responda *SIM* para confirmar ou *NÃO* para cancelar. Obrigada! 💛</textarea>
       <div style="font-size:11px;color:var(--text3);margin-top:4px;margin-bottom:14px">Variáveis: <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{nome}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{hora}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{servico}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{data}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{diaSemana}</code> <code style="background:var(--bg3);padding:1px 5px;border-radius:3px">{salao}</code></div>
-      <div style="font-size:11px;color:var(--text3);letter-spacing:.7px;font-weight:600;margin-bottom:8px">AGENDAMENTOS DO DIA</div>
+      <div class="row" style="margin-bottom:6px;gap:6px"><span class="lbl">Agendamentos do dia</span><span class="sp"></span><button class="btn gh sm" onclick="waSelecionarTodos(true)">Todos</button><button class="btn gh sm" onclick="waSelecionarTodos(false)">Nenhum</button></div>
       <div id="wa-list"></div>
       <div id="wa-empty" style="display:none;padding:20px;text-align:center;color:var(--text3);font-size:13px">Nenhum agendamento para hoje</div>
     </div>
-    <div class="mf" style="flex-wrap:wrap;gap:8px">
+    <div class="mf" style="gap:8px">
+      <button class="ib" onclick="waRelatorio()" aria-label="Relatório" title="Relatório" data-ic="chart"></button>
+      <span class="sp"></span>
       <button class="btn gh" onclick="closeModal('m-wa')">Fechar</button>
-      <button class="btn gh sm" onclick="waSelecionarTodos(true)">Todos</button>
-      <button class="btn gh sm" onclick="waSelecionarTodos(false)">Nenhum</button>
-      <button class="btn sm" style="background:#25d366;color:#fff;border:none;flex:1;min-width:160px" onclick="abrirSelecionadosWA()"><span data-ic="send"></span>Enviar lembretes para as selecionadas</button>
-      <button class="btn gh sm" onclick="waRelatorio()"><span data-ic="chart"></span>Relatório</button>
+      <button class="btn" style="background:#25d366;color:#fff;border:none" onclick="abrirSelecionadosWA()"><span data-ic="send"></span>Enviar lembretes</button>
     </div>
   </div>
 </div>
@@ -7607,7 +7609,7 @@ function enviarWhatsAppDia(){
       const hasWp=!!wp;
       const row=document.createElement('div');
       row.id='wa-row-'+ag.id;
-      row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bc)';
+      row.className='wa-row'; row.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap';
       // Checkbox
       const chk=document.createElement('input');
       chk.type='checkbox'; chk.checked=hasWp&&!ag.wa_status; chk.disabled=!hasWp;
@@ -7618,21 +7620,21 @@ function enviarWhatsAppDia(){
       av.className='c-av'; av.style.cssText='width:34px;height:34px;font-size:12px;flex-shrink:0';
       av.textContent=ini(cli?cli.nome:'?'); row.appendChild(av);
       // Info
-      const info=document.createElement('div'); info.style.flex='1';
-      const waLbl=ag.wa_status==='confirmou'?'<span class="bd wa-ok">✓ Confirmou</span>':ag.wa_status==='recusou'?'<span class="bd wa-no">✗ Recusou</span>':ag.wa_status==='aguardando'?'<span class="bd wa-ag">⏳ Aguardando</span>':'';
-      info.innerHTML=`<div style="font-weight:600;font-size:13px">${cli?cli.nome:'Desconhecido'} ${waLbl}</div>
-        <div style="font-size:11px;color:var(--text3)">${ag.hora} · ${(ag.svcs||[]).map(gSNm).join(', ')||'—'}</div>
-        ${!hasWp?'<div style="font-size:11px;color:var(--red);margin-top:2px">⚠ Sem WhatsApp</div>':''}`;
+      const info=document.createElement('div'); info.style.cssText='flex:1;min-width:0';
+      const waLbl=ag.wa_status==='confirmou'?'<span class="pill s-ok"><i></i>Confirmou</span>':ag.wa_status==='recusou'?'<span class="pill s-bad"><i></i>Recusou</span>':ag.wa_status==='aguardando'?'<span class="pill s-warn"><i></i>Aguardando</span>':'';
+      info.innerHTML=`<div style="font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center"><span style="min-width:0;overflow-wrap:anywhere">${cli?relEsc(cli.nome):'Desconhecido'}</span>${waLbl}</div>
+        <div style="font-size:12.5px;color:var(--ink-3)">${ag.hora} · ${(ag.svcs||[]).map(gSNm).join(', ')||'—'}</div>
+        ${!hasWp?'<div style="font-size:12px;color:var(--bad);margin-top:2px">Sem WhatsApp no cadastro</div>':''}`;
       row.appendChild(info);
       // Ações manuais de resposta
       if(hasWp){
-        const acts=document.createElement('div'); acts.style.cssText='display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap';
+        const acts=document.createElement('div'); acts.className='wa-acts'; acts.style.cssText='display:flex;gap:6px;flex-shrink:0;margin-left:auto';
         const btnSim=document.createElement('button'); btnSim.className='btn xs'; btnSim.style.cssText='background:#25d366;color:#fff;border:none';
-        btnSim.textContent='✓ Sim'; btnSim.onclick=async()=>{ await waSetStatus(ag.id,'confirmou'); enviarWhatsAppDia(); renderAgenda(); };
-        const btnNao=document.createElement('button'); btnNao.className='btn gh xs'; btnNao.textContent='✗ Não'; 
+        btnSim.innerHTML=ic('check')+'Sim'; btnSim.onclick=async()=>{ await waSetStatus(ag.id,'confirmou'); enviarWhatsAppDia(); renderAgenda(); };
+        const btnNao=document.createElement('button'); btnNao.className='btn gh xs'; btnNao.innerHTML=ic('x')+'Não'; 
         btnNao.onclick=async()=>{ await waSetStatus(ag.id,'recusou'); enviarWhatsAppDia(); renderAgenda(); };
         const btnWA=document.createElement('button'); btnWA.className='btn sm'; btnWA.style.cssText='background:#25d366;color:#fff;border:none';
-        btnWA.textContent='📤'; btnWA.title='Enviar mensagem'; btnWA.onclick=()=>abrirWAindividual(ag.id);
+        btnWA.innerHTML=ic('send'); btnWA.title='Enviar mensagem'; btnWA.setAttribute('aria-label','Enviar mensagem'); btnWA.onclick=()=>abrirWAindividual(ag.id);
         acts.appendChild(btnSim); acts.appendChild(btnNao); acts.appendChild(btnWA);
         row.appendChild(acts);
       }
