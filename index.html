@@ -1416,6 +1416,7 @@ table.t td{vertical-align:middle}
 @media(max-width:420px){.wa-row .wa-acts{width:100%;padding-left:60px;margin-left:0}}
 @media(max-width:420px){.kpi .val{font-size:clamp(17px,5.6vw,21px)!important}.relbar .daynav b{font-size:13.5px}}
 @media(max-width:768px){#m-wa .mf{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center}#m-wa .mf .btn.gh{display:none}#m-wa .mf .btn{flex:1;width:auto!important}#m-wa .mf .sp{display:none}}
+.tos{cursor:pointer;transition:opacity .2s,transform .2s}.tos.out{opacity:0;transform:translateY(8px) scale(.97)}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -2683,12 +2684,19 @@ function hideLoad(){const el=document.getElementById('g-load');if(el)el.remove()
 // ============================================================
 // TOAST
 // ============================================================
+// Avisos rápidos: no máximo 2 na tela, sem repetir o mesmo, somem sozinhos (toque para fechar)
 function toast(msg,t='ok'){
-  const w=document.getElementById('tw');
+  const w=document.getElementById('tw'); if(!w) return;
+  msg=String(msg==null?'':msg).replace(/^[\u2600-\u27BF\uFE0F\u{1F300}-\u{1FAFF}\s]+/u,'');
+  const tempo=t==='e'?5000:t==='w'?4000:2600;
+  const sair=el=>{ if(!el||el._saindo) return; el._saindo=true; clearTimeout(el._t); el.classList.add('out'); setTimeout(()=>el.remove(),220); };
+  const igual=[...w.children].find(x=>x.textContent===msg&&!x._saindo);
+  if(igual){ clearTimeout(igual._t); igual._t=setTimeout(()=>sair(igual),tempo); return; }
+  const vivos=[...w.children].filter(x=>!x._saindo); while(vivos.length>=2) sair(vivos.shift());
   const el=document.createElement('div');
-  el.className='tos'+(t==='e'?' e':t==='w'?' w':'');
-  el.textContent=msg; w.appendChild(el);
-  setTimeout(()=>el.remove(),3500);
+  el.className='tos'+(t==='e'?' e':t==='w'?' w':''); el.setAttribute('role',t==='e'?'alert':'status');
+  el.textContent=msg; el.onclick=()=>sair(el); w.appendChild(el);
+  el._t=setTimeout(()=>sair(el),tempo);
 }
 
 // ============================================================
