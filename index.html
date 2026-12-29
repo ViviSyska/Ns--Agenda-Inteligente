@@ -1419,13 +1419,20 @@ table.t td{vertical-align:middle}
 .tos{cursor:pointer;transition:opacity .2s,transform .2s}.tos.out{opacity:0;transform:translateY(8px) scale(.97)}
 /* extensões do navegador (ex.: Temp Mail, gerenciadores de senha) colocam um ícone de fundo no campo: mostra só um, à direita */
 input:not([type=checkbox]):not([type=radio]):not([type=range]){background-repeat:no-repeat!important;background-position:right 12px center!important}
-.pgx{flex-wrap:nowrap}
-.pg-v{display:flex;align-items:center;gap:4px;background:var(--surface);border-radius:12px;padding:0 10px;height:44px;flex:none;width:122px;border:1.5px solid transparent}
+.pg-row.pgx{display:block;padding:10px 12px;min-width:0;max-width:100%;box-sizing:border-box}
+.pgx-top{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0}
+.pgx-top .av{width:36px;height:36px}
+.pgx-nm{min-width:0}.pgx-nm b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pgx-nm small{display:block;font-size:12px;overflow-wrap:anywhere}
+.pgx-x{flex:none}
+.pgx-bot{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;min-width:0}
+.pgx-bot .pg-parc{flex:1 1 170px;min-width:0;width:100%;text-overflow:ellipsis;height:44px;margin:0}
+.pg-v{display:flex;align-items:center;gap:4px;background:var(--surface);border-radius:12px;padding:0 10px;height:44px;flex:1 1 120px;min-width:0;box-sizing:border-box;border:1.5px solid transparent}
 .pg-v:focus-within{border-color:var(--y)}
 .pg-v span{font-size:13px;color:var(--ink-3);font-weight:600;white-space:nowrap;flex:none}
-.pg-v input{border:0!important;background:transparent!important;width:100%;min-width:0;padding:0!important;height:auto!important;font:inherit;font-weight:800;font-size:16px;color:var(--ink);text-align:right;outline:none;box-shadow:none!important}
-.pg-parc{margin-top:4px;height:32px;border-radius:10px;border:0;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:0 6px;max-width:100%}
-@media(max-width:360px){.pg-v{width:104px}}
+.pg-v input{border:0!important;background:transparent!important;min-width:0;width:100%;padding:0!important;height:auto!important;font:inherit;font-weight:800;font-size:16px!important;color:var(--ink);text-align:right;outline:none;box-shadow:none!important}
+.pg-parc{border-radius:10px;border:0;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:0 8px;max-width:100%}
+@media(max-width:768px){.times button.on{transform:none}}
 .lg-mob{display:none;flex:none}
 </style>
 </head>
@@ -4981,10 +4988,12 @@ function selPg(el,tipo){
 function pgRender(){
   const list=document.getElementById('pg-list'); if(!list) return;
   const t=taxasParcelado(), ns=Object.keys(t).map(Number).sort((a,b)=>a-b);
-  list.innerHTML=S.pgtos.map(p=>`<div class="pg-row pgx" data-uid="${p.uid}"><span class="av sm" style="border-radius:10px;background:var(--surface);color:var(--ink-2)">${ic(PG_IC[p.tipo]||'wallet')}</span>
-    <div style="flex:1;min-width:0"><b style="display:block">${PG_NM[p.tipo]||p.tipo}</b>${p.tipo==='credito'?`<select class="pg-parc" onchange="pgSetParc('${p.uid}',this.value)" aria-label="Parcelas"><option value="1">1x à vista (${D.cfg.taxaCred}%)</option>${ns.map(n=>`<option value="${n}" ${n===p.parcelas?'selected':''}>${n}x (${t[n]}%)</option>`).join('')}</select>`:''}<small class="pg-inf faint" style="display:block;font-size:12px"></small></div>
-    <label class="pg-v"><span>R$</span><input type="text" inputmode="decimal" value="${p.valor?p.valor.toFixed(2).replace('.',','):''}" placeholder="0,00" oninput="pgSetValor('${p.uid}',this.value)" aria-label="Valor em ${PG_NM[p.tipo]||p.tipo}"></label>
-    <button class="ib sm ghost" onclick="pgTirar('${p.uid}')" aria-label="Tirar ${PG_NM[p.tipo]||''}">${ic('x')}</button></div>`).join('');
+  list.innerHTML=S.pgtos.map(p=>`<div class="pg-row pgx" data-uid="${p.uid}">
+    <div class="pgx-top"><span class="av sm" style="border-radius:10px;background:var(--surface);color:var(--ink-2)">${ic(PG_IC[p.tipo]||'wallet')}</span>
+      <div class="pgx-nm"><b>${PG_NM[p.tipo]||p.tipo}</b><small class="pg-inf faint"></small></div>
+      <button class="ib sm ghost pgx-x" onclick="pgTirar('${p.uid}')" aria-label="Tirar ${PG_NM[p.tipo]||''}">${ic('x')}</button></div>
+    <div class="pgx-bot">${p.tipo==='credito'?`<select class="pg-parc" onchange="pgSetParc('${p.uid}',this.value)" aria-label="Parcelas"><option value="1">1x à vista (${D.cfg.taxaCred}%)</option>${ns.map(n=>`<option value="${n}" ${n===p.parcelas?'selected':''}>${n}x (${t[n]}%)</option>`).join('')}</select>`:''}
+      <label class="pg-v"><span>R$</span><input type="text" inputmode="decimal" value="${p.valor?p.valor.toFixed(2).replace('.',','):''}" placeholder="0,00" oninput="pgSetValor('${p.uid}',this.value)" aria-label="Valor em ${PG_NM[p.tipo]||p.tipo}"></label></div></div>`).join('');
   pgDepois();
 }
 function pgDepois(){
